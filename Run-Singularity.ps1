@@ -1,73 +1,72 @@
 param(
-    [Parameter(Mandatory=False)]
-    [string] = "SINGULARITY_DOMAIN_ENGAGEMENT",
+    [Parameter(Mandatory=$false)]
+    [string]$DomainState = "CYBERNETIC_SINGULARITY_ENGAGEMENT",
     
-    [Parameter(Mandatory=False)]
-    [double] = 0.985,
+    [Parameter(Mandatory=$false)]
+    [double]$AccretionVelocity = 0.992,
 
-    [Parameter(Mandatory=False)]
-    [switch]
+    [Parameter(Mandatory=$false)]
+    [switch]$InitializeEngine
 )
 
-Stop = "Stop"
+$ErrorActionPreference = "Stop"
 
 function Initialize-SingularityEngine {
-    Write-Host "[*] Initializing PrimordiaOS Event Horizon Engine..." -ForegroundColor Cyan
-    Write-Host "[*] Core Topology: Void Core + Photon Ring + Gravitational Lens Swarm" -ForegroundColor DarkCyan
-    Write-Host "[*] Accretion Ring: Dual Counter-Rotating Relativistic Particle Ring" -ForegroundColor DarkCyan
+    Write-Host "[*] Initializing PrimordiaOS Cybernetic Event Horizon Engine..." -ForegroundColor Cyan
+    Write-Host "[*] Core Topology: Void Core + Quantum Nanite Lattice + Relativistic Lens Swarm" -ForegroundColor DarkCyan
+    Write-Host "[*] Accretion Ring: Dual Counter-Rotating Electromagnetic Plasma Field" -ForegroundColor DarkCyan
 
     return @(
         @{
             Name     = "Primordia Crimson Leviathan"
-            Armature = "32 FK Spine Nodes"
+            Armature = "32 FK Spine Nodes (Biological-Organic)"
             Weaponry = "Triple Plasma Beam"
-            Vector   = [PSCustomObject]@{ X = 23.8; Y = 9.5; Z = 54.5 }
+            Vector   = [PSCustomObject]@{ X = -7.9; Y = 10.9; Z = -93.1 }
         },
         @{
-            Name     = "Abyssal Cyan Behemoth"
-            Armature = "Quad-Wing Skeleton"
-            Weaponry = "Photon Tail Cannon"
-            Vector   = [PSCustomObject]@{ X = 3.4; Y = 5.5; Z = -11.2 }
+            Name     = "Abyssal Cybernetic Behemoth"
+            Armature = "Titanium-Carbide Quad-Wing Exoskeleton & Optical Neural Bus"
+            Weaponry = "Directed Tachyon Pulse Cannon & Nanite Swarm Hive"
+            Vector   = [PSCustomObject]@{ X = -22.7; Y = -1.2; Z = -36.7 }
         }
     )
 }
 
 function Invoke-RelativisticVectorCalculation {
     param(
-        [Parameter(Mandatory=True)]
-        [PSCustomObject],
-        [Parameter(Mandatory=True)]
-        [double]
+        [Parameter(Mandatory=$true)]
+        [PSCustomObject]$Entity,
+        [Parameter(Mandatory=$true)]
+        [double]$VelocityScale
     )
 
-     = [Math]::Sqrt([Math]::Pow(.Vector.X, 2) + [Math]::Pow(.Vector.Y, 2) + [Math]::Pow(.Vector.Z, 2))
-     = 1.0 / (1.0 - ( * (.Vector.Z / )))
+    $distance = [Math]::Sqrt([Math]::Pow($Entity.Vector.X, 2) + [Math]::Pow($Entity.Vector.Y, 2) + [Math]::Pow($Entity.Vector.Z, 2))
+    $dopplerFactor = 1.0 / (1.0 - ($VelocityScale * ($Entity.Vector.Z / $distance)))
 
     return [PSCustomObject]@{
-        EntityName        = .Name
-        DopplerShift      = [Math]::Round(, 4)
-        GravitationalPull = [Math]::Round(( * ), 4)
+        EntityName        = $Entity.Name
+        DopplerShift      = [Math]::Round($dopplerFactor, 4)
+        GravitationalPull = [Math]::Round(($distance * $VelocityScale), 4)
     }
 }
 
-if () {
-     = Initialize-SingularityEngine
+if ($InitializeEngine) {
+    $entities = Initialize-SingularityEngine
     
-    Write-Host "
-[+] Executing Real-time Telemetry Matrix..." -ForegroundColor Green
-    foreach ( in ) {
-         = Invoke-RelativisticVectorCalculation -Entity  -VelocityScale 
+    Write-Host "`n[+] Executing Cybernetic Telemetry Matrix..." -ForegroundColor Green
+    foreach ($entity in $entities) {
+        $telemetry = Invoke-RelativisticVectorCalculation -Entity $entity -VelocityScale $AccretionVelocity
         
         Write-Host "--------------------------------------------------------" -ForegroundColor DarkGray
-        Write-Host "ENTITY: " -ForegroundColor Magenta
-        Write-Host "  -> Armature:   "
-        Write-Host "  -> Weaponry:   "
-        Write-Host "  -> Vector:     (, , )"
-        Write-Host "  -> Doppler:    x" -ForegroundColor Yellow
-        Write-Host "  -> Pull Force: G" -ForegroundColor Yellow
+        Write-Host "ENTITY: $($entity.Name)" -ForegroundColor Magenta
+        Write-Host "  -> Armature:   $($entity.Armature)"
+        Write-Host "  -> Weaponry:   $($entity.Weaponry)"
+        Write-Host "  -> Vector:     ($($entity.Vector.X), $($entity.Vector.Y), $($entity.Vector.Z))"
+        Write-Host "  -> Doppler:    $($telemetry.DopplerShift)x" -ForegroundColor Yellow
+        Write-Host "  -> Pull Force: $($telemetry.GravitationalPull)G" -ForegroundColor Yellow
     }
     Write-Host "--------------------------------------------------------" -ForegroundColor DarkGray
-    Write-Host "[+] Domain State:  Active." -ForegroundColor Green
+    Write-Host "[+] Domain State: $DomainState Active." -ForegroundColor Green
 } else {
-    Write-Host "PrimordiaOS PowerShell Harness Loaded. Run with -InitializeEngine to spin up the domain simulation." -ForegroundColor Cyan
+    Write-Host "PrimordiaOS Cybernetic Harness Loaded. Run with -InitializeEngine to spin up the domain simulation." -ForegroundColor Cyan
 }
