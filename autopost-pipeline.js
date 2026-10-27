@@ -1,4 +1,5 @@
-﻿const axios = require('axios');
+﻿require('dotenv').config();
+const axios = require('axios');
 
 class AutoPostPipeline {
   constructor(config = {}) {
