@@ -9798,5 +9798,2314 @@
     "signature": "d7a968ee90e40e7e0e457b87aa61a8bb7981fc295ee8cdae5bf6daa44f0f316341f144148fef3c8636d7d9cf4ebad1f3ce7186a28c2ae4ef6b447b6742b91608",
     "previousHash": "30cf346d03ff684dae550e960864eccf21d92fcf00b5bb29cff22dfa8046a69f",
     "hash": "733e0f99f5fde5c1727d44446a77bb7793a8f9ddbe6861391a12f17d3efcaccf"
-  }
-]
+  },
+  {
+    "index": 700,
+    "timestamp": "2026-10-27T11:18:01.671Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793099881665,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8327"
+    },
+    "signature": "6253caddb181300283e2b8cc31355eaa1bf3d6fe04c11b5607d7fbf91d3bdc74be2ff13eb7506debc6b565c755f98c05a97c65f7518ec9df89fad3caf3d3ed03",
+    "previousHash": "733e0f99f5fde5c1727d44446a77bb7793a8f9ddbe6861391a12f17d3efcaccf",
+    "hash": "a785f1a11af4e8c02911763a8162eabcf3c2775c8710c77ff820177ee1112b20"
+  },
+  {
+    "index": 701,
+    "timestamp": "2026-10-27T11:18:06.702Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793099886691,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1597"
+    },
+    "signature": "7b18c353523fa5970f13937112806e20c418ca94b4a775971c9ef4edada4957ab26e6e3568f93640a5fd4713e62e7570d04b7c0552fcd73715186a032f0e430e",
+    "previousHash": "a785f1a11af4e8c02911763a8162eabcf3c2775c8710c77ff820177ee1112b20",
+    "hash": "b3704fa2c73eaa74bb633ce2593c3135d9f5f1a207bd7c9249812119d1ae212d"
+  },
+  {
+    "index": 702,
+    "timestamp": "2026-10-27T11:18:11.716Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793099891708,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7138"
+    },
+    "signature": "e07cd655a2ba55a2ac77eca04b9e50cfaf6410cdb5cbfff2e44e46a61bc54c985bb7abf75c9d56f06ad79d945c5da45599258ba96c856c39505b5583a49d9302",
+    "previousHash": "b3704fa2c73eaa74bb633ce2593c3135d9f5f1a207bd7c9249812119d1ae212d",
+    "hash": "58fed69bd1688df2c8280980d4ee629f3777a17f6f1f274df103637b388817a7"
+  },
+  {
+    "index": 703,
+    "timestamp": "2026-10-27T11:18:16.735Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793099896730,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4399"
+    },
+    "signature": "dddfb4ea22f00d832885e59a2a39eba595b57c1cc8e84455027ff2615e9a62375277542db79bcda67baa62eadfc3c46640d4d28a528c2aa156cf3a5e9587650d",
+    "previousHash": "58fed69bd1688df2c8280980d4ee629f3777a17f6f1f274df103637b388817a7",
+    "hash": "7dcd943e1386aa64ab202fc79bfb71c2d3b29084e73d22f810d647210bc31186"
+  },
+  {
+    "index": 704,
+    "timestamp": "2026-10-27T11:18:21.748Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793099901739,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6014"
+    },
+    "signature": "13c0cdfefc2b303912271038bbd802c5df0f4d7af98dad47db84ca6942bfb622b78e948696d20270aa3b41b485d00d717e7db36fd6d701e8a5a1bf564d23880b",
+    "previousHash": "7dcd943e1386aa64ab202fc79bfb71c2d3b29084e73d22f810d647210bc31186",
+    "hash": "712186158ab49a70740a936831eeecab345c7999157a113ed7526fb56fdfa0b7"
+  },
+  {
+    "index": 705,
+    "timestamp": "2026-10-27T11:18:27.760Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793099907753,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0902"
+    },
+    "signature": "66b62adf8815237cdd0cfea8010308e8a69b62d058131332a437e0a8cc0e3ec57517b84953cc2086ed306f99951d7add3373388b52e938d0f6204c6c893f4b0e",
+    "previousHash": "712186158ab49a70740a936831eeecab345c7999157a113ed7526fb56fdfa0b7",
+    "hash": "406722c176a511527d5c3b9fe57c745a11d26f57b49aea622e03efcb3594a8a7"
+  },
+  {
+    "index": 706,
+    "timestamp": "2026-10-27T11:18:32.784Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793099912776,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8954"
+    },
+    "signature": "5caf5c29d38c129d5e3959fc1418ab484ca5f01932816271b1b3fbb804dde7f3c5eb37dbac3f6e33ea97d543875c700ca7adb8ec8fd6756d7b2b7f91ae1f3408",
+    "previousHash": "406722c176a511527d5c3b9fe57c745a11d26f57b49aea622e03efcb3594a8a7",
+    "hash": "934974838d1a3ff47704af2aee86c09f2d7b469d647ae1b4f8a1696fe98e7ff2"
+  },
+  {
+    "index": 707,
+    "timestamp": "2026-10-27T11:18:37.808Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793099917795,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0665"
+    },
+    "signature": "0b8a235e92df0e81b8864d76fac8efcf5506ff9180ba55d167ea9e22a6804dbd78ed00df504662c10de327591d1c5e343c5e7019f43dd53a8c1fff9f7db9f905",
+    "previousHash": "934974838d1a3ff47704af2aee86c09f2d7b469d647ae1b4f8a1696fe98e7ff2",
+    "hash": "90fdc823a500262bb6c9ea8e89a62cc2f2e6e0dbfc11f08f8c25637e333cfb1e"
+  },
+  {
+    "index": 708,
+    "timestamp": "2026-10-27T11:18:42.834Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793099922826,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9202"
+    },
+    "signature": "3925c66a91023f7088adc56e2577465e22592942e779aa287fe89471853c95d50b0e1bad31aaafa3e6358d9a868c364658226bbff60d1e7e6b14d709f127de01",
+    "previousHash": "90fdc823a500262bb6c9ea8e89a62cc2f2e6e0dbfc11f08f8c25637e333cfb1e",
+    "hash": "25c3d21132d6cf6613fc12302f04b5d89a5a6b915e68bfd6df117545733046e3"
+  },
+  {
+    "index": 709,
+    "timestamp": "2026-10-27T11:18:47.852Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793099927846,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8719"
+    },
+    "signature": "fe4fd32cbe146b070d98bcf0821fb9cc7fcd746238a36fc1bf82362bd6032ed74b3a3e601457deb7887d1f84c31f79d296e5b82e8e21b7f2ae4f19453aca9007",
+    "previousHash": "25c3d21132d6cf6613fc12302f04b5d89a5a6b915e68bfd6df117545733046e3",
+    "hash": "cc8c65d7531b0b1cabd5967afc6380ccb4fc2ce227ba968187475865ad5c78b6"
+  },
+  {
+    "index": 710,
+    "timestamp": "2026-10-27T11:18:52.868Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793099932861,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1236"
+    },
+    "signature": "f07af7911ab08902ace6e203b3168b8e1f425d36cc76aa01a9892fda6029ea4fa16b5182b8086aff7b703b5e9601bf0e32f8a7fa7b7168dd6d475ef3b8dbd30d",
+    "previousHash": "cc8c65d7531b0b1cabd5967afc6380ccb4fc2ce227ba968187475865ad5c78b6",
+    "hash": "0c920302dee8fb79285d5df8c785ed5c478a5a56c147c23697377c6de3352861"
+  },
+  {
+    "index": 711,
+    "timestamp": "2026-10-27T11:18:58.480Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793099938467,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8657"
+    },
+    "signature": "89447fe1f56af004406f31d13cddceb147f706092b02f102f49d656a1b4baa3b19ff96923c043c1d30cdfbe858ce1e8827d5aa54766eba3f08d867e0c8456e05",
+    "previousHash": "0c920302dee8fb79285d5df8c785ed5c478a5a56c147c23697377c6de3352861",
+    "hash": "8d01529b67d86a549bc1d31991f9e0ebc011280a689de24699a25f22a22a05c1"
+  },
+  {
+    "index": 712,
+    "timestamp": "2026-10-27T11:19:03.503Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793099943498,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1393"
+    },
+    "signature": "c4914b23420672b3c6ce47d300b972ddd32b26b06c6bf55b2faa5c1a4b69c16abb0972acc940b903e356bdd61de7d86718bf0208fe08485d559b22a33c1cce04",
+    "previousHash": "8d01529b67d86a549bc1d31991f9e0ebc011280a689de24699a25f22a22a05c1",
+    "hash": "731122a38652642b246ba3d7760a90a83f87424be31d08e01c7683b58533e8e9"
+  },
+  {
+    "index": 713,
+    "timestamp": "2026-10-27T11:19:09.852Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793099949836,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1712"
+    },
+    "signature": "6bcf513f9caf470f38bfff63502ed5f7793f2fefdb5f899c76b282dea0004ea8bfe90e33166b419bacb665430a27ad69236dfdd1a39445b3467d882d74837e0e",
+    "previousHash": "731122a38652642b246ba3d7760a90a83f87424be31d08e01c7683b58533e8e9",
+    "hash": "cf67cde609371e04fd56f569bba196537a855db0770a4b001c31b514a0caef38"
+  },
+  {
+    "index": 714,
+    "timestamp": "2026-10-27T11:19:14.872Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793099954866,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7753"
+    },
+    "signature": "d9faacaeb0045d23192ccaeda8e2beaaaf929b21914ec70df702971400a15b9aab0b45e9e45f9107f559d2a1719fb5a0049b2f9c755798b82f4f483ce4404e09",
+    "previousHash": "cf67cde609371e04fd56f569bba196537a855db0770a4b001c31b514a0caef38",
+    "hash": "9f57abffc233da981298212ec6a16c3abf4f18c3a95ccb5860213bc5229297c0"
+  },
+  {
+    "index": 715,
+    "timestamp": "2026-10-27T11:19:19.894Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793099959885,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0749"
+    },
+    "signature": "1c5170f187c5325b7ceb51a564b44bed846b33098c9fd011ba4f259ffb9982413059b5683084866f50ecbaa15149cedb08ffd14b305a7642d269ab02abb0720a",
+    "previousHash": "9f57abffc233da981298212ec6a16c3abf4f18c3a95ccb5860213bc5229297c0",
+    "hash": "c16f7ebc1c380a429f4f7aeb74aeffb78c0c69ebd8d1d0a0986d458ac2342c6a"
+  },
+  {
+    "index": 716,
+    "timestamp": "2026-10-27T11:19:24.913Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793099964908,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6574"
+    },
+    "signature": "2adaa4feaf31e96a2649c89317888298823f091aeba16c8935ef4e4071119b0faba9b4a0dcba949964de5c2e84b1bac465f6a105ea8f0df458da441d56b1b403",
+    "previousHash": "c16f7ebc1c380a429f4f7aeb74aeffb78c0c69ebd8d1d0a0986d458ac2342c6a",
+    "hash": "0cc1dadd81ba00c4ec83fa81cc564d65d8ae441f2ccdd3b234e8f7c1f7271de6"
+  },
+  {
+    "index": 717,
+    "timestamp": "2026-10-27T11:19:30.061Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793099970051,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2857"
+    },
+    "signature": "af99751f8476c2ecae4dab61777ac7faf7ae53d1493ef9a5baf39a192e684a65739bd051af87de864bc98bf1d83ef8334607aef74afcb8d0db27df3f7924ad09",
+    "previousHash": "0cc1dadd81ba00c4ec83fa81cc564d65d8ae441f2ccdd3b234e8f7c1f7271de6",
+    "hash": "429eb15b2abe5f187e6585436198be31251c2bf2c186e168813ab2324eda51ff"
+  },
+  {
+    "index": 718,
+    "timestamp": "2026-10-27T11:19:35.082Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793099975075,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7465"
+    },
+    "signature": "a5a64cde51c94171702fc0f1b1939f6d58bfbeac6ea89b003d468adf7451fa95a4a7d3e3f72605c4fec9e0d1e8d3c8d1ddb53fc3a780fd121ebc5256203a290d",
+    "previousHash": "429eb15b2abe5f187e6585436198be31251c2bf2c186e168813ab2324eda51ff",
+    "hash": "604c8aa9c8e7ff894a8bb82f3190e5719fdd04a2dbacd480c28493faa942d1f9"
+  },
+  {
+    "index": 719,
+    "timestamp": "2026-10-27T11:19:40.098Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793099980092,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4561"
+    },
+    "signature": "2f6f06ab95aa07d7b1808a4afe36de9ab4d68deafb169161708485a451d2a493111760272c59214c1882de49dc61cdd8007711773f0af85b8a1f98eec1a81902",
+    "previousHash": "604c8aa9c8e7ff894a8bb82f3190e5719fdd04a2dbacd480c28493faa942d1f9",
+    "hash": "19bcf2f2db2c9e00965d19986b79798b135c13810daf1d2894f65ba50dfd287a"
+  },
+  {
+    "index": 720,
+    "timestamp": "2026-10-27T11:19:45.115Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793099985107,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2597"
+    },
+    "signature": "7be0d6ad5165befe21d90b23c5ea56c14ff26f70f855da6086ee94d764acc0f7a7cd27bddae1f423f18c37a9ecf0e03ead977d5d8fa2a4f716b34dd10c6c7203",
+    "previousHash": "19bcf2f2db2c9e00965d19986b79798b135c13810daf1d2894f65ba50dfd287a",
+    "hash": "a32ec9ebc12db363bb441cfe9200713e8bc23cec6eafb006ddf4d9d78ad694ca"
+  },
+  {
+    "index": 721,
+    "timestamp": "2026-10-27T11:19:50.135Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793099990130,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7306"
+    },
+    "signature": "c5f258c42107a2de220b939eb483c82f3d6872bdcea31e3245aa976206344a01fbb730d29e4e28b1d9fe0b6f0bd2fba2364d440a0bf0ed6c7d0cf078f88f3605",
+    "previousHash": "a32ec9ebc12db363bb441cfe9200713e8bc23cec6eafb006ddf4d9d78ad694ca",
+    "hash": "f935fa1072829ab100b17f03b03aba69cf59a86088a71837309153eabb11ac11"
+  },
+  {
+    "index": 722,
+    "timestamp": "2026-10-27T11:19:55.163Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793099995146,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1140"
+    },
+    "signature": "129eaf02560f7044cf474509efcf2781ad154dea4d05cb1459b60e84ca435e1f2a85babd49c0d99045a6fef68f1279f6c558d87f4a4f13b26eb2b5005672720c",
+    "previousHash": "f935fa1072829ab100b17f03b03aba69cf59a86088a71837309153eabb11ac11",
+    "hash": "155ba08d1584273e25430612d6c7aba58976a38cd0140c320fe8d27daeb11e83"
+  },
+  {
+    "index": 723,
+    "timestamp": "2026-10-27T11:20:00.198Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100000191,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5369"
+    },
+    "signature": "89fb0db14587c3517f6eae0c45c8722027930dd717f602e7d12fdf1dd4fbcc0c23e506c4d260e96ff5e6b7e1f9fca5b926b4aec50f4a9f40bfecd91dd4cfdf0b",
+    "previousHash": "155ba08d1584273e25430612d6c7aba58976a38cd0140c320fe8d27daeb11e83",
+    "hash": "8faabe93beca193cae134ffdf11708dba87583f3c8503fd7da50be77134f4763"
+  },
+  {
+    "index": 724,
+    "timestamp": "2026-10-27T11:20:05.252Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100005226,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0496"
+    },
+    "signature": "32fc0a31dec0ceead01a078ed945fab29a9db7765560f5df26386a02dd24ebc5d81161001159ed785305e6eded63721a24fdab64250a788fbaba24e8b778e500",
+    "previousHash": "8faabe93beca193cae134ffdf11708dba87583f3c8503fd7da50be77134f4763",
+    "hash": "5cd4b1c8ac2beb8899f174120ab5063045dee44a0babb3be060bb9fcb31ef42d"
+  },
+  {
+    "index": 725,
+    "timestamp": "2026-10-27T11:20:10.296Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100010289,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9972"
+    },
+    "signature": "e3d1edff437d68541a8829294f5b02a65505b89dfe6fa1a155b1831b84dcb21debba746628ae3b446d637f6a86bf9cb20fbf6e4d445e18f41718d76d96f02f0e",
+    "previousHash": "5cd4b1c8ac2beb8899f174120ab5063045dee44a0babb3be060bb9fcb31ef42d",
+    "hash": "0bca06fa6c6dfe19196d8c3bc1f64e69f913491159a5b0518a5cfc9d519be5af"
+  },
+  {
+    "index": 726,
+    "timestamp": "2026-10-27T11:20:15.312Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100015306,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5496"
+    },
+    "signature": "8683b82bc87aa7505cd77865aa090f71f1f91348e4debd0be6b7b72b7b63b7a91d58c12d82c295b5b2a72c2d12cba03cb1ccbcf9a13f6923a0586cc8732d560c",
+    "previousHash": "0bca06fa6c6dfe19196d8c3bc1f64e69f913491159a5b0518a5cfc9d519be5af",
+    "hash": "c2fac0a2141c18809008d969a23bc426c0d028eea9be8b65975e6773d250513e"
+  },
+  {
+    "index": 727,
+    "timestamp": "2026-10-27T11:20:20.351Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100020336,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9635"
+    },
+    "signature": "c2a5b4a777747d836a2e9a0be08adad4d47072ba0324e05d6b588e096ddbe3aeceab4dee4a47ca2900bb90d02d18c1fd8057331785f12994466a9d4f5ec79e0b",
+    "previousHash": "c2fac0a2141c18809008d969a23bc426c0d028eea9be8b65975e6773d250513e",
+    "hash": "262533dca746e27f5c12078a338d6e644bc9da313c1c81488484b29b38c54468"
+  },
+  {
+    "index": 728,
+    "timestamp": "2026-10-27T11:20:25.384Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100025376,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6708"
+    },
+    "signature": "810760ca504b3a961b7c8e2c55530a4a592bcc37afca894c8c4374bad01045c233e99b08e6f1854868a4de124d88c7556aca6173153f02b5e12b206760d2d80b",
+    "previousHash": "262533dca746e27f5c12078a338d6e644bc9da313c1c81488484b29b38c54468",
+    "hash": "cee45aa2253c577605dc9c817698f1be58c3e98553d9bfc43d6ead756575fae6"
+  },
+  {
+    "index": 729,
+    "timestamp": "2026-10-27T11:20:30.411Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100030403,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8079"
+    },
+    "signature": "c6de37753da858af14dd4a4c4fce5abc8d3a46bd52bc0c447337f7583088623ac61384e1e70a1cea9d873a5ca45aa72237c11c5afaa056719a61e024a4df2f08",
+    "previousHash": "cee45aa2253c577605dc9c817698f1be58c3e98553d9bfc43d6ead756575fae6",
+    "hash": "56d3338f75ed103bf5c37b69f79b95516a6fb3e40871c727f30b005998fb1827"
+  },
+  {
+    "index": 730,
+    "timestamp": "2026-10-27T11:20:35.446Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100035438,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7070"
+    },
+    "signature": "0baf45a2e373bf4dd0b068e9710f206e304713288e2fdf9cc99b17c0a18cba6a3f7f6ca3e8cf8c5c9fa9a36d9c3e996275bc780bb1d34f1dcb375ece8c03c409",
+    "previousHash": "56d3338f75ed103bf5c37b69f79b95516a6fb3e40871c727f30b005998fb1827",
+    "hash": "d41de10bae7c03aa779292806988a257534bcf3e9a88a05c0a75fe9507ad8c92"
+  },
+  {
+    "index": 731,
+    "timestamp": "2026-10-27T11:20:40.495Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100040487,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3366"
+    },
+    "signature": "4e994eff4e72650c20cf68b1906fbb99ebb44ba50dc51ad9f9bc1070e2d7dfb5683ecbb90bb11896e1a3a939d9bbff214ae11238970eb8f2c8f7890d3c184008",
+    "previousHash": "d41de10bae7c03aa779292806988a257534bcf3e9a88a05c0a75fe9507ad8c92",
+    "hash": "b8449105b643fed8df83fe2b21e46996eb19618dd6cdf0ad1b330c3b370d1366"
+  },
+  {
+    "index": 732,
+    "timestamp": "2026-10-27T11:20:45.671Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100045663,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0964"
+    },
+    "signature": "a0999eff9ae85602faf2ab3a0cb06e21924d384e9f063594ca8c92c7d7cb81a53c0a5074ee1aee6d0fc05f51e226b5c9c527346db2d70852c249631f3e949c09",
+    "previousHash": "b8449105b643fed8df83fe2b21e46996eb19618dd6cdf0ad1b330c3b370d1366",
+    "hash": "54aed4f6c3a191c2d10f729d1e118ea5cebc029d4aa1d3322d0979771a0c318d"
+  },
+  {
+    "index": 733,
+    "timestamp": "2026-10-27T11:20:50.696Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100050688,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8316"
+    },
+    "signature": "5bf846d788ea1889dfdd6857fefc334c5d3b37f6919ac1c7486bf03c310306263e99c49ed449d606cbdf69a1f745334b4c329f110588bea73b3d9cafe21d0608",
+    "previousHash": "54aed4f6c3a191c2d10f729d1e118ea5cebc029d4aa1d3322d0979771a0c318d",
+    "hash": "9f6f6737d5f314056c02cec2c373e6893a70208797125f7baddc47fd7cc14d36"
+  },
+  {
+    "index": 734,
+    "timestamp": "2026-10-27T11:20:55.877Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100055867,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9930"
+    },
+    "signature": "96f2e432501b185a381ea0a58d7493deca421b603e7fef14d5eacca19c0551a154b13e5027951b89c334ced9d73009e4aa1d125ca67915b3989d56d4dce3540f",
+    "previousHash": "9f6f6737d5f314056c02cec2c373e6893a70208797125f7baddc47fd7cc14d36",
+    "hash": "3d89e9d1518d5ad51882273ed76942b4bf0629e76c13660a5c6bac566e2df79a"
+  },
+  {
+    "index": 735,
+    "timestamp": "2026-10-27T11:21:00.901Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100060893,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5532"
+    },
+    "signature": "0493074c0d0b806e420ec6d1b478c373a3ceb429ad04a882a858b81db7537a56b0f52813da5ab5f2481da128a834f183990b36cb21b22772a973238660ad7404",
+    "previousHash": "3d89e9d1518d5ad51882273ed76942b4bf0629e76c13660a5c6bac566e2df79a",
+    "hash": "bad5a19bfc76401efcf9939dee0cec12ef83f6411bd07fee2a21a25205cf2fab"
+  },
+  {
+    "index": 736,
+    "timestamp": "2026-10-27T11:21:05.930Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100065923,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3843"
+    },
+    "signature": "9136cddc44003a1d8a16788977effe9b4adb66b7e2b335663f599c7063feb854e2db6779fc07a354e8d121dd816ebf60de6f68e240920bc319199b756f413005",
+    "previousHash": "bad5a19bfc76401efcf9939dee0cec12ef83f6411bd07fee2a21a25205cf2fab",
+    "hash": "922c3f449963a57420c9da69f7c0ef52ae10fd4cb8f97881ec44a1670577291a"
+  },
+  {
+    "index": 737,
+    "timestamp": "2026-10-27T11:21:10.960Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100070952,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4945"
+    },
+    "signature": "139bd974ca92979091af4588eedf36b59c76b603fcaf1dd4c19df6e4f6216f4e52c9701835a661f70b366e37ab864ddc79f74a55d8d905f052f7b556755d7909",
+    "previousHash": "922c3f449963a57420c9da69f7c0ef52ae10fd4cb8f97881ec44a1670577291a",
+    "hash": "c818123fef45d17dac096525fb107509f401004dbe3d43abdf20944185a5385a"
+  },
+  {
+    "index": 738,
+    "timestamp": "2026-10-27T11:21:15.979Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100075969,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9235"
+    },
+    "signature": "cb237014f95e51281b186b6eb36d9929bedacc1b466817f1033c448294881afb4005908f251fed463d9d70b04c2cca53e36dc1d589dc49c967d231fce5be4c00",
+    "previousHash": "c818123fef45d17dac096525fb107509f401004dbe3d43abdf20944185a5385a",
+    "hash": "e9fa7b3b0db9f80ca7de315c21a7780e21fe0e18f83df370f2838f558513a9d5"
+  },
+  {
+    "index": 739,
+    "timestamp": "2026-10-27T11:21:21.007Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100081000,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6577"
+    },
+    "signature": "e9bf8f88724ad5b013bff9895d8ac2a4164da7203fcf04aba89859f8ea4cb4747bbd0dbf82b8974ef5ed74f7bdffa2538579d58cfb7802f459b1f1846ec0d80d",
+    "previousHash": "e9fa7b3b0db9f80ca7de315c21a7780e21fe0e18f83df370f2838f558513a9d5",
+    "hash": "62f135bc0c5ea4a263af2af8c832bf96bc1ca5ad93d9decec1572201da82141a"
+  },
+  {
+    "index": 740,
+    "timestamp": "2026-10-27T11:21:26.313Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100086308,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2727"
+    },
+    "signature": "18a160ee206dfbebd5164323eedbd99f4c077c391a6695379bf414359f001af3a585ef33754e53e501506bf3773df5c4ffa58487bf4cb8d1a632f8fc3893b706",
+    "previousHash": "62f135bc0c5ea4a263af2af8c832bf96bc1ca5ad93d9decec1572201da82141a",
+    "hash": "df9dcee70f89d6f78ab8d7ba69b99e7c818f79825c4fd30c51de063b80f5f34d"
+  },
+  {
+    "index": 741,
+    "timestamp": "2026-10-27T11:21:31.846Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100091840,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8207"
+    },
+    "signature": "ec2e79eb8dfbc641ac703127543e0ad7192e5b461d9b1c10ce3a1bd201eebb47ae769c4762815d90c36289312930e5615a46806b100bd320c5c976e05ca26105",
+    "previousHash": "df9dcee70f89d6f78ab8d7ba69b99e7c818f79825c4fd30c51de063b80f5f34d",
+    "hash": "e37df04ae7c5a131eb19af5c34a3d25991e9108628fdecf012502671bbd2cea2"
+  },
+  {
+    "index": 742,
+    "timestamp": "2026-10-27T11:21:36.863Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100096857,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0772"
+    },
+    "signature": "e2f1216008e86e75fbb37fdca89ca868c475086ed625cceaaae293b4a3a6a5597df5454c6f61400f238bcb51ea23277a027be5b4367e281d57bad0904c9fda08",
+    "previousHash": "e37df04ae7c5a131eb19af5c34a3d25991e9108628fdecf012502671bbd2cea2",
+    "hash": "2fd088d7d514f26de5e6466cd1e63a19001b32670117ece45c3e00b09664183e"
+  },
+  {
+    "index": 743,
+    "timestamp": "2026-10-27T11:21:41.880Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100101874,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7240"
+    },
+    "signature": "0a454c0e828c455d66a18823b4b45da80e6100483ec57e95ee68a6cbc8a4785836f3452b1a8a1382c50198f79fb0860cd96034a24760ab4509fe450677b52000",
+    "previousHash": "2fd088d7d514f26de5e6466cd1e63a19001b32670117ece45c3e00b09664183e",
+    "hash": "5cc66c8e4d009601465ef6b6fe02c3f0d48313b4e68ebb41421c768147d3a737"
+  },
+  {
+    "index": 744,
+    "timestamp": "2026-10-27T11:21:46.894Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100106888,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2875"
+    },
+    "signature": "67e0d1aec91615929998fb76967af78b35bb1af372d014fe426df3d96c45fc0e5b13e2a6f49f4a257f256b6d9a10f772ba09aedf54ced7557e08106bceb78b0f",
+    "previousHash": "5cc66c8e4d009601465ef6b6fe02c3f0d48313b4e68ebb41421c768147d3a737",
+    "hash": "dbba31d5f9bc526674e249352d769db860ccd7ed3e2b76c2543dc3a99bc6ac8e"
+  },
+  {
+    "index": 745,
+    "timestamp": "2026-10-27T11:21:51.922Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100111914,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7474"
+    },
+    "signature": "21dfca25a937b7e18d6d72e85efa9c27c7de8625c67923017ff91ab3dd3fc83851397d2c2d3e7222a3f4c82b660208a9f168b9a89dc653837731b2091382750d",
+    "previousHash": "dbba31d5f9bc526674e249352d769db860ccd7ed3e2b76c2543dc3a99bc6ac8e",
+    "hash": "a5d9a0909932ba12aeb265028c9ebd1a731f261e15be37f0cebd3af119b9428b"
+  },
+  {
+    "index": 746,
+    "timestamp": "2026-10-27T11:21:56.936Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100116928,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3212"
+    },
+    "signature": "f1be6a2abc8864675110b740fd9cce778aed5fa27274dc58c4ad1f574e14ca9d3d9d2bb2915ae08aaea460b9bf1e0a70a57047f9dec27b6d8594a2387825410a",
+    "previousHash": "a5d9a0909932ba12aeb265028c9ebd1a731f261e15be37f0cebd3af119b9428b",
+    "hash": "b176392843c3014746a7d01a02464970357963758c86880d7fb03fc4960ca6c4"
+  },
+  {
+    "index": 747,
+    "timestamp": "2026-10-27T11:22:02.086Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100122075,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9487"
+    },
+    "signature": "08918bb7d15ad78b92cc1f2608eceecb0d45ea8d240e24286c1b1d6533d8dcb98f5b6460f45953c3b6e687d465f7b8e246b02e9c7450e2a9ffa6cf5e2960040c",
+    "previousHash": "b176392843c3014746a7d01a02464970357963758c86880d7fb03fc4960ca6c4",
+    "hash": "4966346467a404171aaf7500bb8b6e3b74c1e142cbfdaf2a5e21ad4f8bfde4cb"
+  },
+  {
+    "index": 748,
+    "timestamp": "2026-10-27T11:22:07.109Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100127102,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1861"
+    },
+    "signature": "6c4738634974574216f4adf49717f779731907f6c0265f6cf2007a7c0809228081ae4f104302b2c66c43cf1a55aaa14260e159b4f01e8f99998847a299f17603",
+    "previousHash": "4966346467a404171aaf7500bb8b6e3b74c1e142cbfdaf2a5e21ad4f8bfde4cb",
+    "hash": "454a2ef2cd33d62b978a8b42f222513a2e6619609414eb718110df8f17a83b6d"
+  },
+  {
+    "index": 749,
+    "timestamp": "2026-10-27T11:22:12.125Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100132118,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5806"
+    },
+    "signature": "ebbe6c34a3c30eee164a3282c3125eca2be4ca87e778de587a56463476158bfc1e113dc34e9b2373e537d2599529618666049171bd8f11a960df5cc0413da40f",
+    "previousHash": "454a2ef2cd33d62b978a8b42f222513a2e6619609414eb718110df8f17a83b6d",
+    "hash": "d58f684ba992fd416caf2335032ef65439d55470ba20cb23cecd47c0cd822ec9"
+  },
+  {
+    "index": 750,
+    "timestamp": "2026-10-27T11:22:17.139Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100137133,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9886"
+    },
+    "signature": "b917d716752c54137794538aae241f709cf8b9da67c8fb7b090a32c57b5133eefae56a71bf66993e275bec8da7dd162ad221445951fa01a7797a28f721e6f809",
+    "previousHash": "d58f684ba992fd416caf2335032ef65439d55470ba20cb23cecd47c0cd822ec9",
+    "hash": "9e4766ec1aac803a6d6a5fd597baa9fd6f981d93de7d3c3fbedc06f20ee895f1"
+  },
+  {
+    "index": 751,
+    "timestamp": "2026-10-27T11:22:22.156Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100142150,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1213"
+    },
+    "signature": "3f0e6f9adb44f39752f525d696616382df7ddbf3ad90216e65bed83e79b01b5d552b6d9ee1939a3efb7745620065fd07d44d0e7a4669462d043edc4fb3b2df0c",
+    "previousHash": "9e4766ec1aac803a6d6a5fd597baa9fd6f981d93de7d3c3fbedc06f20ee895f1",
+    "hash": "cf89b16df121344dae74aa821e621e6c8857a4973bbe8793d5ab582dc0b9ad7b"
+  },
+  {
+    "index": 752,
+    "timestamp": "2026-10-27T11:22:27.247Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100147223,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1613"
+    },
+    "signature": "6474a5e5d59b28a4ad9238918cf5c2df6df90cd4742759904783233f354c93661f6545d70a2672b2a43cc6bb5d8aba245d0a7985ae50fa545c14ff8492f38f0a",
+    "previousHash": "cf89b16df121344dae74aa821e621e6c8857a4973bbe8793d5ab582dc0b9ad7b",
+    "hash": "cea76c129db6cdb2e5dd90aaaafe84697605526e49d45a798df897be403f8f58"
+  },
+  {
+    "index": 753,
+    "timestamp": "2026-10-27T11:22:33.300Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100153291,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8211"
+    },
+    "signature": "e52e4e487a3604c7bcb98143c57021c1b817d7c808f0c72af448e624b77ea2cd09eda89b15e0c6c33165e744cfc70ba097b0a81da6030b20e8c8e04bad56d507",
+    "previousHash": "cea76c129db6cdb2e5dd90aaaafe84697605526e49d45a798df897be403f8f58",
+    "hash": "a39f12ed05c25cd8980a09c99ec6219f61d8cdef6ffa6dc3ced4b2a74c30eeca"
+  },
+  {
+    "index": 754,
+    "timestamp": "2026-10-27T11:22:38.357Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100158340,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8842"
+    },
+    "signature": "d75353342fa7cbc84ce171edbd6c4e064234e6220e0c3d85f6c6f33cbab2dfdb46f06c35f9b637a53ac1e65edb21cdcd2e95553e6cb5c99edaee63bd0b37e20e",
+    "previousHash": "a39f12ed05c25cd8980a09c99ec6219f61d8cdef6ffa6dc3ced4b2a74c30eeca",
+    "hash": "212b1beb4f5c9c41f8a2b45e5af68c0e963b05d97ec1f01fd59979617ce6a300"
+  },
+  {
+    "index": 755,
+    "timestamp": "2026-10-27T11:22:43.483Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100163474,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7581"
+    },
+    "signature": "64d8b8bc28de176b9852632ee92a9c4d953e8e9e0966f710e99bbb9643765795d9cc2f96a61f7764a1e30e1413ccf7a68c9df2fe2d235405e796a01cf8781509",
+    "previousHash": "212b1beb4f5c9c41f8a2b45e5af68c0e963b05d97ec1f01fd59979617ce6a300",
+    "hash": "6b6c3fabefdc221cfce00ad3696e021672ee16d02082b9bc68119ddaf9c592b2"
+  },
+  {
+    "index": 756,
+    "timestamp": "2026-10-27T11:22:48.496Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100168489,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8563"
+    },
+    "signature": "0dd3035c43c9b80a2b0ba3280aa90ef3b40fb055bd7c10e902b78e58ab59ae6e5b6688042c1a44378cf0479918cb415833c58354b33b00ef34c9548489f10607",
+    "previousHash": "6b6c3fabefdc221cfce00ad3696e021672ee16d02082b9bc68119ddaf9c592b2",
+    "hash": "ff1f3f186efb716b859f47ebf774b9209a4bd4ea9d46ce52186aba7fe70ebdba"
+  },
+  {
+    "index": 757,
+    "timestamp": "2026-10-27T11:22:53.517Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100173507,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3621"
+    },
+    "signature": "6daf16d52075c51d3e5aacfec6954e37e5bbf9d77f7622cdecb3eadea964d366ff416570dacb871645bcc931fe5328579b6bb1ac7d2b9f469fda9a578fbef803",
+    "previousHash": "ff1f3f186efb716b859f47ebf774b9209a4bd4ea9d46ce52186aba7fe70ebdba",
+    "hash": "54d2800f29f58963c5fda153f1da9bbd41db564ebb38263e06884d115aa63db0"
+  },
+  {
+    "index": 758,
+    "timestamp": "2026-10-27T11:22:59.141Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100179127,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2084"
+    },
+    "signature": "f34b83f66b5c622859a70f4f93b3271259793e556dcb737af54aaf7e7c3a79d19b8863c45cf7aa797d2fbc55e18ffc0f46bdce1026f81953f8169555ab95c305",
+    "previousHash": "54d2800f29f58963c5fda153f1da9bbd41db564ebb38263e06884d115aa63db0",
+    "hash": "a45e68c10d2165061238af150ef1b18660ba9ad9d36729063e6538c32aee659b"
+  },
+  {
+    "index": 759,
+    "timestamp": "2026-10-27T11:23:04.170Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100184164,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2205"
+    },
+    "signature": "7fe2b5722b715c6e90965a88eb2aa2ffd808926b852442d0c986927c163ba3830a872da471429aab69c46b971ab2d37bbe2f1825c507a68f53916ca5abd2ca00",
+    "previousHash": "a45e68c10d2165061238af150ef1b18660ba9ad9d36729063e6538c32aee659b",
+    "hash": "06e0f959ad82a4e4d4effcc24c857807c70e766851b9b4ebd212448004890bc1"
+  },
+  {
+    "index": 760,
+    "timestamp": "2026-10-27T11:23:09.186Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100189178,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6575"
+    },
+    "signature": "a0f65fb71970a0c52062a26b1d7b10ab4983277d8b38d1b4e59ebeb1fad4fb403894bdbdf485119f9f18d6b20b93395f8990925adc170aba567c4b6d86986006",
+    "previousHash": "06e0f959ad82a4e4d4effcc24c857807c70e766851b9b4ebd212448004890bc1",
+    "hash": "3df8600452fc7aff66ee53b47edde2f5d5a95ac766db37518e3336a73b43dbb2"
+  },
+  {
+    "index": 761,
+    "timestamp": "2026-10-27T11:23:14.264Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100194254,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0554"
+    },
+    "signature": "06a0601e633075f6ece270657eea73b7c6bf81179bbba03d76f17c0cc30bfa16f2698ab3beb2e43c73f593ae6cf69dd4a9adc6c0d5c6b57b8a799a5bff997104",
+    "previousHash": "3df8600452fc7aff66ee53b47edde2f5d5a95ac766db37518e3336a73b43dbb2",
+    "hash": "16bf6405c8450eb7a8bd48df7bcd7641714606984daca287a5b834d5d70cdfb0"
+  },
+  {
+    "index": 762,
+    "timestamp": "2026-10-27T11:23:19.313Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100199307,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5777"
+    },
+    "signature": "7b95a92d95b427517775a55065a59347587ad2295a5cc2877d00c18f71acf4a75188ce22da000f3513bc25df18d9c4f4437e0d4ebfce3c2363d830cd73d30900",
+    "previousHash": "16bf6405c8450eb7a8bd48df7bcd7641714606984daca287a5b834d5d70cdfb0",
+    "hash": "6e913638c878f6b8cd219f66a9fa7ba55a36e7a3fa2144aceab915a37d2f61f0"
+  },
+  {
+    "index": 763,
+    "timestamp": "2026-10-27T11:23:24.419Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100204377,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5845"
+    },
+    "signature": "c77ff822c0431cd026a8f7522fc21e8f76c1edc182637707be3c9bb1929d79a354af084ceff28b78362baa66861db2e5a9f951c6131033f003b3129fc355e908",
+    "previousHash": "6e913638c878f6b8cd219f66a9fa7ba55a36e7a3fa2144aceab915a37d2f61f0",
+    "hash": "9e5a8ea2a33cf9720d4048c38a0dcaf1864e4ac9f3813d9ca9741b3f8d82e1f5"
+  },
+  {
+    "index": 764,
+    "timestamp": "2026-10-27T11:23:29.470Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100209465,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5473"
+    },
+    "signature": "e422100509d04567c287bc54faebe4891123245260915c57c0dac155bb30fe526033437684ea1d671b88b5a12c80fe66e1d137718580adc8fcf7237acea2b907",
+    "previousHash": "9e5a8ea2a33cf9720d4048c38a0dcaf1864e4ac9f3813d9ca9741b3f8d82e1f5",
+    "hash": "31f22ae8df0777ceced1432e6708b5e74c6905588e4edeebcd0f19890f710d79"
+  },
+  {
+    "index": 765,
+    "timestamp": "2026-10-27T11:23:34.502Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100214495,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1323"
+    },
+    "signature": "7fbb75fa7dd64ff7b9af427f0b1223b5d0ce3129e3031e99f2b2a56b8869ce606dd177cf0004ff53a0524c36285381a96957d2812445578846e283beaa1a0b02",
+    "previousHash": "31f22ae8df0777ceced1432e6708b5e74c6905588e4edeebcd0f19890f710d79",
+    "hash": "0dbc81818b7aa99987093469668681841cec7bde22d1cf3572329a620e24a48d"
+  },
+  {
+    "index": 766,
+    "timestamp": "2026-10-27T11:23:39.700Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100219688,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7727"
+    },
+    "signature": "2c04976804e4d7a7005547d12df0bfda366687935ef8877b595748251ef8bde392c86bf7145554ed327ec755b64b17f2af4c57e8e3be6e7067d5d7a1f66d7d03",
+    "previousHash": "0dbc81818b7aa99987093469668681841cec7bde22d1cf3572329a620e24a48d",
+    "hash": "7793d1ccab840400d96bc33012d38476d444650907fd74bd17bd8ea079e1d4fa"
+  },
+  {
+    "index": 767,
+    "timestamp": "2026-10-27T11:23:44.733Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100224723,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3421"
+    },
+    "signature": "b524fdb8d1754f06ea4e3679c186aea6bf3141dfe943a0f1efca85f71036254e25f1cffbbf48f741630de988dd48c3d3e36006ace5de45106f5e15e4b93b1b0c",
+    "previousHash": "7793d1ccab840400d96bc33012d38476d444650907fd74bd17bd8ea079e1d4fa",
+    "hash": "e76dac80e7ae9a1d50cf5ba99ad3a8847eb94fe73eb98de8f248b905c5a379f8"
+  },
+  {
+    "index": 768,
+    "timestamp": "2026-10-27T11:23:49.888Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100229883,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7420"
+    },
+    "signature": "f832026c016a8b99d06e42053b7c941164a685314b0aac6e00978eccb79bbeb433886d17046795d7b00a99a482887f05cd7c9a662481b20896116ac3026e0c0a",
+    "previousHash": "e76dac80e7ae9a1d50cf5ba99ad3a8847eb94fe73eb98de8f248b905c5a379f8",
+    "hash": "8db8fc6fba01898eb6dabc50bacb81c361140b7ee62866266b3ff5e5eea80067"
+  },
+  {
+    "index": 769,
+    "timestamp": "2026-10-27T11:23:55.383Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100235377,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8002"
+    },
+    "signature": "ddc73603ee82bd7a4d3783483cf0b0ac219ffdb11ff4c6d96ed98a1dba1d0c2cfe2b41d644f41bd4c0b0860848c3f886ea83a43a59e496dbe0f762c0f2a44d01",
+    "previousHash": "8db8fc6fba01898eb6dabc50bacb81c361140b7ee62866266b3ff5e5eea80067",
+    "hash": "2962c6cf18185ce9c647e3f163fbae4ac8e480ea9215b08fa5810e08d65cceef"
+  },
+  {
+    "index": 770,
+    "timestamp": "2026-10-27T11:24:00.563Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100240555,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4186"
+    },
+    "signature": "60f2ccda86e3b84be196e1b916093e508346e7374c047ede486b8f002950b546a4ce1a2d3ca404b01af5384736c4fee185780a96bb030845ae4a4245dc04790e",
+    "previousHash": "2962c6cf18185ce9c647e3f163fbae4ac8e480ea9215b08fa5810e08d65cceef",
+    "hash": "35998b3a1659b3f9e7e711863d10c2b068ea25d487f974edd4cf2d2929672f0b"
+  },
+  {
+    "index": 771,
+    "timestamp": "2026-10-27T11:24:05.592Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100245583,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6927"
+    },
+    "signature": "e21d620842fe6e0b2910dad4784592ac5a36ce9ee950f82c595c064ac7b65ce84150936201859100207d18fed21adfb6478d94ec90e486c20ee16a3e6be9390b",
+    "previousHash": "35998b3a1659b3f9e7e711863d10c2b068ea25d487f974edd4cf2d2929672f0b",
+    "hash": "375f2904ac76f6fdcf2ff4f2b4c9a5fb76dd465d841a017e6defab663b56b850"
+  },
+  {
+    "index": 772,
+    "timestamp": "2026-10-27T11:24:10.614Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100250604,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4929"
+    },
+    "signature": "9b882121ed7bc63cf2485511b4ed99d70cc0ebeb31c4d0ec94d6d391cd8d1a9ac973737b11ed68fd563a019314d0e62da36198362426e6e768ad70a1ead1e000",
+    "previousHash": "375f2904ac76f6fdcf2ff4f2b4c9a5fb76dd465d841a017e6defab663b56b850",
+    "hash": "fda156b93a285fe1fd2885690e27c0adab4f0ee0d5df3864bd7f03783b11a139"
+  },
+  {
+    "index": 773,
+    "timestamp": "2026-10-27T11:24:15.646Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100255629,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3618"
+    },
+    "signature": "61d5343f4868022548f2219b7d7c0ec0ef1743bafa9056a980c0a0981cc422805829c5d94f622b7ce41d494397362d9e856b67e410e5a60537670341f302a20c",
+    "previousHash": "fda156b93a285fe1fd2885690e27c0adab4f0ee0d5df3864bd7f03783b11a139",
+    "hash": "94bf4f811f7ac56bb34df8ec1a7eb4bc87d7862bd5db12cd3d76efd49b3aaf1f"
+  },
+  {
+    "index": 774,
+    "timestamp": "2026-10-27T11:24:21.441Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100261434,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1248"
+    },
+    "signature": "312aae4ff0b7f0727b7e0db87f9b3e641b907b9baf9d18d0d46c2109d5ce311023a807fd1211556036ec7842155a7fb69f2276bb94d2827a599d1d14a06f380f",
+    "previousHash": "94bf4f811f7ac56bb34df8ec1a7eb4bc87d7862bd5db12cd3d76efd49b3aaf1f",
+    "hash": "7f643644bfcbcb9d33c9fefc907e50b43291b35183b40733f28c2291d5ebebd8"
+  },
+  {
+    "index": 775,
+    "timestamp": "2026-10-27T11:24:26.630Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100266625,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4730"
+    },
+    "signature": "9a0ba6ae2eb9c6d4b7b5db2970e6b22d3518d50bf81a060beddafa9fa478326ac85c39598f4ee6b95ec77257cd338d1796929eca5598f96ce2d852aa16dfcd01",
+    "previousHash": "7f643644bfcbcb9d33c9fefc907e50b43291b35183b40733f28c2291d5ebebd8",
+    "hash": "c8168630162f2a3d0b986174e0d2b50cf712622207e0e9ed4b70a0d0d16f39e8"
+  },
+  {
+    "index": 776,
+    "timestamp": "2026-10-27T11:24:31.645Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100271639,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7101"
+    },
+    "signature": "eca017d9c2c11ba6caef9e4f03951611f4e42b2bb21283ee1bc8602a3defcc7b3e59acf2f0e78ee7f33bcfcdfe4ed93905eebdded4c9c461aa241ec2b0f5e60f",
+    "previousHash": "c8168630162f2a3d0b986174e0d2b50cf712622207e0e9ed4b70a0d0d16f39e8",
+    "hash": "f7c17c6988f318db10de7b5d4615f15dc91113debe70945fe7ade236708b5822"
+  },
+  {
+    "index": 777,
+    "timestamp": "2026-10-27T11:24:36.662Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100276656,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8148"
+    },
+    "signature": "7d0cbcbd8b73e3f649735bef54fca20618b288c9d0f6a803b6e3b80bdf2d6b20eb7dbb456949b14b15de39d976683e0a3e06cda121a26742b1db65610d5c2703",
+    "previousHash": "f7c17c6988f318db10de7b5d4615f15dc91113debe70945fe7ade236708b5822",
+    "hash": "e953b5720eb4b0e8a8b3d554f3a1bf02d8c7c7f3b1e12498c2bda46c1f141530"
+  },
+  {
+    "index": 778,
+    "timestamp": "2026-10-27T11:24:41.862Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100281855,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4153"
+    },
+    "signature": "97e9d7371b4883cf70fde23c1e0454528a4109577558ecda3a1dfd0eb3fd14e11618a43c445be6b125e4f9b1bef6dc32c8c33f186df79084b266c77b6c66cb0b",
+    "previousHash": "e953b5720eb4b0e8a8b3d554f3a1bf02d8c7c7f3b1e12498c2bda46c1f141530",
+    "hash": "6343ba3ef30d4183c9a08abf8c572b995a55f5e8b93b8545150884c64a436d32"
+  },
+  {
+    "index": 779,
+    "timestamp": "2026-10-27T11:24:46.880Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100286873,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1827"
+    },
+    "signature": "273e0de2585aa08f206d1044c815ecad9c57209a355eddd6473230a36edf62beda7aeffedefed014f07b10e2126a2d3b38b90128acd749d62fc897eaa0ccc80b",
+    "previousHash": "6343ba3ef30d4183c9a08abf8c572b995a55f5e8b93b8545150884c64a436d32",
+    "hash": "1891c25b877a4e93d1ed9d6e21a3b2aeb5bb79ea3c3a7e3e9a0a9ec90feb99b6"
+  },
+  {
+    "index": 780,
+    "timestamp": "2026-10-27T11:24:51.897Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100291890,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2120"
+    },
+    "signature": "8ae1d7e8a39c50510d243bcc13efb9c8dcb19b7a2a93bee4971cde828c8bcd660c8b97ea8ef62ca778a16ce9af9d5bcb2197d44f152aedc308535a35ddd4140e",
+    "previousHash": "1891c25b877a4e93d1ed9d6e21a3b2aeb5bb79ea3c3a7e3e9a0a9ec90feb99b6",
+    "hash": "bd536cdde4f7c8156caa5b8b028706aacafafb6d2db8464301beb71f7a72cb66"
+  },
+  {
+    "index": 781,
+    "timestamp": "2026-10-27T11:24:56.921Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100296915,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6052"
+    },
+    "signature": "6b881a81cbf192a5d6806a9eef0485577171254456a362db7891d8f9806c8910f1b33bb45cda31c2695c13ff144a009d8babadd9b9b1a6d038e2311f17ecae04",
+    "previousHash": "bd536cdde4f7c8156caa5b8b028706aacafafb6d2db8464301beb71f7a72cb66",
+    "hash": "db636d63ef990a8282d251e74867e24ee6dc632f5f54531ec3bea80e1ca82d4b"
+  },
+  {
+    "index": 782,
+    "timestamp": "2026-10-27T11:25:01.942Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100301936,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0191"
+    },
+    "signature": "7e56dca91a69c1b8837e77e7d7b6f5f95bbd3bfab1534077a6fef82e4d557578d39c5a6c991996761e2fb77b5dcda4943aa4d5bec1abef050ccf05e4d392cf03",
+    "previousHash": "db636d63ef990a8282d251e74867e24ee6dc632f5f54531ec3bea80e1ca82d4b",
+    "hash": "accdc1bd7273f103bd318bae5e02dad1502e78204a2ef1f7d04001434af2f608"
+  },
+  {
+    "index": 783,
+    "timestamp": "2026-10-27T11:25:06.954Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100306947,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4975"
+    },
+    "signature": "90905e6fe6551f64f52b4fcb05aae6a43c8c400f462f8e00a14fd7b345a8a5ef8e9b5080a6f71a17ed633d2c6412aa343ce1a40948bc1b1eb441b6e5744fc504",
+    "previousHash": "accdc1bd7273f103bd318bae5e02dad1502e78204a2ef1f7d04001434af2f608",
+    "hash": "60ad95f17ddbf532c746c031e5e5e15503467157e7823a514dccb087f04f4edf"
+  },
+  {
+    "index": 784,
+    "timestamp": "2026-10-27T11:25:11.978Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100311971,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2074"
+    },
+    "signature": "26abed8ade5409fe861a33c7db1ae7508ad35a27fd15fcd9c3febf213cf193783fa380d86f79acc74bcbfb7d77989aac6275a350999dbbc6909b576a47f4d600",
+    "previousHash": "60ad95f17ddbf532c746c031e5e5e15503467157e7823a514dccb087f04f4edf",
+    "hash": "7cbd514cccbeb2cdbba2ca89f8f4b030886a50f310f5a70111c6fa2916e470cd"
+  },
+  {
+    "index": 785,
+    "timestamp": "2026-10-27T11:25:17.949Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100317932,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6199"
+    },
+    "signature": "734a1b683783c631714bdb0542ed217a43bee3172db1ba2d33caf51adf0d444b60da0d15059653c4222f2b01bd5a9573053b7093e0e2b6814fc44aac62ace902",
+    "previousHash": "7cbd514cccbeb2cdbba2ca89f8f4b030886a50f310f5a70111c6fa2916e470cd",
+    "hash": "1ffe9f00823e0dcb6fe303618ce3ce1fb75322f0c174ea64ffe5c4aca1c36dd3"
+  },
+  {
+    "index": 786,
+    "timestamp": "2026-10-27T11:25:23.026Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100323016,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4493"
+    },
+    "signature": "3ffb19570ac15d9465b83670922b6db7e50b7989a921d0e5c087f7c4a5a99cc0ab2e44d034334dc619e92a0183af5a550e7de8601ff6da22b9c5cc29aafb820d",
+    "previousHash": "1ffe9f00823e0dcb6fe303618ce3ce1fb75322f0c174ea64ffe5c4aca1c36dd3",
+    "hash": "bcb9b6b8aee781d049d63e4a546c654ad97ac49d7aff6f30930a0f942cb3cd3b"
+  },
+  {
+    "index": 787,
+    "timestamp": "2026-10-27T11:25:28.043Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100328035,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5767"
+    },
+    "signature": "c207310c15378452be2b9db90c37fbfe65df16cce38c2e9e3193bc9b39ee659741b35e8ab63767701d339ce07a66fca42dddfc6d35a48db75ee68c5761f9be0d",
+    "previousHash": "bcb9b6b8aee781d049d63e4a546c654ad97ac49d7aff6f30930a0f942cb3cd3b",
+    "hash": "21bb3e5df731b287c43ef3a892e6da75f3c2034d22977cd5d7adcaf89c7e52f7"
+  },
+  {
+    "index": 788,
+    "timestamp": "2026-10-27T11:25:33.056Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100333047,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5092"
+    },
+    "signature": "e4213d406a65ff6d3f01405ef89f453d0bb7bb6a99ec20846626f0e922dafe8209dde2e023c29ddc93711fe471a4ea6b7d895195dfd5ce2ecf06bcd918a0770b",
+    "previousHash": "21bb3e5df731b287c43ef3a892e6da75f3c2034d22977cd5d7adcaf89c7e52f7",
+    "hash": "f9de9d9e004b53602c72add040b082e3429a78683788b5859ce043cbbe9fbeef"
+  },
+  {
+    "index": 789,
+    "timestamp": "2026-10-27T11:25:38.077Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100338071,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2566"
+    },
+    "signature": "f5c6b1808165365fa9ce0755f604f2545f20fdbe704d62f1baade1afc4bdf97ddb52b1e7500023fcda24ea949a13797ec25438f4326663a3dcabbc34f2be2d07",
+    "previousHash": "f9de9d9e004b53602c72add040b082e3429a78683788b5859ce043cbbe9fbeef",
+    "hash": "880a9d204953a322d6dba0ff72eea1b313b2bfbfe54ea28708c50b31c55a5c07"
+  },
+  {
+    "index": 790,
+    "timestamp": "2026-10-27T11:25:43.101Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100343091,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0039"
+    },
+    "signature": "e4031d576f0478e0375030b6e2ca51b445a7c8fb58c5f9e31912108dfa6c79a5506c7d0691100b71a540742d3e8e3530b96ae2f6fafa92bfe29cd881e85fdc0b",
+    "previousHash": "880a9d204953a322d6dba0ff72eea1b313b2bfbfe54ea28708c50b31c55a5c07",
+    "hash": "5f7250333475bfd4b9e768bc9d5833ef3eebfc908c5eeee5402cf2e7c0a4b8a2"
+  },
+  {
+    "index": 791,
+    "timestamp": "2026-10-27T11:25:48.641Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100348630,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4448"
+    },
+    "signature": "b9ea2700a301cbfd3810cb451422cb914de5363b00fc9022339a9b47a0ff8468f17c899042fead21599a558324904282da32fa2768e372fb4d97a2ace7954c03",
+    "previousHash": "5f7250333475bfd4b9e768bc9d5833ef3eebfc908c5eeee5402cf2e7c0a4b8a2",
+    "hash": "18cacee0c93b03f2f71071eff3b0216009fff63a47712e3ec3f921e536fe44bf"
+  },
+  {
+    "index": 792,
+    "timestamp": "2026-10-27T11:25:53.661Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100353655,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2296"
+    },
+    "signature": "26f301f60696f77b88521f4864e2a02b007ec3f0aa1f6d9055505c98127db05ea4894fa6f09b6fb9b51493d5ddcb2b5e53c5a45d470e2dbf836a82b0ead97808",
+    "previousHash": "18cacee0c93b03f2f71071eff3b0216009fff63a47712e3ec3f921e536fe44bf",
+    "hash": "7d07252c366440cc9dfcf19acb0dce91ac8a4181e565a1ee456c4464f7130419"
+  },
+  {
+    "index": 793,
+    "timestamp": "2026-10-27T11:25:58.704Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100358689,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1891"
+    },
+    "signature": "0bbbc4393a5d814b9df7d0155fbef1c8be294cb37b7f823428e714a2e7ba3b6a2e6d3c72fb4108db5f39d2994ec939595ccfe64dc33149b38ef7595c85d5d306",
+    "previousHash": "7d07252c366440cc9dfcf19acb0dce91ac8a4181e565a1ee456c4464f7130419",
+    "hash": "db64e23642e379f15fa02ef8b1069bb8ebcf1ac4027b479146437279a04d5a48"
+  },
+  {
+    "index": 794,
+    "timestamp": "2026-10-27T11:26:03.727Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100363720,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4891"
+    },
+    "signature": "6703860ae1ee0a583f6f3b96a7ec3da70483c9373dd76771bf2c424a676d068ea871b09810673a53682104a0694987258c4b7146bbf8a0f6f2bbbf2a599e8000",
+    "previousHash": "db64e23642e379f15fa02ef8b1069bb8ebcf1ac4027b479146437279a04d5a48",
+    "hash": "aa3956f31e54a73e4ad8342fb86765293c76e2b4d75095eda4c44b2da9de4ea4"
+  },
+  {
+    "index": 795,
+    "timestamp": "2026-10-27T11:26:08.746Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100368740,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1778"
+    },
+    "signature": "1b618d121bde04042c9d84095947ed6b4fccc9f943c171af61943ee7ae0103604f6a1b8ac9497297ebb9e7eb911b09e5c7381278fe71c1b43fea90f7f597d009",
+    "previousHash": "aa3956f31e54a73e4ad8342fb86765293c76e2b4d75095eda4c44b2da9de4ea4",
+    "hash": "7a0ae6a4f384723be846691d20e9bf68b5d2737cfc0c6f617836540dd0474c57"
+  },
+  {
+    "index": 796,
+    "timestamp": "2026-10-27T11:26:13.772Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100373758,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9252"
+    },
+    "signature": "5dccb8f1c04ee826e3fbffc92b65aef4161f9bab856174849f31f355b3d83b257c69e7794fc98aad50a2361fbcaa923c96276cf260b8d673bc5612900686e209",
+    "previousHash": "7a0ae6a4f384723be846691d20e9bf68b5d2737cfc0c6f617836540dd0474c57",
+    "hash": "21401f78f6b7933c7871b5e971f8edf72d826a7105f2cdd704a2d657b1c5289c"
+  },
+  {
+    "index": 797,
+    "timestamp": "2026-10-27T11:26:20.012Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100380002,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5044"
+    },
+    "signature": "a77a81c0e8fcc9a2e3c9a8e852fefe9ccbcfdaf09e00691484091a83022458228f2de45672f6d24c253a5aa6b863747a8fceb37d83fa91e2b37cb7443cb8970f",
+    "previousHash": "21401f78f6b7933c7871b5e971f8edf72d826a7105f2cdd704a2d657b1c5289c",
+    "hash": "1cbbc8f0774caa537540b1eee01c04be993b442a4b5ca044b915a38657d05245"
+  },
+  {
+    "index": 798,
+    "timestamp": "2026-10-27T11:26:25.075Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100385066,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8717"
+    },
+    "signature": "0a883469c3164307056cfc4db296b07f0385bee403f20b00a5954e7f79513144a3cc31fa4f21e8ead0bf132a134f920d6bbaad8d7ff91c14dd04a1529f8f6705",
+    "previousHash": "1cbbc8f0774caa537540b1eee01c04be993b442a4b5ca044b915a38657d05245",
+    "hash": "d470d762f1f218d70817e547acfc557c84e8bc184b3bd5a8203a14d4cd791e2c"
+  },
+  {
+    "index": 799,
+    "timestamp": "2026-10-27T11:26:30.095Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100390087,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7881"
+    },
+    "signature": "033f3a0b2741e1482216a077bea435d5c45ba7b7c74e6af40a8d99100866780bef7caa29c11bd818d51374c1f22a6e9a10a0e81f1070d2eff038163606bd0602",
+    "previousHash": "d470d762f1f218d70817e547acfc557c84e8bc184b3bd5a8203a14d4cd791e2c",
+    "hash": "374052ef68b96d3251ca3a60ab9814ded12da95ec163c8e7dfbe3ac9bc04abc9"
+  },
+  {
+    "index": 800,
+    "timestamp": "2026-10-27T11:26:35.117Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100395109,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1606"
+    },
+    "signature": "2f2f3df4035224fde66ae688fa3b6c03640f5fd2be1778447757c3be6624071f5095021d1e0d1d054f98c32035a4910acf5c371a26ace13ccb6ab787ca209900",
+    "previousHash": "374052ef68b96d3251ca3a60ab9814ded12da95ec163c8e7dfbe3ac9bc04abc9",
+    "hash": "d981d0cfade678089bd598506c016b5693fed78d14e0c4acbf68a2d079821fc3"
+  },
+  {
+    "index": 801,
+    "timestamp": "2026-10-27T11:26:40.285Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100400272,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2840"
+    },
+    "signature": "6de51ae9756551f34992e85696344b23b587f23dae6f60bc02c470d1302e5a52056476913fc3f672e0e41256dac292728c791c8e0fde0a8a5880d3c35e1c8008",
+    "previousHash": "d981d0cfade678089bd598506c016b5693fed78d14e0c4acbf68a2d079821fc3",
+    "hash": "37a73a6fbcef076f90fae059f7ee2c110c26d21beb97d9f83e1905fbc5d79803"
+  },
+  {
+    "index": 802,
+    "timestamp": "2026-10-27T11:26:45.413Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100405407,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1477"
+    },
+    "signature": "54ad933de6c4980c179fb55150c7528fa8c9cb9f057ade11ad2eaa7625c3f4434da88db48b6db78a0abc7ddaddf1727c25af415856a27205a0eab02aae02e00f",
+    "previousHash": "37a73a6fbcef076f90fae059f7ee2c110c26d21beb97d9f83e1905fbc5d79803",
+    "hash": "5304255137840dc4f6d86e0e7eeae321a7190de9fce0e6df4bc286fe6481ce3e"
+  },
+  {
+    "index": 803,
+    "timestamp": "2026-10-27T11:26:50.432Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100410426,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5271"
+    },
+    "signature": "f1e455cb9b2077a8afe8298c6aa34b43cb17a87553445089f51be25d1895be618464521d0f22de3f246f58c3515ba0a5551f6e43fd8bdb531feeb1d911a81708",
+    "previousHash": "5304255137840dc4f6d86e0e7eeae321a7190de9fce0e6df4bc286fe6481ce3e",
+    "hash": "01521b6f97660b458d67b1be263243b3c447dfaf332114e0555d1b89a5661102"
+  },
+  {
+    "index": 804,
+    "timestamp": "2026-10-27T11:26:55.447Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100415442,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6575"
+    },
+    "signature": "86da54dc15e61845ad40b7010b60f9e07f2e3d5ad9ee240345874a786c3004ad849fcfe6ac21588dd2066567803c56041e2dced1049c6f10ca30d189b093690d",
+    "previousHash": "01521b6f97660b458d67b1be263243b3c447dfaf332114e0555d1b89a5661102",
+    "hash": "1585f5ed094203a1e1631454a4928273c1e8b69264612816b1978adacc356275"
+  },
+  {
+    "index": 805,
+    "timestamp": "2026-10-27T11:27:01.163Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100421157,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6185"
+    },
+    "signature": "444ef5d0ca9df5a0a84ecf90bd902541453d51d3e9a6e2059803104ab0108133596af0c6a76c63a176bac2f05ab4836537c6e5554d241978645e326945533708",
+    "previousHash": "1585f5ed094203a1e1631454a4928273c1e8b69264612816b1978adacc356275",
+    "hash": "93c701fb3f9eb7ebc5aa76c78d136702a290d2938985c0e474c205a8fa43cf3c"
+  },
+  {
+    "index": 806,
+    "timestamp": "2026-10-27T11:27:06.174Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100426168,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0940"
+    },
+    "signature": "727ed170459749993ffe1abfa8a9ffbcd5ad374d8d34485f35f65e1f83cf8a6be21679c7919b4e731cc525b69bde78161637234d3d969966d1420bdff0dc3b02",
+    "previousHash": "93c701fb3f9eb7ebc5aa76c78d136702a290d2938985c0e474c205a8fa43cf3c",
+    "hash": "47ba8ec8125844fc4bf56aea1c9a524812a5cc27413f3546646cfd8be41c8f04"
+  },
+  {
+    "index": 807,
+    "timestamp": "2026-10-27T11:27:11.779Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100431771,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5334"
+    },
+    "signature": "931dbf4dd616e5bcc432814203d7a952eb678f27f04eb8872ac0540eb3ee3120b51a357b2308cd3481250cb51cbd7d6e1f24679531e4b60b2f8aae21650f7c06",
+    "previousHash": "47ba8ec8125844fc4bf56aea1c9a524812a5cc27413f3546646cfd8be41c8f04",
+    "hash": "981e75e023c249a011a760186160ea0713f365161a3cfc1bc618610c1d11cdcd"
+  },
+  {
+    "index": 808,
+    "timestamp": "2026-10-27T11:27:16.801Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100436795,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7708"
+    },
+    "signature": "fca3b886b53339b3c97fbf95547c66c21ae7fb7bcba25e79285c6f1771c4c44a3902fbe500569a4dbf8985748ca32e0f00c6decdd1734f0eebcdbb6439e4b509",
+    "previousHash": "981e75e023c249a011a760186160ea0713f365161a3cfc1bc618610c1d11cdcd",
+    "hash": "c3a5196f809b55c5410a78a786aa42ecab49fb612e344d8f176a596082461c32"
+  },
+  {
+    "index": 809,
+    "timestamp": "2026-10-27T11:27:21.821Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100441810,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6658"
+    },
+    "signature": "6fd40d53240cdc6d6d770a0e0010ad4204eb9137c8d2952b2b2426d96ae64d0b8ba4ede30257060f6096c9067763341fc7de392cf867e0bfc68f4a0d0c3b3307",
+    "previousHash": "c3a5196f809b55c5410a78a786aa42ecab49fb612e344d8f176a596082461c32",
+    "hash": "9d9104c713babd8a156f63fda4aaabbb330388fd2f7430ce12f6394285d2ecf4"
+  },
+  {
+    "index": 810,
+    "timestamp": "2026-10-27T11:27:26.852Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100446841,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1848"
+    },
+    "signature": "3ff5ac38d6f8d2af086db12fbfffb7a67853db02d24272907029be8c404225d0e6e0ec80d1b2f968c24d0e29cfc230670b4b7a9cc59db51e74e4d27f563b6407",
+    "previousHash": "9d9104c713babd8a156f63fda4aaabbb330388fd2f7430ce12f6394285d2ecf4",
+    "hash": "f593616eb49e90e2981c4a21241449a4c1a8889a636f4cb5e7086d14ffd98fdd"
+  },
+  {
+    "index": 811,
+    "timestamp": "2026-10-27T11:27:31.871Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100451864,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3381"
+    },
+    "signature": "aab379192dd47198e2f3eb74ada58f9df24bef48872806f3b5b2353a4f11033222f47ba61a93f35aa26bfe3a2351dfffff274aad6788db798c6795a17e5f0f00",
+    "previousHash": "f593616eb49e90e2981c4a21241449a4c1a8889a636f4cb5e7086d14ffd98fdd",
+    "hash": "f9b3c2ec7538b507bff398d929c5e9253fc836fe5bd79c976471f8f0fa90f2e5"
+  },
+  {
+    "index": 812,
+    "timestamp": "2026-10-27T11:27:38.122Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100458112,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8287"
+    },
+    "signature": "ca480b6e8b366bd961b36513180d3e9de76a7088bb71888095ada1f17f7f3bced8fde9ca3414a9b10a789bd63aa39be4e5ede974fbb62de8fffdb8d1d4c21004",
+    "previousHash": "f9b3c2ec7538b507bff398d929c5e9253fc836fe5bd79c976471f8f0fa90f2e5",
+    "hash": "488e0106c36a69047e902e6faec8196a53b9c8b4493588e9b546f83e9c05ba82"
+  },
+  {
+    "index": 813,
+    "timestamp": "2026-10-27T11:27:43.141Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100463136,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5215"
+    },
+    "signature": "afc2a5c7b8de3c868ac70f21f11b46d4ba976eac6f532c957f4498a17b88c5c93b5265342c90a40d994135b8314ad3b6d163cecd481741c45c4be29840535a0a",
+    "previousHash": "488e0106c36a69047e902e6faec8196a53b9c8b4493588e9b546f83e9c05ba82",
+    "hash": "f21e7998deb1ec32f9a9d1f2a80115daa42d00c50581994111164cfa18ee662c"
+  },
+  {
+    "index": 814,
+    "timestamp": "2026-10-27T11:27:48.170Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100468162,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1035"
+    },
+    "signature": "284a2981ab012315b0a7a5a2ea1a5dd760051d49ee13e02da384de56006aed4b68a640f47aa024f76f4e40af1455e3fdb4b0feb60ce27d70e04db1b6fc79b001",
+    "previousHash": "f21e7998deb1ec32f9a9d1f2a80115daa42d00c50581994111164cfa18ee662c",
+    "hash": "5abab7d2209a03cb7a3f151d36b6a5f21df6c47c233b8580f80bb877298ea68e"
+  },
+  {
+    "index": 815,
+    "timestamp": "2026-10-27T11:27:53.187Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100473179,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2193"
+    },
+    "signature": "15df54dee193cacb0584d83016ca65b2a679683efeb3c858c4cd394538569546d7b37539bad3ecd57872e4461870ad7916b09400963fdec4935b7a261d88290a",
+    "previousHash": "5abab7d2209a03cb7a3f151d36b6a5f21df6c47c233b8580f80bb877298ea68e",
+    "hash": "945cf6f076aa41c69b3e84a7b0854ff4276824bb2a666196000a07e651a02751"
+  },
+  {
+    "index": 816,
+    "timestamp": "2026-10-27T11:27:58.448Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100478203,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2424"
+    },
+    "signature": "7d9b835aff6076eccf12314428891004e5f646596631600fe52482432208d02aec356f275b12e37853ab0950764c2bed25b9f94f85208a617a53b7b970bf8c0b",
+    "previousHash": "945cf6f076aa41c69b3e84a7b0854ff4276824bb2a666196000a07e651a02751",
+    "hash": "53243f4aef469a15416b055bea5bc4b106ea8461eba01324a3b1886a1e17c994"
+  },
+  {
+    "index": 817,
+    "timestamp": "2026-10-27T11:28:03.501Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100483495,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1285"
+    },
+    "signature": "1d7da2fb531bc2e5824e217fa16985d3cc9957dd4471a93c8c7975742b9f49e075a63aa331723f3b3282ce27872ec4e54742b03e1ceb809561709cf9d694d203",
+    "previousHash": "53243f4aef469a15416b055bea5bc4b106ea8461eba01324a3b1886a1e17c994",
+    "hash": "f483252de63751091a2b29ad2d182d22eebdcc70bc98ed148a584a3755abd289"
+  },
+  {
+    "index": 818,
+    "timestamp": "2026-10-27T11:28:08.717Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100488711,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7688"
+    },
+    "signature": "f466a5d4242a5439b79cb5aeb75a01b54377c2a53a1af3e8d618d34e5a647a2e2d5f24159c39131741fe03adce97616a99fc2c8d37caf083bae81ced54306402",
+    "previousHash": "f483252de63751091a2b29ad2d182d22eebdcc70bc98ed148a584a3755abd289",
+    "hash": "79bec57841616c0c527f793dd0e9c44f7dd9c77c5b4a6eaf67632bc526280c06"
+  },
+  {
+    "index": 819,
+    "timestamp": "2026-10-27T11:28:13.908Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100493902,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0443"
+    },
+    "signature": "de8c15228199a063f6186b1a8ce8996c1ad8367cc8d5e6e4f36d6dbfc4b5dc352b3f246d7fa97e03de7dc7346426473a0eeca8fd8b8bd83cd72fdd5e6792d40c",
+    "previousHash": "79bec57841616c0c527f793dd0e9c44f7dd9c77c5b4a6eaf67632bc526280c06",
+    "hash": "fc4d22d77e8a03932c236157698734a44b8e5d6287b8c7d43a737b9e21c4e621"
+  },
+  {
+    "index": 820,
+    "timestamp": "2026-10-27T11:28:19.987Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100499973,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9681"
+    },
+    "signature": "bf3c1a6cdead7bfc58406c649c113f25174962d06c489f7f47eaacd7f73ca5f19f4eb3ca421b815f24e988885f4b2c5950d4846faf1b3d222a53daee92634b0e",
+    "previousHash": "fc4d22d77e8a03932c236157698734a44b8e5d6287b8c7d43a737b9e21c4e621",
+    "hash": "ea06a01b0d458b1cb10e0ac9338a43be2a802a931c5da709389b2e2be4b742bf"
+  },
+  {
+    "index": 821,
+    "timestamp": "2026-10-27T11:28:25.000Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100504993,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0141"
+    },
+    "signature": "ebce55a4b4753fc025d178622cc6aa06279745629b06d8e47948270baf34d1b8020f0cb082070023f4ee56b155ead0eacecb60af2f72917b8de33f43bb7ae103",
+    "previousHash": "ea06a01b0d458b1cb10e0ac9338a43be2a802a931c5da709389b2e2be4b742bf",
+    "hash": "81c95d38a54b62e99b000a21e72d32a246771884f8329514f641f9abf78ce04f"
+  },
+  {
+    "index": 822,
+    "timestamp": "2026-10-27T11:28:30.122Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100510113,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6888"
+    },
+    "signature": "8c5e58ede818550956b70fe584e37c26fe5bdedd886022530effe96b9acaab8a1b381dbb654015023079607c382336f88a98ed844bad40e81f4bac07bd9d1409",
+    "previousHash": "81c95d38a54b62e99b000a21e72d32a246771884f8329514f641f9abf78ce04f",
+    "hash": "4948bb92d2dae6cfbc7bb85c7ecca7277e3216dbede88c73f41a75f6513c6ddd"
+  },
+  {
+    "index": 823,
+    "timestamp": "2026-10-27T11:28:35.146Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100515138,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.6012"
+    },
+    "signature": "49d8aed7999dbfdd62ce962f4bb5a8a6c83d25f859d96ad484432a0e6208c985927744f71a0dde05eaf95dcaf58ead92344fc445ec2d378715b77c75faa9f803",
+    "previousHash": "4948bb92d2dae6cfbc7bb85c7ecca7277e3216dbede88c73f41a75f6513c6ddd",
+    "hash": "60114a48b2b991240f416b19c1ebd3ae5b54c6441bfbac5ba9b5dfd2270bf788"
+  },
+  {
+    "index": 824,
+    "timestamp": "2026-10-27T11:28:40.165Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100520154,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8045"
+    },
+    "signature": "dae8b168aa46ba832ffda00eb0419b0ea2e16b6bf02e1a39b95a3b3d3e2d54aa593ece93442eaab3f94f8c082c5bdd29c2a4ff041a524db51ab6d5d84842fc06",
+    "previousHash": "60114a48b2b991240f416b19c1ebd3ae5b54c6441bfbac5ba9b5dfd2270bf788",
+    "hash": "d008d44c3e49ff59efa38cffa0435e800ac261770617c2a580a370b372bcf27c"
+  },
+  {
+    "index": 825,
+    "timestamp": "2026-10-27T11:28:45.954Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100525947,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5949"
+    },
+    "signature": "427e7b7fa59025acdeb6b5bdcf42391d07e31315fa314c3b3ce90e5cffd1e5d544eaa468d04162620cd1da1f6fb9efef8c5ff968139c796bd870445bdbeb9509",
+    "previousHash": "d008d44c3e49ff59efa38cffa0435e800ac261770617c2a580a370b372bcf27c",
+    "hash": "6c90359abc214a9b5afdee97f4afaf7c49c2545bd14f3897b3e3fb79a8635ea5"
+  },
+  {
+    "index": 826,
+    "timestamp": "2026-10-27T11:28:52.405Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100532398,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3861"
+    },
+    "signature": "40e6a5773e0866fd150ef85b1c9b5890f110b78f592b5eab4dcb3d4b47b81fb35f06d49ba41b3765f4c831eed66c75b4211a236a5f24ebd25aa2ce39a69b9402",
+    "previousHash": "6c90359abc214a9b5afdee97f4afaf7c49c2545bd14f3897b3e3fb79a8635ea5",
+    "hash": "0b752b12428df9f627647040685d2df03c47e85e65a3e9912fc552ef4fde264e"
+  },
+  {
+    "index": 827,
+    "timestamp": "2026-10-27T11:28:57.566Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100537560,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0401"
+    },
+    "signature": "43cd802ff7fae90deb3741617c7985e83dfd7bbdfe466d46b696f34ba735a8a0fe62148e0aa7a17d35873e306bae6f2a200db404bcdde0044062e82f58889405",
+    "previousHash": "0b752b12428df9f627647040685d2df03c47e85e65a3e9912fc552ef4fde264e",
+    "hash": "3ec08a6720e5b537f02ab00f628aa15b115ed9a560755df675d3595d2c6967e5"
+  },
+  {
+    "index": 828,
+    "timestamp": "2026-10-27T11:29:02.583Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100542574,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8956"
+    },
+    "signature": "08bc29853da55baa0f408bfb5197822e512dbe67a4bb2081570446364c25a935193644e793c4f4abcb4ed791e57216d7873a8cdd9edf87ab58a00f127b162901",
+    "previousHash": "3ec08a6720e5b537f02ab00f628aa15b115ed9a560755df675d3595d2c6967e5",
+    "hash": "3fd1f6f8e533d0b50d482aca19da1725b82eadd244288056416f827f174a220d"
+  },
+  {
+    "index": 829,
+    "timestamp": "2026-10-27T11:29:07.598Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100547591,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1089"
+    },
+    "signature": "b286a5b46ad67c9f83a13b0e8bf791d46159a0c7876cf232ae65494d123ab67e8d1de7387cb2c4dc28f2d3e70d92207d23edb82554f6e40bfa9665cc49c50502",
+    "previousHash": "3fd1f6f8e533d0b50d482aca19da1725b82eadd244288056416f827f174a220d",
+    "hash": "6ebf9e3a29631cce9f64b2b803e75a24f28c136ad1c23122a5c6ab0e2bda218d"
+  },
+  {
+    "index": 830,
+    "timestamp": "2026-10-27T11:29:12.625Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100552617,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7844"
+    },
+    "signature": "89ab813c1f16e6bc61a47b6011be2fd0370d23dbddfca1c05cdcffc7d1d3e25b691f55a23c5936e469b36baad89b0a65dd148eb7abfec1d89fc01cc814559103",
+    "previousHash": "6ebf9e3a29631cce9f64b2b803e75a24f28c136ad1c23122a5c6ab0e2bda218d",
+    "hash": "055507256a5af4e7f0e30fd49358faa056f25188bf6fa516573c160db6fb1905"
+  },
+  {
+    "index": 831,
+    "timestamp": "2026-10-27T11:29:18.856Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100558848,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0672"
+    },
+    "signature": "5548a58013d2654d59cce64e7662a3145670694cbfe22da5381c8c9799038dd08c4787c2d5c3d529891aaf1922751bb3c6e5b5bcbdd1e9db69d37f261ca5cd02",
+    "previousHash": "055507256a5af4e7f0e30fd49358faa056f25188bf6fa516573c160db6fb1905",
+    "hash": "331b690855d5cdc572c83712eed00ce3cc4360f0b044b308a345d309e38c8ecf"
+  },
+  {
+    "index": 832,
+    "timestamp": "2026-10-27T11:29:23.879Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100563868,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5592"
+    },
+    "signature": "23e1759c2abd9b3b6051014298894c7bd64e8793a12def45f708bbf8e340e2d46bcbfd2da2c0b89acb751a3d3650888dbc89ffb1d51badec1d081ea2e075d806",
+    "previousHash": "331b690855d5cdc572c83712eed00ce3cc4360f0b044b308a345d309e38c8ecf",
+    "hash": "04973fbcf7b6531be0e90f090bbbe5134147f7a7440348727c30f246ab735fc1"
+  },
+  {
+    "index": 833,
+    "timestamp": "2026-10-27T11:29:28.917Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100568902,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2600"
+    },
+    "signature": "2129f21d35380b63db8dd83e72f17bf3e4a9b38eac9fb6f6602c3af78c3137b95dce27124c2a16cb4afc85fbc859a9dd92570daca3d9cfc358148a2e4d306009",
+    "previousHash": "04973fbcf7b6531be0e90f090bbbe5134147f7a7440348727c30f246ab735fc1",
+    "hash": "a86092e08960672d68d685c5f09bf08ac45b8ea2de5470f0a7dbb4ecf202e625"
+  },
+  {
+    "index": 834,
+    "timestamp": "2026-10-27T11:29:33.943Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100573934,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7447"
+    },
+    "signature": "4fa8bf2ba29a1284c7d08b51ab7559603eb0a23a2e3dffbfd4873dab8c9bc3948db1d362067934fb24c42d3ef550a2a76aa7bf93114707441667ca93e52f0c0a",
+    "previousHash": "a86092e08960672d68d685c5f09bf08ac45b8ea2de5470f0a7dbb4ecf202e625",
+    "hash": "2b5d9c7d9698df64bd6deef128fd50abd528553e275005ecdbfc3da36c4f054b"
+  },
+  {
+    "index": 835,
+    "timestamp": "2026-10-27T11:29:38.955Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100578948,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1409"
+    },
+    "signature": "29383a43c8e2f0ad05d8b51ade9306c9010a3e54b577f042322cd371c3ba5fe95ad2dd1ad730d5e215c66cd3511ad3fe34527616780d3b186d56472b40542508",
+    "previousHash": "2b5d9c7d9698df64bd6deef128fd50abd528553e275005ecdbfc3da36c4f054b",
+    "hash": "13075f68193a7c940c726b2be5991ce45c28b6a5dd6d58b5f9531f2c536008bb"
+  },
+  {
+    "index": 836,
+    "timestamp": "2026-10-27T11:29:43.977Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100583967,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1782"
+    },
+    "signature": "1acb192f0a8fa829a824de55ad36c0b019b73b51fde6268a1bdb5170007e2eeca5271a634f4c22ff3e1b600153533f47dd95db224f67b0a05e443d8c91380601",
+    "previousHash": "13075f68193a7c940c726b2be5991ce45c28b6a5dd6d58b5f9531f2c536008bb",
+    "hash": "0fda9c824b71b5871084a1377c2453a3487a0b9fd7c3718c7d2060c95a9f2e18"
+  },
+  {
+    "index": 837,
+    "timestamp": "2026-10-27T11:29:49.717Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100589701,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0021"
+    },
+    "signature": "6a8ad2d1cfb0ad1936adf26bac85e33ef224fea2ef412a5ff71ce9626c0165553f66e22d52bb40e50965b82504726806f06c7a002a778d54e9eb38b32fa60e05",
+    "previousHash": "0fda9c824b71b5871084a1377c2453a3487a0b9fd7c3718c7d2060c95a9f2e18",
+    "hash": "3577d4d2bc46f397e3bf04241e04226b06f60e884da77e6f0783172c41007f45"
+  },
+  {
+    "index": 838,
+    "timestamp": "2026-10-27T11:29:55.007Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100594982,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8217"
+    },
+    "signature": "bbb7657f0237ccb61371dec1bf3e7b68628736eab62adb4c4c5afaa479d7a69ddaf3ee2929d91fd6338ca0c1eb70c4bc63a958ea367415a1b775210b4fa0e708",
+    "previousHash": "3577d4d2bc46f397e3bf04241e04226b06f60e884da77e6f0783172c41007f45",
+    "hash": "f221f2624b8775cbb1f2929ffcca7334c92354c40c0cd59369aa9ac506c4fade"
+  },
+  {
+    "index": 839,
+    "timestamp": "2026-10-27T11:30:00.666Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100600617,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5980"
+    },
+    "signature": "d0cbc8071b3b0c27e0e7827d181f4423d54ef81a00b15bcd35035e1393a62a227dcb3e46163565c22cf489b1ba64c4dc9fd729ee8a8fb30aafea2e6dbb8d2104",
+    "previousHash": "f221f2624b8775cbb1f2929ffcca7334c92354c40c0cd59369aa9ac506c4fade",
+    "hash": "684609327c3c9e2e993ba8639a68ddf2f5b0aebb416708651e6fd430755060ff"
+  },
+  {
+    "index": 840,
+    "timestamp": "2026-10-27T11:30:05.764Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100605744,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8799"
+    },
+    "signature": "9e0ea63648af2876a9789e3bde871ce0965dcd63204d1446d160f89800fd3f3d6a47d26ef6406681baf7d7a7d5405dc9b8002ef5095e020bab32f0e0d7886d02",
+    "previousHash": "684609327c3c9e2e993ba8639a68ddf2f5b0aebb416708651e6fd430755060ff",
+    "hash": "998ff03e55da85b3f2be709d193d034ae31df11e237ab7c0a5c6baf7702ad095"
+  },
+  {
+    "index": 841,
+    "timestamp": "2026-10-27T11:30:10.823Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100610814,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0313"
+    },
+    "signature": "0ee95db365b7fd861cec24f22ec1a15ee62641771efd66e9e4f565f94af729b4cdf18026c0a5104609ec4b68baf6d47c52abf5b5749bb9b9a4bfa019be08100f",
+    "previousHash": "998ff03e55da85b3f2be709d193d034ae31df11e237ab7c0a5c6baf7702ad095",
+    "hash": "2c5a3a583cbd6e6370b2b33fe4f954e8ed776a58c31ade83e220392c5322c6ef"
+  },
+  {
+    "index": 842,
+    "timestamp": "2026-10-27T11:30:15.836Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100615828,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8465"
+    },
+    "signature": "c4fc767116f9ef11d632a6c6b62a3509dfa01c0225e4b7a05682419701b2800b48bdf1bafd77ac0ce67cc4121f4a2a70d3b0b11292cf6795f0089b24598cef0f",
+    "previousHash": "2c5a3a583cbd6e6370b2b33fe4f954e8ed776a58c31ade83e220392c5322c6ef",
+    "hash": "4441d736f78f128d608ffd64fceaf988a221e0623398fa68de25204768ba4ddc"
+  },
+  {
+    "index": 843,
+    "timestamp": "2026-10-27T11:30:20.860Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100620853,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3658"
+    },
+    "signature": "a0e667e55cd508dd31f8a66e7ffd8f1e5365721c828eda559733fe2f93fa9f069ebd29cd5548d68b158537b737b8627e6ed70f365f8604e9bbb1468f7d193604",
+    "previousHash": "4441d736f78f128d608ffd64fceaf988a221e0623398fa68de25204768ba4ddc",
+    "hash": "2193622bea9b49b44fe43194e02d0996ef227b444a773e6344c9d3bd700eca51"
+  },
+  {
+    "index": 844,
+    "timestamp": "2026-10-27T11:30:25.919Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100625908,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2796"
+    },
+    "signature": "0c07ee00052a7afbe189ef11cc199ce4e7cf207cfa8a88d51e3e67213c52a98fe9d0d6db65bf8171d6120997b94ae727fad2b7165ec283c81a0307cc52eaaf0e",
+    "previousHash": "2193622bea9b49b44fe43194e02d0996ef227b444a773e6344c9d3bd700eca51",
+    "hash": "a422b4ddc0f96ab9ca8a0268d047e99b63f04506d586f003df7cad030ccc5463"
+  },
+  {
+    "index": 845,
+    "timestamp": "2026-10-27T11:30:30.935Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100630929,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2228"
+    },
+    "signature": "9e367345f7596ee8ae15cde03a2aa00ea61d646656b89c1aafddabdabb61d1af618a00893056515ae5780c36ea8db7499cfb40419fb68e0afe29dca9f037e106",
+    "previousHash": "a422b4ddc0f96ab9ca8a0268d047e99b63f04506d586f003df7cad030ccc5463",
+    "hash": "168d8debe2a7c0e0a8024bf781699bccf24db5814e44f0e3c3a47071a10d696e"
+  },
+  {
+    "index": 846,
+    "timestamp": "2026-10-27T11:30:35.949Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100635943,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.7007"
+    },
+    "signature": "adfec36d05635b8f950a7590d91b17f5fe07865782a311a1dbcebeba0eb98105cb4e00459ccb36adfade92d5f11f1cdb27276dd5cf839274cac3a726016ccc05",
+    "previousHash": "168d8debe2a7c0e0a8024bf781699bccf24db5814e44f0e3c3a47071a10d696e",
+    "hash": "4bbf480ce06aa384754eda68b245ac7f7fb24a6c5465c08c42425fc65e24ac91"
+  },
+  {
+    "index": 847,
+    "timestamp": "2026-10-27T11:30:40.969Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100640962,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.0251"
+    },
+    "signature": "d9ece4d1271e22574ab131b761ebdc23f40d4e92f69db3d2a34c73832ea070ce5f2532775772bb655aed8156a6e3415667b90734db27dfb1a65b53c14e048303",
+    "previousHash": "4bbf480ce06aa384754eda68b245ac7f7fb24a6c5465c08c42425fc65e24ac91",
+    "hash": "06d32a8d663188720d23e73728bd23e5ab5ddbb06e9adf420b1e8c039e915f5c"
+  },
+  {
+    "index": 848,
+    "timestamp": "2026-10-27T11:30:45.992Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100645987,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8236"
+    },
+    "signature": "073cc4f537e398752bcb4627a5bd5dff5aea5e28ca028d99ff04555741eb4fe5a1b3e6cd6a203330e4cfe8439a03d743388988269c6fef927d5bb2dc2a97050c",
+    "previousHash": "06d32a8d663188720d23e73728bd23e5ab5ddbb06e9adf420b1e8c039e915f5c",
+    "hash": "c56ef8fbcd6a82085e542e51c8f4df7c9966b6f4819e21958fc4b4694461d729"
+  },
+  {
+    "index": 849,
+    "timestamp": "2026-10-27T11:30:52.160Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100652155,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8082"
+    },
+    "signature": "df4542aa5200c99b1dd120c97e3bca73ee5f6ffd6a7683da5abf423502c9f2df86ae8adbe8ed08e4702746040c631840187340fdd8e3860fec610da77ef93e03",
+    "previousHash": "c56ef8fbcd6a82085e542e51c8f4df7c9966b6f4819e21958fc4b4694461d729",
+    "hash": "0f8e3f642caafe4c928919ca7407f03d8e33098feafbe5f5d00fbb2c3a0f4d4e"
+  },
+  {
+    "index": 850,
+    "timestamp": "2026-10-27T11:30:57.511Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100657506,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.1710"
+    },
+    "signature": "2fa65ae5fb1db5450672d0d6d666da992dbd772c71f2b43bb53a8f3eeda5e3b979867e6f042649d2857eb3e1df542e8519b6a89547be4d8aabf8bf2023726b01",
+    "previousHash": "0f8e3f642caafe4c928919ca7407f03d8e33098feafbe5f5d00fbb2c3a0f4d4e",
+    "hash": "07878cfa12be8a2c88d6f6a86c0402082281e279b6cdf997ead6fddfc4be5670"
+  },
+  {
+    "index": 851,
+    "timestamp": "2026-10-27T11:31:02.529Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100662524,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4528"
+    },
+    "signature": "5e18a3c9db0d5464f30286a3f11e7936c30e561909f05164ed0c889d0577d7008b75c4f7b15a7ac97cf1ebdc98458f78057495730a8c6dec19b95685991ade05",
+    "previousHash": "07878cfa12be8a2c88d6f6a86c0402082281e279b6cdf997ead6fddfc4be5670",
+    "hash": "aaee6ed670468d76defe3cfa1c6c9b8a2c94cd7e11b5ec07c6ad229a69f9d864"
+  },
+  {
+    "index": 852,
+    "timestamp": "2026-10-27T11:31:07.555Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100667549,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.3384"
+    },
+    "signature": "94c4e6047de47b4c6f76afadb0eef8d0400c8eb65aa40504523c42a6576e4b7e6a2d6c28c643d69d7bd6e7a630d9322fc4b3c9192caa24539f3ced4aba406a0b",
+    "previousHash": "aaee6ed670468d76defe3cfa1c6c9b8a2c94cd7e11b5ec07c6ad229a69f9d864",
+    "hash": "3d5f8076b9f48eaae01a51f1bc509d08956872099d097fd3c9b293159b541685"
+  },
+  {
+    "index": 853,
+    "timestamp": "2026-10-27T11:31:12.578Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100672573,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2201"
+    },
+    "signature": "dd5cc9c18440767bd47356cd2a6ee8640440e5ad00a3eedc31b0d0af5d360f7ad6b9e08b07f72131094ab9fbc78c6bf9bff54ec2d8d7ad956d8dde77cb15fe04",
+    "previousHash": "3d5f8076b9f48eaae01a51f1bc509d08956872099d097fd3c9b293159b541685",
+    "hash": "b1e5d19a23e26836bba15b1cd981045e817513d4d7a6d9388cbbece2d0391c1a"
+  },
+  {
+    "index": 854,
+    "timestamp": "2026-10-27T11:31:18.482Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100678476,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.4846"
+    },
+    "signature": "aecbd7bb9203afffe7509c6be7145f2e7f5f83223be22d1880f9493c9fcf976828e3c8ff58ff94cc0cec23d010a8007b2f09123eeb175283204eac2c6f92760f",
+    "previousHash": "b1e5d19a23e26836bba15b1cd981045e817513d4d7a6d9388cbbece2d0391c1a",
+    "hash": "60b99e58b66bcb7314cf2423f7042211f0ffc0b1f3639a1430135943a9cfccfb"
+  },
+  {
+    "index": 855,
+    "timestamp": "2026-10-27T11:31:23.501Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100683494,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8188"
+    },
+    "signature": "b69fb4c3dcd8528ce700767ac70ca060dfc21caab8b01be9236a0be9471c21c116963be5be5f08aa62933a53f9de039279b6db3d910cb3df5c45b230c686bf04",
+    "previousHash": "60b99e58b66bcb7314cf2423f7042211f0ffc0b1f3639a1430135943a9cfccfb",
+    "hash": "3d0e848e6daeaea17e2e3bff5c70d49b5bc009071c191f1133e5f376ea4f89d9"
+  },
+  {
+    "index": 856,
+    "timestamp": "2026-10-27T11:31:28.521Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100688514,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2955"
+    },
+    "signature": "6c4bf5bf3afeaa1931eb88818fcd960b38fdcb30bc83b51206fdb259db0520100c3b5d19594b420c39bfe9f3e090c69100866cd584f217edb662c29e7ac8d205",
+    "previousHash": "3d0e848e6daeaea17e2e3bff5c70d49b5bc009071c191f1133e5f376ea4f89d9",
+    "hash": "9130127f4e65d71784a84d3a1e0837da9218f8791185f2a1c6d663d674b62c9b"
+  },
+  {
+    "index": 857,
+    "timestamp": "2026-10-27T11:31:33.538Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100693532,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.5709"
+    },
+    "signature": "49ca638a47beeb86758783c57a6e8328f87460ab3445e390ca0eb5709851ea1085b93c0ec64008ed4f0d0cda3a4d41d2254228a785b809a729e19e85a6d25b09",
+    "previousHash": "9130127f4e65d71784a84d3a1e0837da9218f8791185f2a1c6d663d674b62c9b",
+    "hash": "1ea5c2fd3466c8754d9474afba5aaca555e4dd4df183cea420b7ffc28370bdd7"
+  },
+  {
+    "index": 858,
+    "timestamp": "2026-10-27T11:31:38.555Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100698549,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8643"
+    },
+    "signature": "4cc07676b60a2035e2a2a9a2bdf0eaa058a9c49be6eb8c7e3a96e1f2eef6c27d55a79c17adcf72369c74647c560d5fee43748ae429d4aabed350ee830dcadf05",
+    "previousHash": "1ea5c2fd3466c8754d9474afba5aaca555e4dd4df183cea420b7ffc28370bdd7",
+    "hash": "5d70eebfccc589d96b0bcdd439a96cc7b3786e1a583c5d9671eeb07f19f55019"
+  },
+  {
+    "index": 859,
+    "timestamp": "2026-10-27T11:31:43.592Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100703586,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9383"
+    },
+    "signature": "b4d4c93e57ab29c2a402425035c44f992fa65f29c0005d69f4ce515a1e2593e18b901bf0bf0baba4c9db04ee4946fc14a8024309063ff65997d23e462d35880c",
+    "previousHash": "5d70eebfccc589d96b0bcdd439a96cc7b3786e1a583c5d9671eeb07f19f55019",
+    "hash": "eaa64874c2d86dbd9a116342a914c8780a884fe3e688c4be570624a7e41fa936"
+  },
+  {
+    "index": 860,
+    "timestamp": "2026-10-27T11:31:48.940Z",
+    "senderId": "agent-omega",
+    "payload": {
+      "timestamp": 1793100708934,
+      "nodeId": "agent-omega",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.9481"
+    },
+    "signature": "4416ccd049b6d5405a06e90fcec5d1af03afc1e54905f596ae693daa10b3dfed572c7d2f3b8a1a7822aa09debb7c38ef7ec56694f0953681267d3d553347470a",
+    "previousHash": "eaa64874c2d86dbd9a116342a914c8780a884fe3e688c4be570624a7e41fa936",
+    "hash": "181054989f903a9db0012077ff87c598272784088c753b97279c6cf778cf5ef1"
+  },
+  {
+    "index": 861,
+    "timestamp": "2026-10-27T11:31:55.125Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100715118,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2971"
+    },
+    "signature": "dd24b158567cab4cd4152d14ff34a3bad658afb0bb285f0a9abbf776f0949f674492f414c0b1a6a443e008ea61ab53823ac023c184a78c5828b99c67935ed203",
+    "previousHash": "181054989f903a9db0012077ff87c598272784088c753b97279c6cf778cf5ef1",
+    "hash": "58a88b884e8d561d9747da0682ffc88bd7aaa7fe8fc2763080dc6552979bb135"
+  },
+  {
+    "index": 862,
+    "timestamp": "2026-10-27T11:32:00.146Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100720139,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.2988"
+    },
+    "signature": "f39dc03d202296b13cab620c8a5e12cfc846fede1fb29cf52ef856ece14c9554b07c805c455b8144a045489e8076c62c83fa7c5bc4d2705cf3abce769c197b0b",
+    "previousHash": "58a88b884e8d561d9747da0682ffc88bd7aaa7fe8fc2763080dc6552979bb135",
+    "hash": "ca3f6671f2d4c9217648ba480cd5233436d60dab3d863c0c58b7bd17eb5c47b9"
+  },
+  {
+    "index": 863,
+    "timestamp": "2026-10-27T11:32:05.163Z",
+    "senderId": "agent-synth",
+    "payload": {
+      "timestamp": 1793100725157,
+      "nodeId": "agent-synth",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8770"
+    },
+    "signature": "c4e5f91d991f08b625c9664c45a6e1db2eb72fe68c647dca0d08e047ab173dc5510496bd849d83a93fd569904c066083b8fd8f81fcb4cbdd66d282de1a84db08",
+    "previousHash": "ca3f6671f2d4c9217648ba480cd5233436d60dab3d863c0c58b7bd17eb5c47b9",
+    "hash": "bbf6f1ce53b8c67212dbedcf0283e91133765b8f463dfdd173bc0483b574bd02"
+  },
+  {
+    "index": 864,
+    "timestamp": "2026-10-27T11:32:10.854Z",
+    "senderId": "agent-prime",
+    "payload": {
+      "timestamp": 1793100730848,
+      "nodeId": "agent-prime",
+      "status": "ACTIVE_SUPERVISION",
+      "entropy": "0.8616"
+    },
+    "signature": "070f1decf576e68cd893097a938929e70291a72bbadb77b855707118c656d37a7a6174343f9a1581abb89c199999353293a0a0c7e0b1382bc39be8a517f6520b",
+    "previousHash": "bbf6f1ce53b8c67212dbedcf0283e91133765b8f463dfdd173bc0483b574bd02",
+    "hash": "281b5f0d4a6c5f8a1bffe97b82e741883493c6a33379e756f89616454093e109"
+  },
