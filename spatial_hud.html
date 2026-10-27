@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>PrimordiaOS - AAA Cybernetic Combat Domain</title>
+  <title>PrimordiaOS - Black Hole Event Horizon Combat Domain</title>
   <style>
-    body, html { margin: 0; padding: 0; overflow: hidden; background: #010003; font-family: 'Segoe UI', Roboto, monospace; user-select: none; }
+    body, html { margin: 0; padding: 0; overflow: hidden; background: #000002; font-family: 'Segoe UI', Roboto, monospace; user-select: none; }
     #viewport-container { position: relative; width: 100vw; height: 100vh; }
     #webgl-hud { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; }
     #hud-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; box-sizing: border-box; }
-    .panel { background: rgba(5, 5, 12, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 0, 85, 0.3); border-radius: 8px; padding: 16px 20px; color: #e0e0e0; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(255, 0, 85, 0.15); }
-    .title { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #ff0055; text-transform: uppercase; margin-bottom: 8px; text-shadow: 0 0 10px rgba(255,0,85,0.6); }
+    .panel { background: rgba(5, 5, 12, 0.85); backdrop-filter: blur(14px); border: 1px solid rgba(255, 0, 85, 0.4); border-radius: 8px; padding: 16px 20px; color: #e0e0e0; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(255, 0, 85, 0.2); }
+    .title { font-size: 14px; font-weight: 700; letter-spacing: 2px; color: #ff0055; text-transform: uppercase; margin-bottom: 8px; text-shadow: 0 0 10px rgba(255,0,85,0.7); }
     .metric-row { display: flex; justify-content: space-between; font-size: 12px; margin: 4px 0; font-family: monospace; }
-    .val-cyan { color: #00ffcc; text-shadow: 0 0 8px rgba(0,255,204,0.5); }
-    .val-crimson { color: #ff0055; text-shadow: 0 0 8px rgba(255,0,85,0.5); }
-    .val-gold { color: #ffaa00; text-shadow: 0 0 8px rgba(255,170,0,0.5); }
+    .val-cyan { color: #00ffcc; text-shadow: 0 0 8px rgba(0,255,204,0.8); }
+    .val-crimson { color: #ff0055; text-shadow: 0 0 8px rgba(255,0,85,0.8); }
+    .val-gold { color: #ffaa00; text-shadow: 0 0 8px rgba(255,170,0,0.8); }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
@@ -29,24 +29,24 @@
   <canvas id="webgl-hud"></canvas>
   <div id="hud-overlay">
     <div style="display: flex; justify-content: space-between; width: 100%;">
-      <div class="panel" style="width: 280px; border-color: rgba(255,0,85,0.4);">
-        <div class="title">[ PRIMORDIA CRIMSON ]</div>
-        <div class="metric-row"><span>STATUS:</span><span class="val-crimson">ENGAGED</span></div>
-        <div class="metric-row"><span>ENERGY CORE:</span><span class="val-crimson" id="crimson-energy">98.4%</span></div>
+      <div class="panel" style="width: 290px; border-color: rgba(255,0,85,0.5);">
+        <div class="title">[ PRIMORDIA CRIMSON LEVIATHAN ]</div>
+        <div class="metric-row"><span>ARMATURE:</span><span class="val-crimson">32 FK SPINE NODES</span></div>
+        <div class="metric-row"><span>WEAPONRY:</span><span class="val-crimson">TRIPLE PLASMA BEAM</span></div>
         <div class="metric-row"><span>VECTOR:</span><span class="val-crimson" id="crimson-pos">0.0, 0.0, 0.0</span></div>
       </div>
-      <div class="panel" style="width: 280px; border-color: rgba(0,255,204,0.4);">
-        <div class="title" style="color: #00ffcc; text-shadow: 0 0 10px rgba(0,255,204,0.6);">[ ABYSSAL CYAN ]</div>
-        <div class="metric-row"><span>STATUS:</span><span class="val-cyan">ENGAGED</span></div>
-        <div class="metric-row"><span>ENERGY CORE:</span><span class="val-cyan" id="cyan-energy">99.1%</span></div>
+      <div class="panel" style="width: 290px; border-color: rgba(0,255,204,0.5);">
+        <div class="title" style="color: #00ffcc; text-shadow: 0 0 10px rgba(0,255,204,0.7);">[ ABYSSAL CYAN BEHEMOTH ]</div>
+        <div class="metric-row"><span>ARMATURE:</span><span class="val-cyan">QUAD-WING SKELETON</span></div>
+        <div class="metric-row"><span>WEAPONRY:</span><span class="val-cyan">PHOTON TAIL CANNON</span></div>
         <div class="metric-row"><span>VECTOR:</span><span class="val-cyan" id="cyan-pos">0.0, 0.0, 0.0</span></div>
       </div>
     </div>
     <div style="display: flex; justify-content: center; width: 100%;">
-      <div class="panel" style="width: 420px; text-align: center;">
-        <div class="title" style="color: #ffaa00; text-shadow: 0 0 10px rgba(255,170,0,0.6);">AAA ENGINE PIPELINE</div>
-        <div class="metric-row"><span>PARTICLE ENGINE:</span><span class="val-gold">1,000,000 GLSL GPU Dynamic</span></div>
-        <div class="metric-row"><span>POST-PROCESS BLOOM:</span><span class="val-gold">HDR UnrealBloom (Thresh: 0.15)</span></div>
+      <div class="panel" style="width: 480px; text-align: center;">
+        <div class="title" style="color: #ffaa00; text-shadow: 0 0 10px rgba(255,170,0,0.7);">SINGULARITY EVENT HORIZON ENGINE</div>
+        <div class="metric-row"><span>BLACK HOLE CORE:</span><span class="val-gold">Void Core + Photon Ring + Gravitational Lens Swarm</span></div>
+        <div class="metric-row"><span>ACCRETION DISK:</span><span class="val-gold">Dual Counter-Rotating Relativistic Particle Ring</span></div>
         <div class="metric-row"><span>COMBAT STATE:</span><span class="val-gold" id="combat-state">ORBITAL BEAM LOCK</span></div>
       </div>
     </div>
@@ -58,23 +58,24 @@
     const hudCanvas = document.getElementById('webgl-hud');
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x010003, 0.008);
+    scene.fog = new THREE.FogExp2(0x000002, 0.0015);
 
-    const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 2000);
-    camera.position.set(0, 10, 45);
+    const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 2500);
+    camera.position.set(0, 14, 55);
 
     const renderer = new THREE.WebGLRenderer({ canvas: hudCanvas, alpha: false, antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.toneMapping = THREE.ReinhardToneMapping;
-    renderer.toneMappingExposure = 1.8;
+    renderer.toneMapping = THREE.LinearToneMapping;
+    renderer.toneMappingExposure = 2.8;
 
+    // --- Post-Processing Bloom ---
     const renderScene = new THREE.RenderPass(scene, camera);
     const bloomPass = new THREE.UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      1.8,
-      0.4,
-      0.15
+      2.8,
+      0.6,
+      0.05
     );
 
     const composer = new THREE.EffectComposer(renderer);
@@ -91,55 +92,114 @@
     }
     window.addEventListener('resize', resize);
 
-    const ambientLight = new THREE.AmbientLight(0x0a0a1a, 2.0);
+    // --- Ambient Light ---
+    const ambientLight = new THREE.AmbientLight(0x1a0a2a, 3.5);
     scene.add(ambientLight);
 
-    const crimsonLight = new THREE.PointLight(0xff0055, 12.0, 80);
-    scene.add(crimsonLight);
+    // =========================================================================
+    // BLACK HOLE EVENT HORIZON SYSTEM (DEEP BACKGROUND Z = -160)
+    // =========================================================================
+    const blackHoleGroup = new THREE.Group();
+    blackHoleGroup.position.set(0, 10, -160);
 
-    const cyanLight = new THREE.PointLight(0x00ffcc, 12.0, 80);
-    scene.add(cyanLight);
+    // 1. Pitch Black Singularity Void Core
+    const voidGeo = new THREE.SphereGeometry(18, 64, 64);
+    const voidMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    const voidCore = new THREE.Mesh(voidGeo, voidMat);
+    blackHoleGroup.add(voidCore);
 
-    const shockwaveGeo = new THREE.RingGeometry(0.1, 2.0, 64);
-    const shockwaveMat = new THREE.MeshBasicMaterial({ color: 0xffaa00, side: THREE.DoubleSide, transparent: true, opacity: 0, blending: THREE.AdditiveBlending });
-    const shockwave = new THREE.Mesh(shockwaveGeo, shockwaveMat);
-    shockwave.rotation.x = Math.PI / 2;
-    scene.add(shockwave);
+    // 2. Photon Ring / Gravitational Lens Glow Sphere
+    const photonRingGeo = new THREE.SphereGeometry(19.2, 64, 64);
+    const photonRingMat = new THREE.MeshBasicMaterial({
+      color: 0xffaa00,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending
+    });
+    const photonRing = new THREE.Mesh(photonRingGeo, photonRingMat);
+    blackHoleGroup.add(photonRing);
 
-    const beamGeo = new THREE.CylinderGeometry(0.2, 0.2, 1, 16);
-    beamGeo.rotateX(Math.PI / 2);
-    const beamMat = new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending });
-    const plasmaBeam = new THREE.Mesh(beamGeo, beamMat);
-    plasmaBeam.visible = false;
-    scene.add(plasmaBeam);
+    // 3. Relativistic Accretion Disk (Primary Outer Swarm)
+    const diskParticleCount = 45000;
+    const diskGeo = new THREE.BufferGeometry();
+    const diskPositions = new Float32Array(diskParticleCount * 3);
+    const diskColors = new Float32Array(diskParticleCount * 3);
 
-    const particleCount = 1000000;
-    const particleGeo = new THREE.BufferGeometry();
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
+    const colorAccretionA = new THREE.Color(0xff0055).multiplyScalar(4.0);
+    const colorAccretionB = new THREE.Color(0xffaa00).multiplyScalar(4.0);
+    const colorAccretionC = new THREE.Color(0x9d00ff).multiplyScalar(3.0);
+    const colorAccretionD = new THREE.Color(0x00ffcc).multiplyScalar(4.0);
 
-    const colorA = new THREE.Color(0xff0055);
-    const colorB = new THREE.Color(0x9d00ff);
-    const colorC = new THREE.Color(0x00ffcc);
-    const colorD = new THREE.Color(0xffaa00);
+    for (let i = 0; i < diskParticleCount * 3; i += 3) {
+      const radius = 22 + Math.random() * 55;
+      const angle = Math.random() * Math.PI * 2;
+      const height = (Math.random() - 0.5) * (radius * 0.12);
 
-    for (let i = 0; i < particleCount * 3; i += 3) {
-      positions[i] = (Math.random() - 0.5) * 450;
-      positions[i+1] = (Math.random() - 0.5) * 450;
-      positions[i+2] = (Math.random() - 0.5) * 600;
+      diskPositions[i]     = Math.cos(angle) * radius;
+      diskPositions[i + 1] = height;
+      diskPositions[i + 2] = Math.sin(angle) * radius;
 
       const pick = Math.random();
-      const c = pick > 0.75 ? colorA : (pick > 0.5 ? colorB : (pick > 0.25 ? colorC : colorD));
-      colors[i] = c.r;
-      colors[i+1] = c.g;
-      colors[i+2] = c.b;
+      const c = pick > 0.6 ? colorAccretionB : (pick > 0.3 ? colorAccretionA : (pick > 0.15 ? colorAccretionC : colorAccretionD));
+      diskColors[i]     = c.r;
+      diskColors[i + 1] = c.g;
+      diskColors[i + 2] = c.b;
     }
 
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    diskGeo.setAttribute('position', new THREE.BufferAttribute(diskPositions, 3));
+    diskGeo.setAttribute('color', new THREE.BufferAttribute(diskColors, 3));
 
-    const particleMat = new THREE.PointsMaterial({
-      size: 0.07,
+    const diskMat = new THREE.PointsMaterial({
+      size: 0.35,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.95,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    const accretionDisk = new THREE.Points(diskGeo, diskMat);
+    accretionDisk.rotation.x = 0.45; // Tilt for cinematic perspective
+    accretionDisk.rotation.z = -0.15;
+    blackHoleGroup.add(accretionDisk);
+
+    // 4. Secondary Counter-Rotating Inner Jet Ring
+    const innerRingGeo = new THREE.TorusGeometry(21, 0.8, 16, 100);
+    const innerRingMat = new THREE.MeshBasicMaterial({ color: 0xff0055, wireframe: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending });
+    const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
+    innerRing.rotation.x = Math.PI / 2.2;
+    blackHoleGroup.add(innerRing);
+
+    // Singularity Core Intense Light Source
+    const singularityLight = new THREE.PointLight(0xffaa00, 45.0, 350);
+    blackHoleGroup.add(singularityLight);
+
+    scene.add(blackHoleGroup);
+
+    // --- Dynamic Background Cosmic Nodes ---
+    const bgParticleCount = 15000;
+    const bgParticleGeo = new THREE.BufferGeometry();
+    const bgPositions = new Float32Array(bgParticleCount * 3);
+    const bgColors = new Float32Array(bgParticleCount * 3);
+
+    for (let i = 0; i < bgParticleCount * 3; i += 3) {
+      bgPositions[i] = (Math.random() - 0.5) * 500;
+      bgPositions[i+1] = (Math.random() - 0.5) * 500;
+      bgPositions[i+2] = (Math.random() - 0.5) * 600;
+
+      const pick = Math.random();
+      const c = pick > 0.5 ? colorAccretionA : colorAccretionD;
+      bgColors[i] = c.r;
+      bgColors[i+1] = c.g;
+      bgColors[i+2] = c.b;
+    }
+
+    bgParticleGeo.setAttribute('position', new THREE.BufferAttribute(bgPositions, 3));
+    bgParticleGeo.setAttribute('color', new THREE.BufferAttribute(bgColors, 3));
+
+    const bgParticleMat = new THREE.PointsMaterial({
+      size: 0.22,
       vertexColors: true,
       transparent: true,
       opacity: 0.85,
@@ -147,124 +207,211 @@
       depthWrite: false
     });
 
-    const particleSystem = new THREE.Points(particleGeo, particleMat);
-    scene.add(particleSystem);
+    const bgParticleSystem = new THREE.Points(bgParticleGeo, bgParticleMat);
+    scene.add(bgParticleSystem);
 
-    function buildApexDragon(primaryColorHex, accentColorHex) {
+    // --- Multi-Beam Combat Effects ---
+    const beamGeo = new THREE.CylinderGeometry(0.3, 0.3, 1, 16);
+    beamGeo.rotateX(Math.PI / 2);
+    
+    const beamMat1 = new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending });
+    const beamMat2 = new THREE.MeshBasicMaterial({ color: 0xff0055, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending });
+    const beamMat3 = new THREE.MeshBasicMaterial({ color: 0x00ffcc, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending });
+
+    const plasmaBeamMain = new THREE.Mesh(beamGeo, beamMat1);
+    const plasmaBeamLeft = new THREE.Mesh(beamGeo, beamMat2);
+    const plasmaBeamRight = new THREE.Mesh(beamGeo, beamMat3);
+
+    [plasmaBeamMain, plasmaBeamLeft, plasmaBeamRight].forEach(b => { b.visible = false; scene.add(b); });
+
+    // Shockwave Ring
+    const shockwaveGeo = new THREE.RingGeometry(0.1, 3.0, 64);
+    const shockwaveMat = new THREE.MeshBasicMaterial({ color: 0xffaa00, side: THREE.DoubleSide, transparent: true, opacity: 0, blending: THREE.AdditiveBlending });
+    const shockwave = new THREE.Mesh(shockwaveGeo, shockwaveMat);
+    shockwave.rotation.x = Math.PI / 2;
+    scene.add(shockwave);
+
+    // --- HYPER-DETAILED DRAGON RIG GENERATOR ---
+    function buildTitanDragon(primaryColorHex, accentColorHex, glowColorHex) {
       const dragonRoot = new THREE.Group();
+      
       const primaryMat = new THREE.MeshBasicMaterial({ color: primaryColorHex, wireframe: true });
       const accentMat = new THREE.MeshBasicMaterial({ color: accentColorHex, wireframe: true });
+      const glowMat = new THREE.MeshBasicMaterial({ color: glowColorHex, wireframe: true });
       const coreMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 
-      const headBone = new THREE.Group();
-      const snoutGeo = new THREE.ConeGeometry(0.7, 2.5, 6);
+      const headLight = new THREE.PointLight(glowColorHex, 20.0, 90);
+      const lWingLight = new THREE.PointLight(primaryColorHex, 15.0, 60);
+      const rWingLight = new THREE.PointLight(primaryColorHex, 15.0, 60);
+      const tailLight = new THREE.PointLight(accentColorHex, 15.0, 50);
+
+      scene.add(headLight);
+      scene.add(lWingLight);
+      scene.add(rWingLight);
+      scene.add(tailLight);
+
+      // --- HEAD ASSEMBLY ---
+      const headGroup = new THREE.Group();
+
+      const snoutGeo = new THREE.ConeGeometry(0.85, 3.2, 8);
       snoutGeo.rotateX(Math.PI / 2);
       const snout = new THREE.Mesh(snoutGeo, primaryMat);
-      headBone.add(snout);
+      headGroup.add(snout);
 
-      const craniumGeo = new THREE.IcosahedronGeometry(0.9, 1);
-      craniumGeo.scale(1, 0.85, 1.4);
-      const cranium = new THREE.Mesh(craniumGeo, primaryMat);
-      cranium.position.z = -0.7;
-      headBone.add(cranium);
+      const jawGeo = new THREE.ConeGeometry(0.65, 2.6, 6);
+      jawGeo.rotateX(Math.PI / 2);
+      const lowerJaw = new THREE.Mesh(jawGeo, accentMat);
+      lowerJaw.position.set(0, -0.4, 0.2);
+      headGroup.add(lowerJaw);
 
-      const hornGeo = new THREE.ConeGeometry(0.2, 2.6, 5);
-      hornGeo.rotateX(-Math.PI / 2.8);
-      const lHorn = new THREE.Mesh(hornGeo, accentMat);
-      lHorn.position.set(0.55, 0.9, -1.0);
-      lHorn.rotation.z = -0.35;
-      headBone.add(lHorn);
+      for (let f = -1; f <= 1; f += 2) {
+        const fangGeo = new THREE.ConeGeometry(0.1, 0.6, 4);
+        fangGeo.rotateX(-Math.PI / 4);
+        const fang = new THREE.Mesh(fangGeo, coreMat);
+        fang.position.set(f * 0.35, -0.4, 1.1);
+        headGroup.add(fang);
+      }
 
-      const rHorn = new THREE.Mesh(hornGeo, accentMat);
-      rHorn.position.set(-0.55, 0.9, -1.0);
-      rHorn.rotation.z = 0.35;
-      headBone.add(rHorn);
+      for (let h = 0; h < 3; h++) {
+        const hLen = 3.2 - h * 0.6;
+        const hGeo = new THREE.ConeGeometry(0.22 - h * 0.04, hLen, 5);
+        hGeo.rotateX(-Math.PI / (2.5 + h * 0.2));
 
-      const eyeGeo = new THREE.SphereGeometry(0.15, 8, 8);
-      const lEye = new THREE.Mesh(eyeGeo, coreMat);
-      lEye.position.set(0.4, 0.25, 0.6);
-      headBone.add(lEye);
+        const lH = new THREE.Mesh(hGeo, h % 2 === 0 ? accentMat : glowMat);
+        lH.position.set(0.6 + h * 0.2, 0.9 + h * 0.2, -1.0 - h * 0.5);
+        lH.rotation.z = -0.35 - h * 0.1;
+        headGroup.add(lH);
 
-      const rEye = new THREE.Mesh(eyeGeo, coreMat);
-      rEye.position.set(-0.4, 0.25, 0.6);
-      headBone.add(rEye);
+        const rH = new THREE.Mesh(hGeo, h % 2 === 0 ? accentMat : glowMat);
+        rH.position.set(-0.6 - h * 0.2, 0.9 + h * 0.2, -1.0 - h * 0.5);
+        rH.rotation.z = 0.35 + h * 0.1;
+        headGroup.add(rH);
+      }
 
-      dragonRoot.add(headBone);
+      for (let e = 0; e < 3; e++) {
+        const eyeGeo = new THREE.SphereGeometry(0.16 - e * 0.03, 8, 8);
+        const lE = new THREE.Mesh(eyeGeo, coreMat);
+        lE.position.set(0.42 + e * 0.08, 0.2 + e * 0.15, 0.7 - e * 0.4);
+        headGroup.add(lE);
 
+        const rE = new THREE.Mesh(eyeGeo, coreMat);
+        rE.position.set(-0.42 - e * 0.08, 0.2 + e * 0.15, 0.7 - e * 0.4);
+        headGroup.add(rE);
+      }
+
+      dragonRoot.add(headGroup);
+
+      // --- 32-SEGMENT SPINE ---
       const spineBones = [];
       let currentParent = dragonRoot;
-      const spineCount = 26;
+      const spineCount = 32;
 
       for (let i = 0; i < spineCount; i++) {
         const bone = new THREE.Group();
-        bone.position.z = i === 0 ? -1.3 : -0.8;
+        bone.position.z = i === 0 ? -1.5 : -0.85;
 
         const scale = Math.sin(((i + 1) / spineCount) * Math.PI);
-        const radius = 0.75 * (0.2 + 0.8 * scale);
+        const radius = 0.95 * (0.25 + 0.75 * scale);
 
-        const vertGeo = new THREE.IcosahedronGeometry(radius, 1);
+        const vertGeo = new THREE.IcosahedronGeometry(radius, 2);
         const vertMesh = new THREE.Mesh(vertGeo, primaryMat);
         bone.add(vertMesh);
 
-        const finGeo = new THREE.ConeGeometry(0.18, 0.8 * scale + 0.35, 4);
-        const fin = new THREE.Mesh(finGeo, accentMat);
-        fin.position.y = radius + 0.3;
-        fin.rotation.x = -0.25;
-        bone.add(fin);
+        const coreNodeGeo = new THREE.OctahedronGeometry(radius * 0.45, 0);
+        const coreNode = new THREE.Mesh(coreNodeGeo, coreMat);
+        bone.add(coreNode);
+
+        const finGeo = new THREE.ConeGeometry(0.2, 1.1 * scale + 0.4, 4);
+        const lFin = new THREE.Mesh(finGeo, accentMat);
+        lFin.position.set(0.2, radius + 0.35, 0);
+        lFin.rotation.x = -0.25;
+        lFin.rotation.z = -0.15;
+        bone.add(lFin);
+
+        const rFin = new THREE.Mesh(finGeo, accentMat);
+        rFin.position.set(-0.2, radius + 0.35, 0);
+        rFin.rotation.x = -0.25;
+        rFin.rotation.z = 0.15;
+        bone.add(rFin);
+
+        if (i >= 3 && i <= 14) {
+          const ribPlateGeo = new THREE.TorusGeometry(radius * 1.3, 0.08, 6, 16, Math.PI);
+          const ribPlate = new THREE.Mesh(ribPlateGeo, glowMat);
+          ribPlate.rotation.x = Math.PI / 2;
+          bone.add(ribPlate);
+        }
 
         currentParent.add(bone);
         spineBones.push(bone);
         currentParent = bone;
       }
 
-      function buildWing(isRight) {
+      // --- DUAL QUAD-WING ARMATURE ---
+      function buildWing(isRight, scaleFactor, isSecondary) {
         const side = isRight ? -1 : 1;
         const wingRoot = new THREE.Group();
 
-        const shoulderGeo = new THREE.CylinderGeometry(0.12, 0.18, 2.4, 6);
+        const shoulderGeo = new THREE.CylinderGeometry(0.15 * scaleFactor, 0.22 * scaleFactor, 3.0 * scaleFactor, 6);
         shoulderGeo.rotateZ(side * Math.PI / 3.5);
         const shoulder = new THREE.Mesh(shoulderGeo, primaryMat);
-        shoulder.position.x = side * 1.3;
+        shoulder.position.x = side * 1.5 * scaleFactor;
         wingRoot.add(shoulder);
 
         const forearmGroup = new THREE.Group();
-        forearmGroup.position.set(side * 2.4, 0.7, 0);
+        forearmGroup.position.set(side * 2.8 * scaleFactor, 0.8 * scaleFactor, 0);
 
-        const forearmGeo = new THREE.CylinderGeometry(0.09, 0.14, 3.2, 6);
+        const forearmGeo = new THREE.CylinderGeometry(0.11 * scaleFactor, 0.16 * scaleFactor, 4.0 * scaleFactor, 6);
         forearmGeo.rotateZ(side * -Math.PI / 2.8);
         const forearm = new THREE.Mesh(forearmGeo, primaryMat);
         forearmGroup.add(forearm);
 
-        const ribGroup = new THREE.Group();
-        ribGroup.position.set(side * 1.6, -1.2, 0);
+        const wristGroup = new THREE.Group();
+        wristGroup.position.set(side * 1.8 * scaleFactor, -1.4 * scaleFactor, 0);
 
-        for (let r = 0; r < 5; r++) {
-          const ribGeo = new THREE.ConeGeometry(0.06, 6.5 - r * 0.8, 4);
-          const rib = new THREE.Mesh(ribGeo, accentMat);
-          rib.position.set(side * (r * 0.55), -0.35, -r * 0.9);
-          rib.rotation.z = side * (Math.PI / 2.0 + r * 0.18);
-          ribGroup.add(rib);
+        for (let r = 0; r < 6; r++) {
+          const ribGeo = new THREE.ConeGeometry(0.07 * scaleFactor, (8.0 - r * 0.9) * scaleFactor, 5);
+          const rib = new THREE.Mesh(ribGeo, r % 2 === 0 ? accentMat : glowMat);
+          rib.position.set(side * (r * 0.6 * scaleFactor), -0.4 * scaleFactor, -r * 1.1 * scaleFactor);
+          rib.rotation.z = side * (Math.PI / 1.9 + r * 0.16);
+          wristGroup.add(rib);
         }
-        forearmGroup.add(ribGroup);
+        forearmGroup.add(wristGroup);
         wingRoot.add(forearmGroup);
 
-        return { wingRoot, forearmGroup, ribGroup };
+        return { wingRoot, forearmGroup, wristGroup };
       }
 
-      const lWing = buildWing(false);
-      lWing.wingRoot.position.set(0.45, 0.35, -0.9);
-      spineBones[2].add(lWing.wingRoot);
+      const lWingPrimary = buildWing(false, 1.0, false);
+      lWingPrimary.wingRoot.position.set(0.5, 0.4, -0.9);
+      spineBones[3].add(lWingPrimary.wingRoot);
 
-      const rWing = buildWing(true);
-      rWing.wingRoot.position.set(-0.45, 0.35, -0.9);
-      spineBones[2].add(rWing.wingRoot);
+      const rWingPrimary = buildWing(true, 1.0, false);
+      rWingPrimary.wingRoot.position.set(-0.5, 0.4, -0.9);
+      spineBones[3].add(rWingPrimary.wingRoot);
+
+      const lWingSecondary = buildWing(false, 0.75, true);
+      lWingSecondary.wingRoot.position.set(0.4, 0.3, -0.7);
+      spineBones[10].add(lWingSecondary.wingRoot);
+
+      const rWingSecondary = buildWing(true, 0.75, true);
+      rWingSecondary.wingRoot.position.set(-0.4, 0.3, -0.7);
+      spineBones[10].add(rWingSecondary.wingRoot);
 
       scene.add(dragonRoot);
-      return { root: dragonRoot, spineBones, lWing, rWing };
+
+      return {
+        root: dragonRoot,
+        spineBones,
+        headLight,
+        lWingLight,
+        rWingLight,
+        tailLight,
+        wings: [lWingPrimary, rWingPrimary, lWingSecondary, rWingSecondary]
+      };
     }
 
-    const crimsonDragon = buildApexDragon(0xff0055, 0x9d00ff);
-    const cyanDragon = buildApexDragon(0x00ffcc, 0xffaa00);
+    const crimsonDragon = buildTitanDragon(0xff0055, 0x9d00ff, 0xffaa00);
+    const cyanDragon    = buildTitanDragon(0x00ffcc, 0x0088ff, 0xff00aa);
 
     const clock = new THREE.Clock();
 
@@ -272,86 +419,114 @@
       requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
 
-      const crx = Math.sin(time * 0.5) * 22.0;
-      const cry = Math.cos(time * 0.7) * 9.0;
-      const crz = Math.sin(time * 0.3) * 70.0 - 20.0;
+      // --- BLACK HOLE ROTATION & ACCRETION KINEMATICS ---
+      accretionDisk.rotation.y = time * 0.18;
+      photonRing.rotation.y = -time * 0.25;
+      photonRing.rotation.x = Math.sin(time * 0.2) * 0.2;
+      innerRing.rotation.z = time * 0.35;
+
+      // --- CRIMSON FLIGHT TRAJECTORY ---
+      const crx = Math.sin(time * 0.55) * 24.0;
+      const cry = Math.cos(time * 0.75) * 11.0;
+      const crz = Math.sin(time * 0.32) * 75.0 - 20.0;
       crimsonDragon.root.position.set(crx, cry, crz);
-      crimsonLight.position.set(crx, cry, crz + 2);
 
-      const nextCrx = Math.sin((time + 0.05) * 0.5) * 22.0;
-      const nextCry = Math.cos((time + 0.05) * 0.7) * 9.0;
-      const nextCrz = Math.sin((time + 0.05) * 0.3) * 70.0 - 20.0;
+      const nextCrx = Math.sin((time + 0.05) * 0.55) * 24.0;
+      const nextCry = Math.cos((time + 0.05) * 0.75) * 11.0;
+      const nextCrz = Math.sin((time + 0.05) * 0.32) * 75.0 - 20.0;
       crimsonDragon.root.lookAt(nextCrx, nextCry, nextCrz);
-      crimsonDragon.root.rotation.z = -(nextCrx - crx) * 0.25;
+      crimsonDragon.root.rotation.z = -(nextCrx - crx) * 0.28;
 
-      const cyx = Math.cos(time * 0.5 + Math.PI) * 22.0;
-      const cyy = Math.sin(time * 0.7 + Math.PI) * 9.0;
-      const cyz = Math.cos(time * 0.3) * 70.0 - 20.0;
+      // --- CYAN FLIGHT TRAJECTORY ---
+      const cyx = Math.cos(time * 0.55 + Math.PI) * 24.0;
+      const cyy = Math.sin(time * 0.75 + Math.PI) * 11.0;
+      const cyz = Math.cos(time * 0.32) * 75.0 - 20.0;
       cyanDragon.root.position.set(cyx, cyy, cyz);
-      cyanLight.position.set(cyx, cyy, cyz + 2);
 
-      const nextCyx = Math.cos((time + 0.05) * 0.5 + Math.PI) * 22.0;
-      const nextCyy = Math.sin((time + 0.05) * 0.7 + Math.PI) * 9.0;
-      const nextCyz = Math.cos((time + 0.05) * 0.3) * 70.0 - 20.0;
+      const nextCyx = Math.cos((time + 0.05) * 0.55 + Math.PI) * 24.0;
+      const nextCyy = Math.sin((time + 0.05) * 0.75 + Math.PI) * 11.0;
+      const nextCyz = Math.cos((time + 0.05) * 0.32) * 75.0 - 20.0;
       cyanDragon.root.lookAt(nextCyx, nextCyy, nextCyz);
-      cyanDragon.root.rotation.z = -(nextCyx - cyx) * 0.25;
+      cyanDragon.root.rotation.z = -(nextCyx - cyx) * 0.28;
 
-      [crimsonDragon, cyanDragon].forEach((d, dIdx) => {
-        const offset = dIdx * Math.PI;
-        d.spineBones.forEach((bone, idx) => {
-          const wave = Math.sin(time * 3.5 - (idx * 0.25) + offset);
-          bone.rotation.y = wave * 0.15;
-          bone.rotation.x = Math.cos(time * 2.4 - (idx * 0.18) + offset) * 0.1;
-        });
-
-        const stroke = Math.sin(time * 3.8 + offset);
-        const secLag = Math.sin(time * 3.8 - 0.35 + offset);
-        const ribLag = Math.sin(time * 3.8 - 0.7 + offset);
-
-        d.lWing.wingRoot.rotation.z = stroke * 0.55;
-        d.lWing.forearmGroup.rotation.z = secLag * 0.45;
-        d.lWing.ribGroup.rotation.z = ribLag * 0.28;
-
-        d.rWing.wingRoot.rotation.z = -stroke * 0.55;
-        d.rWing.forearmGroup.rotation.z = -secLag * 0.45;
-        d.rWing.ribGroup.rotation.z = -ribLag * 0.28;
+      // Update Light Coordinates
+      [crimsonDragon, cyanDragon].forEach((d) => {
+        const p = d.root.position;
+        d.headLight.position.set(p.x, p.y + 1, p.z + 3);
+        d.lWingLight.position.set(p.x + 6, p.y + 4, p.z - 2);
+        d.rWingLight.position.set(p.x - 6, p.y + 4, p.z - 2);
+        d.tailLight.position.set(p.x, p.y - 2, p.z - 15);
       });
 
+      // --- SPINE WAVE & QUAD-WING FLAPPING MECHANICS ---
+      [crimsonDragon, cyanDragon].forEach((d, dIdx) => {
+        const offset = dIdx * Math.PI;
+
+        d.spineBones.forEach((bone, idx) => {
+          const wave = Math.sin(time * 4.0 - (idx * 0.22) + offset);
+          bone.rotation.y = wave * 0.16;
+          bone.rotation.x = Math.cos(time * 2.8 - (idx * 0.16) + offset) * 0.11;
+        });
+
+        d.wings.forEach((w, wIdx) => {
+          const isSecondary = wIdx >= 2;
+          const isRight = wIdx % 2 !== 0;
+          const side = isRight ? -1 : 1;
+          const wingPhase = offset + (isSecondary ? -0.4 : 0);
+
+          const stroke = Math.sin(time * 4.2 + wingPhase);
+          const secLag = Math.sin(time * 4.2 - 0.35 + wingPhase);
+          const wristLag = Math.sin(time * 4.2 - 0.7 + wingPhase);
+
+          w.wingRoot.rotation.z = side * stroke * 0.6;
+          w.forearmGroup.rotation.z = side * secLag * 0.48;
+          w.wristGroup.rotation.z = side * wristLag * 0.32;
+        });
+      });
+
+      // --- COMBAT BEAM INTERSECTIONS ---
       const dist = crimsonDragon.root.position.distanceTo(cyanDragon.root.position);
+      const p1 = crimsonDragon.root.position;
+      const p2 = cyanDragon.root.position;
+      const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
 
-      if (dist < 28.0) {
-        plasmaBeam.visible = true;
-        const p1 = crimsonDragon.root.position;
-        const p2 = cyanDragon.root.position;
-        const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+      if (dist < 32.0) {
+        plasmaBeamMain.visible = true;
+        plasmaBeamMain.position.copy(mid);
+        plasmaBeamMain.scale.set(1.2, 1.2, dist);
+        plasmaBeamMain.lookAt(p2);
 
-        plasmaBeam.position.copy(mid);
-        plasmaBeam.scale.set(1, 1, dist);
-        plasmaBeam.lookAt(p2);
+        plasmaBeamLeft.visible = true;
+        plasmaBeamLeft.position.copy(mid).add(new THREE.Vector3(0, 2.5, 0));
+        plasmaBeamLeft.scale.set(0.6, 0.6, dist);
+        plasmaBeamLeft.lookAt(p2);
 
-        document.getElementById('combat-state').innerText = "HIGH-ENERGY PLASMA LOCK (" + dist.toFixed(1) + "m)";
+        plasmaBeamRight.visible = true;
+        plasmaBeamRight.position.copy(mid).add(new THREE.Vector3(0, -2.5, 0));
+        plasmaBeamRight.scale.set(0.6, 0.6, dist);
+        plasmaBeamRight.lookAt(p2);
+
+        document.getElementById('combat-state').innerText = "EVENT HORIZON BEAM LOCK (" + dist.toFixed(1) + "m)";
         document.getElementById('combat-state').className = "val-crimson";
 
-        if (dist < 12.0) {
+        if (dist < 14.0) {
           shockwave.position.copy(mid);
-          shockwave.scale.set(1 + (12 - dist) * 2, 1 + (12 - dist) * 2, 1);
-          shockwaveMat.opacity = Math.min(1.0, (12.0 - dist) / 10.0);
+          shockwave.scale.set(1 + (14 - dist) * 2.5, 1 + (14 - dist) * 2.5, 1);
+          shockwaveMat.opacity = Math.min(1.0, (14.0 - dist) / 10.0);
         } else {
           shockwaveMat.opacity = 0;
         }
       } else {
-        plasmaBeam.visible = false;
+        [plasmaBeamMain, plasmaBeamLeft, plasmaBeamRight].forEach(b => b.visible = false);
         shockwaveMat.opacity = 0;
-        document.getElementById('combat-state').innerText = "TACTICAL DOMAIN ENGAGEMENT";
+        document.getElementById('combat-state').innerText = "SINGULARITY DOMAIN ENGAGEMENT";
         document.getElementById('combat-state').className = "val-gold";
       }
 
-      document.getElementById('crimson-pos').innerText = `${crx.toFixed(1)}, ${cry.toFixed(1)}, ${crz.toFixed(1)}`;
-      document.getElementById('cyan-pos').innerText = `${cyx.toFixed(1)}, ${cyy.toFixed(1)}, ${cyz.toFixed(1)}`;
-      document.getElementById('crimson-energy').innerText = (95 + Math.sin(time * 2) * 4.5).toFixed(1) + "%";
-      document.getElementById('cyan-energy').innerText = (95 + Math.cos(time * 2) * 4.5).toFixed(1) + "%";
+      // Telemetry Updates
+      document.getElementById('crimson-pos').innerText = `${crx.toFixed(1)},${cry.toFixed(1)}, ${crz.toFixed(1)}`; document.getElementById('cyan-pos').innerText = `${cyx.toFixed(1)}, ${cyy.toFixed(1)},${cyz.toFixed(1)}`;
 
-      particleSystem.rotation.y = time * 0.008;
+      bgParticleSystem.rotation.y = time * 0.005;
 
       composer.render();
     }
