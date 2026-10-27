@@ -1,2 +1,4 @@
-FROM C:/Users/Shane/moneyplughub/gemma4-q4_k_m.gguf
-PARAMETER num_gpu 99
+﻿FROM phi3:mini
+PARAMETER stop "<|end|>"
+PARAMETER num_ctx 4096
+SYSTEM "You are PrimordiaOS, an autonomous 3D generation engine. Output valid JSON spatial coordinate manifests for Unreal Engine."
