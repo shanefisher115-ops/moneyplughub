@@ -1,0 +1,409 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PrimordiaOS // PHOTOREALISTIC APEX ECOSYSTEM</title>
+    <style>
+        body { margin: 0; background: #000002; overflow: hidden; font-family: 'Courier New', monospace; color: #00ffff; user-select: none; }
+        
+        /* Sci-Fi HUD */
+        #hud {
+            position: absolute; top: 20px; left: 20px; z-index: 10;
+            background: rgba(2, 2, 8, 0.85); padding: 18px; border: 1px solid #00ffff55;
+            border-radius: 8px; box-shadow: 0 0 30px rgba(0,255,255,0.15); backdrop-filter: blur(10px);
+            width: 320px;
+        }
+        #hud h1 { margin: 0 0 8px 0; font-size: 1.15rem; letter-spacing: 2px; color: #00ffff; text-shadow: 0 0 12px #00ffff; }
+        #hud p { margin: 4px 0; font-size: 0.8rem; color: #a0c0ff; }
+
+        .control-group { margin-top: 12px; border-top: 1px solid #00ffff33; padding-top: 10px; }
+        .control-group label { display: flex; justify-content: space-between; font-size: 0.75rem; color: #00ffff; margin-bottom: 4px; }
+        .control-group input[type="range"] {
+            width: 100%; accent-color: #00ffff; background: #080820; outline: none; cursor: pointer;
+        }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+        .btn {
+            background: rgba(0, 255, 255, 0.1); border: 1px solid #00ffff; color: #00ffff;
+            padding: 8px; font-family: inherit; font-size: 0.75rem; font-weight: bold; cursor: pointer;
+            border-radius: 4px; text-shadow: 0 0 5px #00ffff; transition: all 0.2s ease;
+        }
+        .btn:hover { background: rgba(0, 255, 255, 0.3); box-shadow: 0 0 15px #00ffff; color: #ffffff; }
+
+        #watermark { position: absolute; bottom: 20px; right: 20px; z-index: 10; pointer-events: none; font-size: 0.8rem; color: #00ffff66; letter-spacing: 4px; }
+        #instructions { position: absolute; bottom: 20px; left: 20px; z-index: 10; pointer-events: none; font-size: 0.75rem; color: #88aacc; background: rgba(2,2,10,0.8); padding: 8px 14px; border: 1px solid #00ffff44; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div id="hud">
+        <h1>PRIMORDIA // PBR REALISTIC</h1>
+        <p>Active Apex Entities: <span id="stat-count" style="color:#ffff00;">0</span> | FPS: <span id="stat-fps" style="color:#00ff88;">60</span></p>
+        
+        <div class="control-group">
+            <label>Simulation Speed <span id="val-speed">1.0x</span></label>
+            <input type="range" id="slider-speed" min="0.1" max="3.0" step="0.1" value="1.0">
+        </div>
+
+        <div class="control-group">
+            <label>Cinematic Exposure <span id="val-exposure">1.4</span></label>
+            <input type="range" id="slider-exposure" min="0.5" max="3.0" step="0.1" value="1.4">
+        </div>
+
+        <div class="control-group">
+            <label>Depth of Field Blur <span id="val-bloom">1.5</span></label>
+            <input type="range" id="slider-bloom" min="0.0" max="4.0" step="0.1" value="1.5">
+        </div>
+
+        <div class="btn-grid">
+            <button class="btn" id="btn-emp">TRIGGER EMP</button>
+            <button class="btn" id="btn-spawn">+ SPAWN DRAGON</button>
+            <button class="btn" id="btn-lights">TOGGLE STROBE</button>
+            <button class="btn" id="btn-reset">RESET ORBIT</button>
+        </div>
+    </div>
+
+    <div id="instructions">CLICK WORLD: Plasma Shockwave | DRAG: Cinematic Orbit</div>
+    <div id="watermark">PRIMORDIAOS // PBR PIPELINE</div>
+
+    <!-- Three.js + Post-Processing CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+
+    <script>
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x000105, 0.007);
+
+        const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 50, 90);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.4;
+        document.body.appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.04;
+
+        // Post-Processing Bloom
+        const renderScene = new THREE.RenderPass(scene, camera);
+        const bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
+        const composer = new THREE.EffectComposer(renderer);
+        composer.addPass(renderScene);
+        composer.addPass(bloomPass);
+
+        // --- PBR PHOTOREALISTIC ENVIRONMENT ---
+        scene.add(new THREE.AmbientLight(0x050814, 2.0));
+
+        const sunLight = new THREE.DirectionalLight(0xffffff, 3.5);
+        sunLight.position.set(40, 70, 40);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.width = 2048;
+        sunLight.shadow.mapSize.height = 2048;
+        sunLight.shadow.camera.near = 0.5;
+        sunLight.shadow.camera.far = 300;
+        const d = 80;
+        sunLight.shadow.camera.left = -d;
+        sunLight.shadow.camera.right = d;
+        sunLight.shadow.camera.top = d;
+        sunLight.shadow.camera.bottom = -d;
+        scene.add(sunLight);
+
+        // Colored rim lights for cinematic contrast
+        const rimCyan = new THREE.PointLight(0x00ffff, 40, 150);
+        rimCyan.position.set(-60, 20, -60);
+        scene.add(rimCyan);
+
+        const rimMagenta = new THREE.PointLight(0xff0055, 40, 150);
+        rimMagenta.position.set(60, 20, 60);
+        scene.add(rimMagenta);
+
+        // Metallic Reflective Floor
+        const floorGeo = new THREE.PlaneGeometry(300, 300, 64, 64);
+        const floorMat = new THREE.MeshStandardMaterial({
+            color: 0x030308,
+            roughness: 0.15,
+            metalness: 0.9,
+            flatShading: false
+        });
+        const floor = new THREE.Mesh(floorGeo, floorMat);
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -15;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        // Grid lines overlay on floor
+        const gridHelper = new THREE.GridHelper(300, 100, 0x00ffff, 0x050515);
+        gridHelper.position.y = -14.9;
+        scene.add(gridHelper);
+
+        // Floating Energy Core Crystals (PBR)
+        const energyNodes = [];
+        const crystalGeo = new THREE.OctahedronGeometry(1.2, 0);
+        const crystalMat = new THREE.MeshPhysicalMaterial({
+            color: 0x00ffaa,
+            emissive: 0x00ffaa,
+            emissiveIntensity: 2.5,
+            roughness: 0.1,
+            metalness: 0.1,
+            transmission: 0.6,
+            thickness: 1.2
+        });
+
+        function spawnCrystal() {
+            const mesh = new THREE.Mesh(crystalGeo, crystalMat);
+            mesh.position.set((Math.random() - 0.5) * 160, Math.random() * 25 - 5, (Math.random() - 0.5) * 160);
+            mesh.castShadow = true;
+            scene.add(mesh);
+            energyNodes.push(mesh);
+        }
+        for(let i=0; i<25; i++) spawnCrystal();
+
+        // Shockwave Ripples
+        const shockwaves = [];
+        function triggerShockwave(pos) {
+            const ringGeo = new THREE.RingGeometry(0.1, 2.5, 64);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, side: THREE.DoubleSide, transparent: true, opacity: 0.95 });
+            const wave = new THREE.Mesh(ringGeo, ringMat);
+            wave.position.copy(pos);
+            wave.position.y = -14.8;
+            wave.rotation.x = -Math.PI / 2;
+            scene.add(wave);
+            shockwaves.push({ mesh: wave, scale: 1.0, opacity: 0.95 });
+        }
+
+        window.addEventListener('pointerdown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2((e.clientX/window.innerWidth)*2-1, -(e.clientY/window.innerHeight)*2+1);
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObject(floor);
+            if(intersects.length > 0) triggerShockwave(intersects[0].point);
+        });
+
+        // --- PBR PHOTOREALISTIC DRAGON CLASS ---
+        let globalSpeedMult = 1.0;
+
+        class PBRDragon {
+            constructor(x, y, z) {
+                this.position = new THREE.Vector3(x, y, z);
+                this.velocity = new THREE.Vector3((Math.random()-0.5)*1.5, (Math.random()-0.5)*0.4, (Math.random()-0.5)*1.5);
+                this.acceleration = new THREE.Vector3();
+                this.baseMaxSpeed = 0.7;
+                this.maxForce = 0.04;
+
+                this.group = new THREE.Group();
+                this.wings = [];
+                this.tailSegments = [];
+
+                // High-End PBR Dragon Armor Material (Obsidian Black Metal + Neon Emission)
+                const coreColor = Math.random() > 0.5 ? 0x00ffcc : 0xff0055;
+                this.armorMat = new THREE.MeshStandardMaterial({
+                    color: 0x0a0a12,
+                    roughness: 0.25,
+                    metalness: 0.9,
+                    emissive: coreColor,
+                    emissiveIntensity: 1.8
+                });
+
+                // Detailed Head Mesh
+                const headGeo = new THREE.ConeGeometry(0.7, 3.2, 6);
+                headGeo.rotateX(Math.PI / 2);
+                this.head = new THREE.Mesh(headGeo, this.armorMat);
+                this.head.castShadow = true;
+                this.group.add(this.head);
+
+                // Articulated Wings with PBR Membrane
+                const wingGeo = new THREE.BoxGeometry(4.0, 0.08, 1.8);
+                const leftWing = new THREE.Mesh(wingGeo, this.armorMat);
+                leftWing.position.set(2.2, 0.2, -0.6);
+                leftWing.castShadow = true;
+                this.group.add(leftWing);
+                this.wings.push(leftWing);
+
+                const rightWing = leftWing.clone();
+                rightWing.position.x = -2.2;
+                rightWing.castShadow = true;
+                this.group.add(rightWing);
+                this.wings.push(rightWing);
+
+                // Segmented Spine/Tail
+                for(let i=1; i<=8; i++) {
+                    const tailGeo = new THREE.CylinderGeometry(0.5 - (i*0.05), 0.45 - (i*0.05), 0.8, 6);
+                    tailGeo.rotateX(Math.PI / 2);
+                    const tailSeg = new THREE.Mesh(tailGeo, this.armorMat);
+                    tailSeg.position.z = -i * 0.7;
+                    tailSeg.castShadow = true;
+                    this.group.add(tailSeg);
+                    this.tailSegments.push(tailSeg);
+                }
+
+                scene.add(this.group);
+            }
+
+            update(t) {
+                const effectiveSpeed = this.baseMaxSpeed * globalSpeedMult;
+                this.velocity.add(this.acceleration);
+                this.velocity.clampLength(0.2, effectiveSpeed);
+                this.position.add(this.velocity);
+                this.acceleration.set(0, 0, 0);
+
+                this.group.position.copy(this.position);
+
+                if(this.velocity.lengthSq() > 0.001) {
+                    const targetLook = this.position.clone().add(this.velocity);
+                    this.group.lookAt(targetLook);
+                }
+
+                // Realistic Wing Flap Kinematics
+                this.wings[0].rotation.z = Math.sin(t * 14.0 * globalSpeedMult) * 0.45;
+                this.wings[1].rotation.z = -Math.sin(t * 14.0 * globalSpeedMult) * 0.45;
+
+                // Tail Wave Propagation
+                this.tailSegments.forEach((seg, idx) => {
+                    seg.rotation.y = Math.sin(t * 7 + idx) * 0.3;
+                });
+
+                // Bounds
+                if(Math.abs(this.position.x) > 130) this.velocity.x *= -1;
+                if(Math.abs(this.position.z) > 130) this.velocity.z *= -1;
+                if(this.position.y > 50) this.position.y = 50;
+                if(this.position.y < -5) this.position.y = -5;
+            }
+
+            applyForce(force) { this.acceleration.add(force); }
+
+            seek(target) {
+                const desired = target.clone().sub(this.position);
+                desired.normalize().multiplyScalar(this.baseMaxSpeed * globalSpeedMult);
+                const steer = desired.sub(this.velocity).clampLength(0, this.maxForce);
+                this.applyForce(steer);
+            }
+        }
+
+        const dragons = [];
+        function spawnDragon() {
+            dragons.push(new PBRDragon((Math.random()-0.5)*120, Math.random()*20 + 5, (Math.random()-0.5)*120));
+        }
+        for(let i=0; i<28; i++) spawnDragon();
+
+        // UI Event Listeners
+        document.getElementById('slider-speed').addEventListener('input', (e) => {
+            globalSpeedMult = parseFloat(e.target.value);
+            document.getElementById('val-speed').innerText = globalSpeedMult.toFixed(1) + 'x';
+        });
+
+        document.getElementById('slider-exposure').addEventListener('input', (e) => {
+            renderer.toneMappingExposure = parseFloat(e.target.value);
+            document.getElementById('val-exposure').innerText = renderer.toneMappingExposure.toFixed(1);
+        });
+
+        document.getElementById('slider-bloom').addEventListener('input', (e) => {
+            bloomPass.strength = parseFloat(e.target.value);
+            document.getElementById('val-bloom').innerText = bloomPass.strength.toFixed(1);
+        });
+
+        document.getElementById('btn-emp').addEventListener('click', () => {
+            triggerShockwave(new THREE.Vector3(0, -15, 0));
+        });
+
+        document.getElementById('btn-spawn').addEventListener('click', () => {
+            spawnDragon();
+        });
+
+        let strobeActive = false;
+        document.getElementById('btn-lights').addEventListener('click', () => {
+            strobeActive = !strobeActive;
+        });
+
+        document.getElementById('btn-reset').addEventListener('click', () => {
+            camera.position.set(0, 50, 90);
+            controls.target.set(0, 0, 0);
+        });
+
+        let clock = new THREE.Clock();
+        let frameCount = 0, lastTime = performance.now();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+            const dt = clock.getDelta();
+
+            frameCount++;
+            const now = performance.now();
+            if(now - lastTime >= 1000) {
+                document.getElementById('stat-fps').innerText = Math.round((frameCount * 1000) / (now - lastTime));
+                document.getElementById('stat-count').innerText = dragons.length;
+                frameCount = 0; lastTime = now;
+            }
+
+            if (strobeActive) {
+                rimCyan.intensity = 20 + Math.sin(t * 20) * 35;
+                rimMagenta.intensity = 20 + Math.cos(t * 20) * 35;
+            }
+
+            // Crystals Rotation
+            energyNodes.forEach((node, idx) => {
+                node.rotation.x += 0.015;
+                node.rotation.y += 0.025;
+                node.position.y += Math.sin(t*3 + idx) * 0.03;
+            });
+
+            // Shockwaves
+            for(let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.scale += dt * 45;
+                sw.opacity -= dt * 0.9;
+                sw.mesh.scale.set(sw.scale, sw.scale, sw.scale);
+                sw.mesh.material.opacity = Math.max(0, sw.opacity);
+
+                dragons.forEach(d => {
+                    const dist = d.position.distanceTo(sw.mesh.position);
+                    if(dist < sw.scale * 2.0 && dist > (sw.scale - 5)) {
+                        d.applyForce(d.position.clone().sub(sw.mesh.position).normalize().multiplyScalar(1.8));
+                    }
+                });
+
+                if(sw.opacity <= 0) {
+                    scene.remove(sw.mesh);
+                    shockwaves.splice(i, 1);
+                }
+            }
+
+            // Dragons update
+            dragons.forEach(dragon => {
+                let closest = energyNodes[0], minDist = dragon.position.distanceTo(closest.position);
+                energyNodes.forEach(n => {
+                    const d = dragon.position.distanceTo(n.position);
+                    if(d < minDist) { minDist = d; closest = n; }
+                });
+
+                if(minDist < 3.5) closest.position.set((Math.random()-0.5)*150, Math.random()*25-5, (Math.random()-0.5)*150);
+
+                dragon.seek(closest.position);
+                dragon.update(t);
+            });
+
+            controls.update();
+            composer.render();
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
