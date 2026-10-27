@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PrimordiaOS // CYBERNETIC ECOSYSTEM WORLD</title>
+    <style>
+        body { margin: 0; background: #000005; overflow: hidden; font-family: 'Courier New', monospace; color: #00ffff; user-select: none; }
+        #hud { position: absolute; top: 20px; left: 20px; z-index: 10; pointer-events: none; text-shadow: 0 0 12px #00ffff; background: rgba(0,0,10,0.85); padding: 18px; border: 1px solid #ff007f; border-radius: 8px; box-shadow: 0 0 25px rgba(255,0,127,0.35); }
+        #hud h1 { margin: 0 0 8px 0; font-size: 1.25rem; letter-spacing: 2px; color: #ff007f; text-shadow: 0 0 15px #ff007f; }
+        #hud p { margin: 5px 0; font-size: 0.85rem; color: #a0c0ff; }
+        #controls { position: absolute; bottom: 20px; left: 20px; z-index: 10; pointer-events: none; font-size: 0.8rem; color: #8899cc; background: rgba(0,0,10,0.85); padding: 12px 18px; border: 1px solid #00ffff44; border-radius: 6px; }
+        #watermark { position: absolute; bottom: 20px; right: 20px; z-index: 10; pointer-events: none; font-size: 0.8rem; color: #ff007f88; letter-spacing: 3px; }
+    </style>
+</head>
+<body>
+    <div id="hud">
+        <h1>PRIMORDIA // WORLD ENGINE v3.4</h1>
+        <p>Active Entities: <span id="stat-count" style="color:#ffff00;">0</span></p>
+        <p>Simulation FPS: <span id="stat-fps" style="color:#00ff88;">60</span></p>
+        <p>Ecosystem Entropy: <span id="stat-entropy" style="color:#ff5555;">0.421</span></p>
+        <p>World Status: <span style="color:#00ffff;">STABLE // BIOLUMINESCENT ACTIVE</span></p>
+    </div>
+    <div id="controls">CONTROLS: Left Click + Drag to Orbit | Scroll to Zoom | Right Click to Pan | Click World to Release Shockwave</div>
+    <div id="watermark">PRIMORDIAOS // DIGITAL TWIN</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x000008, 0.012);
+
+        const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 45, 75);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        document.body.appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2 - 0.05; // Don't go below ground
+
+        // --- WORLD ENVIRONMENT ---
+        // Bioluminescent Terrain Grid
+        const gridHelper = new THREE.GridHelper(160, 60, 0xff007f, 0x080820);
+        gridHelper.position.y = -10;
+        scene.add(gridHelper);
+
+        // Ground Plane with Glow Shader Material
+        const groundGeo = new THREE.PlaneGeometry(160, 160, 32, 32);
+        const groundMat = new THREE.MeshStandardMaterial({
+            color: 0x020208,
+            roughness: 0.9,
+            metalness: 0.8,
+            wireframe: false
+        });
+        const ground = new THREE.Mesh(groundGeo, groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.y = -10.1;
+        scene.add(ground);
+
+        // Atmospheric Dust Particles
+        const particleCount = 600;
+        const particleGeo = new THREE.BufferGeometry();
+        const particlePositions = new Float32Array(particleCount * 3);
+        for(let i = 0; i < particleCount * 3; i += 3) {
+            particlePositions[i] = (Math.random() - 0.5) * 140;
+            particlePositions[i+1] = Math.random() * 40 - 5;
+            particlePositions[i+2] = (Math.random() - 0.5) * 140;
+        }
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        const particleMat = new THREE.PointsMaterial({ color: 0x00ffff, size: 0.4, transparent: true, opacity: 0.6 });
+        const dustParticles = new THREE.Points(particleGeo, particleMat);
+        scene.add(dustParticles);
+
+        // Lighting
+        scene.add(new THREE.AmbientLight(0x101030, 2.0));
+        const sunLight = new THREE.PointLight(0xff007f, 25, 120);
+        sunLight.position.set(0, 30, 0);
+        scene.add(sunLight);
+
+        const cyanLight = new THREE.PointLight(0x00ffff, 20, 100);
+        cyanLight.position.set(-40, 20, -40);
+        scene.add(cyanLight);
+
+        // --- ENERGY NODES (FOOD SOURCES) ---
+        const energyNodes = [];
+        const nodeGeo = new THREE.OctahedronGeometry(1.0, 0);
+        const nodeMat = new THREE.MeshStandardMaterial({ color: 0x00ff88, emissive: 0x00ff88, emissiveIntensity: 1.2, wireframe: true });
+
+        function spawnEnergyNode() {
+            const mesh = new THREE.Mesh(nodeGeo, nodeMat);
+            mesh.position.set((Math.random() - 0.5) * 100, Math.random() * 15 - 5, (Math.random() - 0.5) * 100);
+            scene.add(mesh);
+            energyNodes.push(mesh);
+        }
+        for (let i = 0; i < 25; i++) spawnEnergyNode();
+
+        // --- SHOCKWAVE SYSTEM ---
+        const shockwaves = [];
+        const shockwaveGeo = new THREE.RingGeometry(0.1, 1.0, 32);
+        const shockwaveMat = new THREE.MeshBasicMaterial({ color: 0x00ffff, side: THREE.DoubleSide, transparent: true, opacity: 0.8 });
+
+        function triggerShockwave(pos) {
+            const wave = new THREE.Mesh(shockwaveGeo, shockwaveMat.clone());
+            wave.position.copy(pos);
+            wave.position.y = -9.9;
+            wave.rotation.x = -Math.PI / 2;
+            scene.add(wave);
+            shockwaves.push({ mesh: wave, scale: 1.0, opacity: 0.8 });
+        }
+
+        window.addEventListener('pointerdown', (e) => {
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2(
+                (e.clientX / window.innerWidth) * 2 - 1,
+                -(e.clientY / window.innerHeight) * 2 + 1
+            );
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObject(ground);
+            if (intersects.length > 0) {
+                triggerShockwave(intersects[0].point);
+            }
+        });
+
+        // --- CYBERNETIC CREATURE CLASS ---
+        class CyberCreature {
+            constructor(x, y, z, type) {
+                this.position = new THREE.Vector3(x, y, z);
+                this.velocity = new THREE.Vector3((Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 0.4, (Math.random() - 0.5) * 1.2);
+                this.acceleration = new THREE.Vector3();
+                this.type = type; // 'SEEKER', 'STALKER', 'RAY'
+                this.maxSpeed = type === 'STALKER' ? 0.8 : 0.5;
+                this.maxForce = 0.04;
+                this.energy = 100;
+
+                this.group = new THREE.Group();
+                this.segments = [];
+
+                const primaryColor = type === 'STALKER' ? 0xff0055 : (type === 'RAY' ? 0x9900ff : 0x00ffff);
+
+                // Construct Body Geometry based on species
+                const bodyGeo = new THREE.ConeGeometry(0.6, 2.2, 4);
+                bodyGeo.rotateX(Math.PI / 2);
+                const bodyMat = new THREE.MeshStandardMaterial({
+                    color: 0x111122,
+                    emissive: primaryColor,
+                    emissiveIntensity: 0.9,
+                    wireframe: true,
+                    metalness: 0.95
+                });
+                this.body = new THREE.Mesh(bodyGeo, bodyMat);
+                this.group.add(this.body);
+
+                // Articulated tail rings
+                for (let i = 1; i <= 5; i++) {
+                    const ringGeo = new THREE.TorusGeometry(0.45 - (i * 0.07), 0.06, 8, 16);
+                    const ringMat = new THREE.MeshBasicMaterial({ color: primaryColor, wireframe: true });
+                    const ring = new THREE.Mesh(ringGeo, ringMat);
+                    ring.position.z = -i * 0.55;
+                    this.group.add(ring);
+                    this.segments.push(ring);
+                }
+
+                scene.add(this.group);
+            }
+
+            update(t) {
+                this.velocity.add(this.acceleration);
+                this.velocity.clampLength(0.2, this.maxSpeed);
+                this.position.add(this.velocity);
+                this.acceleration.set(0, 0, 0);
+
+                this.group.position.copy(this.position);
+                if (this.velocity.lengthSq() > 0.001) {
+                    const targetLook = this.position.clone().add(this.velocity);
+                    this.group.lookAt(targetLook);
+                }
+
+                // Procedural spine oscillation
+                this.segments.forEach((seg, idx) => {
+                    seg.rotation.z = Math.sin(t * 10 + idx) * 0.35;
+                });
+
+                // Boundary containment & bounce
+                if (Math.abs(this.position.x) > 70) this.velocity.x *= -1;
+                if (Math.abs(this.position.z) > 70) this.velocity.z *= -1;
+                if (this.position.y > 25) this.position.y = 25;
+                if (this.position.y < -5) this.position.y = -5;
+            }
+
+            applyForce(force) {
+                this.acceleration.add(force);
+            }
+
+            seek(target) {
+                const desired = target.clone().sub(this.position);
+                desired.normalize();
+                desired.multiplyScalar(this.maxSpeed);
+                const steer = desired.sub(this.velocity);
+                steer.clampLength(0, this.maxForce);
+                this.applyForce(steer);
+            }
+
+            flock(creatures) {
+                let sepDist = 4.5;
+                let cohDist = 9.0;
+                let steerSep = new THREE.Vector3();
+                let steerCoh = new THREE.Vector3();
+                let count = 0;
+
+                creatures.forEach((other, j) => {
+                    const d = this.position.distanceTo(other.position);
+                    if (d > 0 && d < sepDist) {
+                        let diff = this.position.clone().sub(other.position);
+                        diff.normalize().divideScalar(d);
+                        steerSep.add(diff);
+                    }
+                    if (d > 0 && d < cohDist) {
+                        steerCoh.add(other.position);
+                        count++;
+                    }
+                });
+
+                if (steerSep.lengthSq() > 0) {
+                    steerSep.normalize().multiplyScalar(this.maxSpeed).sub(this.velocity).clampLength(0, this.maxForce * 1.5);
+                    this.applyForce(steerSep);
+                }
+                if (count > 0) {
+                    steerCoh.divideScalar(count);
+                    this.seek(steerCoh);
+                }
+            }
+        }
+
+        // Spawn Species Population
+        const creatures = [];
+        for (let i = 0; i < 40; i++) {
+            const type = i < 15 ? 'STALKER' : (i < 30 ? 'SEEKER' : 'RAY');
+            creatures.push(new CyberCreature(
+                (Math.random() - 0.5) * 80,
+                Math.random() * 12,
+                (Math.random() - 0.5) * 80,
+                type
+            ));
+        }
+
+        let clock = new THREE.Clock();
+        let frameCount = 0;
+        let lastTime = performance.now();
+
+        // --- MAIN RENDER LOOP ---
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+            const dt = clock.getDelta();
+
+            // Telemetry
+            frameCount++;
+            const now = performance.now();
+            if (now - lastTime >= 1000) {
+                document.getElementById('stat-fps').innerText = Math.round((frameCount * 1000) / (now - lastTime));
+                document.getElementById('stat-count').innerText = creatures.length;
+                document.getElementById('stat-entropy').innerText = (0.4 + Math.sin(t) * 0.05).toFixed(3);
+                frameCount = 0;
+                lastTime = now;
+            }
+
+            // Animate Energy Nodes
+            energyNodes.forEach((node, idx) => {
+                node.rotation.x += 0.02;
+                node.rotation.y += 0.03;
+                node.position.y += Math.sin(t * 3 + idx) * 0.02;
+            });
+
+            // Update Shockwaves
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.scale += dt * 25;
+                sw.opacity -= dt * 0.8;
+                sw.mesh.scale.set(sw.scale, sw.scale, sw.scale);
+                sw.mesh.material.opacity = Math.max(0, sw.opacity);
+
+                // Repel creatures from shockwave center
+                creatures.forEach(c => {
+                    const dist = c.position.distanceTo(sw.mesh.position);
+                    if (dist < sw.scale * 1.2 && dist > (sw.scale - 2)) {
+                        const push = c.position.clone().sub(sw.mesh.position).normalize().multiplyScalar(0.5);
+                        c.applyForce(push);
+                    }
+                });
+
+                if (sw.opacity <= 0) {
+                    scene.remove(sw.mesh);
+                    shockwaves.splice(i, 1);
+                }
+            }
+
+            // Update Creatures
+            creatures.forEach(creature => {
+                // Find closest energy node
+                let closestNode = energyNodes[0];
+                let minDist = creature.position.distanceTo(closestNode.position);
+                energyNodes.forEach(node => {
+                    const d = creature.position.distanceTo(node.position);
+                    if (d < minDist) { minDist = d; closestNode = node; }
+                });
+
+                // Eat / Respawn Node
+                if (minDist < 2.2) {
+                    closestNode.position.set(
+                        (Math.random() - 0.5) * 100,
+                        Math.random() * 15 - 5,
+                        (Math.random() - 0.5) * 100
+                    );
+                }
+
+                creature.seek(closestNode.position);
+                creature.flock(creatures);
+                creature.update(t);
+            });
+
+            // Cinematic Orbital Camera Sweep
+            camera.position.x = Math.sin(t * 0.08) * 85;
+            camera.position.z = Math.cos(t * 0.08) * 85;
+            camera.lookAt(0, 0, 0);
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

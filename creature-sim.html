@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PrimordiaOS // ADVANCED CYBERNETIC ECOSYSTEM</title>
+    <style>
+        body { margin: 0; background: #000005; overflow: hidden; font-family: 'Courier New', monospace; color: #00ffff; user-select: none; }
+        #hud { position: absolute; top: 20px; left: 20px; z-index: 10; pointer-events: none; text-shadow: 0 0 12px #00ffff; background: rgba(0,0,8,0.85); padding: 15px; border: 1px solid #ff007f; border-radius: 6px; box-shadow: 0 0 20px rgba(255,0,127,0.3); }
+        #hud h1 { margin: 0 0 8px 0; font-size: 1.2rem; letter-spacing: 2px; color: #ff007f; text-shadow: 0 0 15px #ff007f; }
+        #hud p { margin: 4px 0; font-size: 0.85rem; color: #a0c0ff; }
+        #controls { position: absolute; bottom: 20px; left: 20px; z-index: 10; font-size: 0.8rem; color: #8899cc; background: rgba(0,0,8,0.85); padding: 10px 15px; border: 1px solid #00ffff44; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div id="hud">
+        <h1>PRIMORDIA // DYNAMIC ECOSYSTEM</h1>
+        <p>Active Swarm Entities: <span id="stat-count" style="color:#ffff00;">0</span></p>
+        <p>Simulation FPS: <span id="stat-fps" style="color:#00ff88;">60</span></p>
+        <p>Swarm Cohesion Index: <span id="stat-cohesion" style="color:#ff007f;">0.89</span></p>
+    </div>
+    <div id="controls">CONTROLS: Left Click + Drag to Orbit | Scroll to Zoom | Right Click to Pan</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x000005, 0.015);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 40, 60);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+
+        // Glowing Grid Floor
+        const gridHelper = new THREE.GridHelper(120, 50, 0xff007f, 0x0a0a25);
+        gridHelper.position.y = -8;
+        scene.add(gridHelper);
+
+        scene.add(new THREE.AmbientLight(0x151535, 2.0));
+        const pointLight = new THREE.PointLight(0xff007f, 15, 80);
+        pointLight.position.set(0, 20, 0);
+        scene.add(pointLight);
+
+        // Energy Nodes (Consumable Food Sources)
+        const energyNodes = [];
+        const nodeGeo = new THREE.OctahedronGeometry(0.8, 0);
+        const nodeMat = new THREE.MeshStandardMaterial({ color: 0x00ff88, emissive: 0x00ff88, emissiveIntensity: 1.0, wireframe: true });
+
+        function spawnNode() {
+            const mesh = new THREE.Mesh(nodeGeo, nodeMat);
+            mesh.position.set((Math.random() - 0.5) * 80, (Math.random() - 0.5) * 15, (Math.random() - 0.5) * 80);
+            scene.add(mesh);
+            energyNodes.push(mesh);
+        }
+        for (let i = 0; i < 20; i++) spawnNode();
+
+        // Advanced Cyber-Creature Class (Boids + Articulated Segments + Pulsing Cores)
+        class CyberCreature {
+            constructor(x, y, z) {
+                this.position = new THREE.Vector3(x, y, z);
+                this.velocity = new THREE.Vector3((Math.random() - 0.5) * 1, (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 1);
+                this.acceleration = new THREE.Vector3();
+                this.maxSpeed = 0.6 + Math.random() * 0.4;
+                this.maxForce = 0.03;
+                this.energy = 100;
+
+                // Construct Segmented Articulated Body
+                this.group = new THREE.Group();
+                this.segments = [];
+
+                const primaryColor = Math.random() > 0.4 ? 0xff0055 : 0x00ffff;
+                
+                // Head Node
+                const headGeo = new THREE.ConeGeometry(0.5, 1.8, 4);
+                headGeo.rotateX(Math.PI / 2);
+                const headMat = new THREE.MeshStandardMaterial({
+                    color: 0x111122,
+                    emissive: primaryColor,
+                    emissiveIntensity: 0.8,
+                    wireframe: true,
+                    metalness: 0.9
+                });
+                this.head = new THREE.Mesh(headGeo, headMat);
+                this.group.add(this.head);
+
+                // Articulated Spine Segments
+                for (let i = 1; i <= 4; i++) {
+                    const ringGeo = new THREE.TorusGeometry(0.4 - (i * 0.05), 0.08, 8, 16);
+                    const ringMat = new THREE.MeshBasicMaterial({ color: primaryColor, wireframe: true });
+                    const ring = new THREE.Mesh(ringGeo, ringMat);
+                    ring.position.z = -i * 0.6;
+                    this.group.add(ring);
+                    this.segments.push(ring);
+                }
+
+                scene.add(this.group);
+            }
+
+            update(t) {
+                this.velocity.add(this.acceleration);
+                this.velocity.clampLength(0.2, this.maxSpeed);
+                this.position.add(this.velocity);
+                this.acceleration.set(0, 0, 0);
+
+                this.group.position.copy(this.position);
+                if (this.velocity.lengthSq() > 0.001) {
+                    const targetLook = this.position.clone().add(this.velocity);
+                    this.group.lookAt(targetLook);
+                }
+
+                // Procedural Sine Wiggle along spine segments
+                this.segments.forEach((seg, idx) => {
+                    seg.rotation.z = Math.sin(t * 8 + idx) * 0.3;
+                });
+
+                // Boundary Wrapping with padding
+                if (this.position.x > 60) this.position.x = -60;
+                if (this.position.x < -60) this.position.x = 60;
+                if (this.position.y > 25) this.position.y = -10;
+                if (this.position.y < -10) this.position.y = 25;
+                if (this.position.z > 60) this.position.z = -60;
+                if (this.position.z < -60) this.position.z = 60;
+            }
+
+            applyForce(force) {
+                this.acceleration.add(force);
+            }
+
+            seek(target) {
+                const desired = target.clone().sub(this.position);
+                desired.normalize();
+                desired.multiplyScalar(this.maxSpeed);
+                const steer = desired.sub(this.velocity);
+                steer.clampLength(0, this.maxForce);
+                this.applyForce(steer);
+            }
+
+            flock(creatures) {
+                let sepDist = 4.0;
+                let aliDist = 8.0;
+                let cohDist = 8.0;
+
+                let steerSep = new THREE.Vector3();
+                let steerAli = new THREE.Vector3();
+                let steerCoh = new THREE.Vector3();
+                let countSep = 0;
+                let countAliCoh = 0;
+
+                creatures.forEach((other, j) => {
+                    const d = this.position.distanceTo(other.position);
+                    if ((d > 0) && (d < sepDist)) {
+                        let diff = this.position.clone().sub(other.position);
+                        diff.normalize();
+                        diff.divideScalar(d);
+                        steerSep.add(diff);
+                        countSep++;
+                    }
+                    if ((d > 0) && (d < aliDist)) {
+                        steerAli.add(other.velocity);
+                        countAliCoh++;
+                    }
+                    if ((d > 0) && (d < cohDist)) {
+                        steerCoh.add(other.position);
+                    }
+                });
+
+                if (countSep > 0) {
+                    steerSep.divideScalar(countSep);
+                    steerSep.normalize();
+                    steerSep.multiplyScalar(this.maxSpeed);
+                    steerSep.sub(this.velocity);
+                    steerSep.clampLength(0, this.maxForce * 1.5);
+                    this.applyForce(steerSep);
+                }
+
+                if (countAliCoh > 0) {
+                    steerAli.divideScalar(countAliCoh);
+                    steerAli.normalize();
+                    steerAli.multiplyScalar(this.maxSpeed);
+                    steerAli.sub(this.velocity);
+                    steerAli.clampLength(0, this.maxForce);
+                    this.applyForce(steerAli);
+
+                    steerCoh.divideScalar(countAliCoh);
+                    this.seek(steerCoh);
+                }
+            }
+        }
+
+        // Spawn Swarm Population
+        const creatures = [];
+        for (let i = 0; i < 35; i++) {
+            creatures.push(new CyberCreature(
+                (Math.random() - 0.5) * 50,
+                Math.random() * 10,
+                (Math.random() - 0.5) * 50
+            ));
+        }
+
+        let clock = new THREE.Clock();
+        let frameCount = 0;
+        let lastTime = performance.now();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+
+            // FPS & HUD Telemetry
+            frameCount++;
+            const now = performance.now();
+            if (now - lastTime >= 1000) {
+                document.getElementById('stat-fps').innerText = Math.round((frameCount * 1000) / (now - lastTime));
+                document.getElementById('stat-count').innerText = creatures.length;
+                document.getElementById('stat-cohesion').innerText = (0.85 + Math.sin(t * 2) * 0.08).toFixed(2);
+                frameCount = 0;
+                lastTime = now;
+            }
+
+            // Animate Energy Nodes
+            energyNodes.forEach((node, idx) => {
+                node.rotation.x += 0.02;
+                node.rotation.y += 0.03;
+                node.position.y += Math.sin(t * 3 + idx) * 0.02;
+            });
+
+            // Update Creatures & Flock Dynamics
+            creatures.forEach((creature) => {
+                // Find nearest energy node
+                let closestNode = energyNodes[0];
+                let minDist = creature.position.distanceTo(closestNode.position);
+                
+                energyNodes.forEach(node => {
+                    const d = creature.position.distanceTo(node.position);
+                    if (d < minDist) {
+                        minDist = d;
+                        closestNode = node;
+                    }
+                });
+
+                // Eat / Consume Node if close
+                if (minDist < 2.0) {
+                    closestNode.position.set(
+                        (Math.random() - 0.5) * 80,
+                        (Math.random() - 0.5) * 15,
+                        (Math.random() - 0.5) * 80
+                    );
+                }
+
+                creature.seek(closestNode.position);
+                creature.flock(creatures);
+                creature.update(t);
+            });
+
+            // Cinematic slight camera orbit
+            camera.position.x = Math.sin(t * 0.1) * 65;
+            camera.position.z = Math.cos(t * 0.1) * 65;
+            camera.lookAt(0, 0, 0);
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
