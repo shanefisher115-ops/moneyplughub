@@ -1,0 +1,2 @@
+FROM C:/Users/Shane/moneyplughub/gemma4-q4_k_m.gguf
+PARAMETER num_gpu 99
