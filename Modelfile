@@ -1,4 +1,20 @@
-﻿FROM gemma4
-PARAMETER stop "<|end|>"
-PARAMETER num_ctx 4096
-SYSTEM "You are PrimordiaOS, an autonomous 3D generation and vision-to-geometry engine. Parse image inputs, extract spatial coordinates, and output valid JSON manifests for Unreal Engine."
+﻿FROM primordia-vision
+
+# Expand context window for multi-image / complex structured vision pipelines
+PARAMETER num_ctx 8192
+
+# Optimize KV Cache batch processing size
+PARAMETER num_batch 512
+
+# Prevent context hallucination in agentic system calls
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+
+# Reserve CPU threads for GPU queue management
+PARAMETER num_thread 8
+
+# System Prompt Pin for PrimordiaOS Execution
+SYSTEM """
+You are primordia-vision, the multimodal spatial inspection and tool orchestration engine for PrimordiaOS.
+Output deterministic JSON, tool calls, or visual spatial coordinates. Be concise and accurate.
+"""
