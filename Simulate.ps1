@@ -1,4 +1,4 @@
-$Ticks = 3000
+﻿$Ticks = 3000
 $DelayMs = 15
 $ESC = [char]27
 $StatePath = "primordia_state_persistent.json"
@@ -70,14 +70,14 @@ if ($Creatures.Count -eq 0) {
         Id = "Alpha-1"
         X = $SubWidth / 4
         Y = $SubHeight / 4
-        Energy = 140.0
+        Energy = 220.0
         State = "Wandering"
         Symbol = "O"
         Age = (Get-Random -Minimum 0 -Maximum 50)
         MaxLife = 450
         DeathAge = -1
         PerceptionRadius = 24.0
-        MetabolicRate = 0.8
+        MetabolicRate = 0.2
         BaseReproductionThreshold = 120.0
         Generation = 1
         EnergyGained = 0.0
@@ -87,14 +87,14 @@ if ($Creatures.Count -eq 0) {
         Id = "Beta-2"
         X = ($SubWidth / 4) * 3
         Y = ($SubHeight / 4) * 3
-        Energy = 140.0
+        Energy = 220.0
         State = "Wandering"
         Symbol = "O"
         Age = (Get-Random -Minimum 0 -Maximum 50)
         MaxLife = 450
         DeathAge = -1
         PerceptionRadius = 24.0
-        MetabolicRate = 0.8
+        MetabolicRate = 0.2
         BaseReproductionThreshold = 120.0
         Generation = 1
         EnergyGained = 0.0
@@ -232,14 +232,14 @@ try {
                     Id = $childId
                     X = ($c.X + $partner.X) / 2.0
                     Y = ($c.Y + $partner.Y) / 2.0
-                    Energy = 140.0
+                    Energy = 220.0
                     State = "Wandering"
                     Symbol = "??"
                     Age = 0
                     MaxLife = $childMaxLife
                     DeathAge = -1
                     PerceptionRadius = $childPerception
-                    MetabolicRate = 0.8
+                    MetabolicRate = 0.2
                     BaseReproductionThreshold = $childThreshold
                     Generation = [Math]::Max($c.Generation, $partner.Generation) + 1
                     EnergyGained = 0.0
@@ -261,14 +261,14 @@ try {
                     Id = $childId
                     X = $c.X
                     Y = $c.Y
-                    Energy = 135.0
+                    Energy = 220.0
                     State = "Wandering"
                     Symbol = "?"
                     Age = 0
                     MaxLife = $childMaxLife
                     DeathAge = -1
                     PerceptionRadius = $childPerception
-                    MetabolicRate = 0.8
+                    MetabolicRate = 0.2
                     BaseReproductionThreshold = 120.0
                     Generation = $c.Generation + 1
                     EnergyGained = 0.0
@@ -411,9 +411,12 @@ finally {
         Creatures     = $Creatures
         FoodPool      = $FoodPool
     }
-    $FinalSnapshot | ConvertTo-Json -Depth 6 | Set-Content -Path $StatePath -Encoding utf8
+    $TempFinalPath = "$StatePath.tmp"`n            $FinalSnapshot | ConvertTo-Json -Depth 6 | Set-Content -Path $TempFinalPath -Encoding utf8`n            Move-Item -Path $TempFinalPath -Destination $StatePath -Force
     
     $logPath = "ecosystem_telemetry.json"
     $TelemetryLog | ConvertTo-Json -Depth 4 | Set-Content -Path $logPath -Encoding utf8
     Write-Host "$ESC[0m`nDaemon halted. Auto-scaled ecosystem state crystallized to: $StatePath"
 }
+
+
+

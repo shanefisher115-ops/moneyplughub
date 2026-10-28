@@ -1,35 +1,51 @@
-﻿const express = require('express');
-const http = require('http');
-const WebSocket = require('ws');
+﻿const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const WebSocket = require('ws');
 
-const app = express();
-const server = http.createServer(app);
-const wss = new WebSocket.Server({ server });
+const PORT = 3000;
+const STATE_FILE = path.join(__dirname, 'primordia_state_persistent.json');
 
-app.use(express.static(path.join(__dirname, 'public')));
+const server = http.createServer((req, res) => {
+    let filePath = path.join(__dirname, 'public', req.url === '/' ? 'index.html' : req.url);
+    let extname = path.extname(filePath);
+    let contentType = 'text/html';
 
-const statePath = path.join(__dirname, 'primordia_state_persistent.json');
+    if (extname === '.js') contentType = 'text/javascript';
+    else if (extname === '.css') contentType = 'text/css';
 
-wss.on('connection', (ws) => {
-    console.log('[PRIMORDIA-WS] WebGL client connected.');
-
-    const pollInterval = setInterval(() => {
-        if (fs.existsSync(statePath)) {
-            try {
-                const rawData = fs.readFileSync(statePath, 'utf8');
-                ws.send(rawData);
-            } catch (err) {}
+    fs.readFile(filePath, (err, content) => {
+        if (err) {
+            res.writeHead(404);
+            res.end('Not Found');
+        } else {
+            res.writeHead(200, { 'Content-Type': contentType });
+            res.end(content, 'utf-8');
         }
-    }, 50);
-
-    ws.on('close', () => {
-        clearInterval(pollInterval);
-        console.log('[PRIMORDIA-WS] WebGL client disconnected.');
     });
 });
 
-server.listen(3000, () => {
-    console.log('[SWARM GRID] PrimordiaOS Multi-Agent Ingress active on port 3000');
+const wss = new WebSocket.Server({ server });
+
+wss.on('connection', (ws) => {
+    console.log('[PRIMORDIA-WS] Client connected.');
+});
+
+// Broadcast state every 100ms with robust read safety
+setInterval(() => {
+    if (fs.existsSync(STATE_FILE)) {
+        fs.readFile(STATE_FILE, 'utf8', (err, data) => {
+            if (!err && data && data.trim().startsWith('{') && data.trim().endsWith('}')) {
+                wss.clients.forEach(client => {
+                    if (client.readyState === WebSocket.OPEN) {
+                        client.send(data);
+                    }
+                });
+            }
+        });
+    }
+}, 100);
+
+server.listen(PORT, () => {
+    console.log(`[PRIMORDIA-KERNEL] WebGL telemetry server active at http://localhost:${PORT}`);
 });

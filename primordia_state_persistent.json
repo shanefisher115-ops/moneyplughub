@@ -1,834 +1,1429 @@
 ﻿{
-    "Timestamp":  "2026-10-27 18:55:58",
-    "Tick":  15700,
-    "MaxGeneration":  10,
-    "Population":  25,
+    "Timestamp":  "2026-10-27 19:05:34",
+    "Tick":  1022,
+    "MaxGeneration":  9,
+    "Population":  60,
     "Creatures":  [
                       {
                           "Id":  "Alpha-1",
-                          "X":  22.41751626952658,
-                          "Y":  66.12006098127685,
-                          "Energy":  218.79999999999956,
+                          "X":  24.16170863719675,
+                          "Y":  34.051100331261651,
+                          "Energy":  213.20000000000013,
                           "State":  "Dead",
                           "Symbol":  "O",
                           "Age":  450,
                           "MaxLife":  450,
                           "DeathAge":  450,
                           "PerceptionRadius":  24,
-                          "MetabolicRate":  0.8,
+                          "MetabolicRate":  0.2,
                           "BaseReproductionThreshold":  120,
                           "Generation":  1,
-                          "EnergyGained":  695,
-                          "EnergyExpended":  398.30000000000382
+                          "EnergyGained":  1330,
+                          "EnergyExpended":  534.99999999999977
                       },
                       {
                           "Id":  "Beta-2",
-                          "X":  81.85207742902071,
-                          "Y":  43.671094042131017,
-                          "Energy":  -2.3999999999999657,
+                          "X":  24.403592271704326,
+                          "Y":  30.717283367592607,
+                          "Energy":  242.2,
                           "State":  "Dead",
                           "Symbol":  "O",
-                          "Age":  77,
-                          "MaxLife":  450,
-                          "DeathAge":  77,
-                          "PerceptionRadius":  24,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  1,
-                          "EnergyGained":  90,
-                          "EnergyExpended":  126.19999999999996
-                      },
-                      {
-                          "Id":  "Alpha-1.5f6",
-                          "X":  80.790953750589566,
-                          "Y":  42.650699033149863,
-                          "Energy":  -0.599999999999886,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  133,
-                          "MaxLife":  467,
-                          "DeathAge":  133,
-                          "PerceptionRadius":  22.8,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  2,
-                          "EnergyGained":  165,
-                          "EnergyExpended":  239.05
-                      },
-                      {
-                          "Id":  "Beta-2.bbd",
-                          "X":  69.601706613691476,
-                          "Y":  47.265058116011566,
-                          "Energy":  -1.7999999999999374,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  72,
-                          "MaxLife":  455,
-                          "DeathAge":  72,
-                          "PerceptionRadius":  25,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  2,
-                          "EnergyGained":  135,
-                          "EnergyExpended":  155.59999999999982
-                      },
-                      {
-                          "Id":  "Alpha-1.5f6.656",
-                          "X":  30.65661854804598,
-                          "Y":  54.557285729215181,
-                          "Energy":  -1.2000000000000242,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  66,
-                          "MaxLife":  464,
-                          "DeathAge":  66,
-                          "PerceptionRadius":  22.7,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  3,
-                          "EnergyGained":  45,
-                          "EnergyExpended":  117.90000000000008
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.cb7",
-                          "X":  89.01525373804084,
-                          "Y":  65.920914044889614,
-                          "Energy":  -0.29999999999997762,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  34,
-                          "MaxLife":  461,
-                          "DeathAge":  34,
-                          "PerceptionRadius":  26.3,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  3,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  80.749999999999972
-                      },
-                      {
-                          "Id":  "Alpha-1.5f6.656.383",
-                          "X":  28.033788072721318,
-                          "Y":  33.47924160795791,
-                          "Energy":  -0.15000000000002878,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  40,
-                          "MaxLife":  439,
-                          "DeathAge":  40,
-                          "PerceptionRadius":  24.7,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  4,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  71.90000000000002
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.cb7.bf0",
-                          "X":  89.01525373804084,
-                          "Y":  65.920914044889614,
-                          "Energy":  -1.799999999999967,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  33,
-                          "MaxLife":  454,
-                          "DeathAge":  33,
-                          "PerceptionRadius":  27.5,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  4,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  79.949999999999974
-                      },
-                      {
-                          "Id":  "Alpha-1.5f6.656.383.c8e",
-                          "X":  24.741039208149967,
-                          "Y":  32.023973620656591,
-                          "Energy":  -0.30000000000003135,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  36,
-                          "MaxLife":  421,
-                          "DeathAge":  36,
-                          "PerceptionRadius":  25.2,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  5,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  66.250000000000028
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.cb7.bf0.ddd",
-                          "X":  90.1367165983464,
-                          "Y":  68.0427813953513,
-                          "Energy":  -0.99999999999996292,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  30,
-                          "MaxLife":  453,
-                          "DeathAge":  30,
-                          "PerceptionRadius":  25.6,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  5,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  74.399999999999977
-                      },
-                      {
-                          "Id":  "Alpha-1.5f6.656.383.c8e.b41",
-                          "X":  104.60518041034079,
-                          "Y":  50.16629678214381,
-                          "Energy":  83.300000000000153,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  397,
-                          "MaxLife":  397,
-                          "DeathAge":  397,
-                          "PerceptionRadius":  25,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  6,
-                          "EnergyGained":  490,
-                          "EnergyExpended":  536.69999999999914
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.cb7.bf0.ddd.7d7",
-                          "X":  90.697448028499167,
-                          "Y":  69.10371507058214,
-                          "Energy":  -1.2999999999999741,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  28,
-                          "MaxLife":  450,
-                          "DeathAge":  28,
-                          "PerceptionRadius":  23.8,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  6,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  70.34999999999998
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.cb7.bf0.ddd.7d7.273",
-                          "X":  79.846028951526577,
-                          "Y":  61.777505780542214,
-                          "Energy":  242.7999999999999,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  442,
-                          "MaxLife":  442,
-                          "DeathAge":  442,
-                          "PerceptionRadius":  23.8,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  7,
-                          "EnergyGained":  1060,
-                          "EnergyExpended":  594.39999999999691
-                      },
-                      {
-                          "Id":  "Beta-2.287",
-                          "X":  75.696355505152951,
-                          "Y":  43.568478381055,
-                          "Energy":  -0.29999999999994387,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  57,
-                          "MaxLife":  450,
-                          "DeathAge":  57,
-                          "PerceptionRadius":  23.9,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  2,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  130.29999999999995
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.054",
-                          "X":  128.59019236376028,
-                          "Y":  66.818627540205782,
-                          "Energy":  -0.70000000000018758,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  309,
-                          "MaxLife":  448,
-                          "DeathAge":  309,
-                          "PerceptionRadius":  23.3,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  3,
-                          "EnergyGained":  380,
-                          "EnergyExpended":  451.95000000000073
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.cb7.bf0.ddd.7d7.273.60a",
-                          "X":  62.244084777625162,
-                          "Y":  50.742761745732516,
-                          "Energy":  -1.4499999999999762,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  32,
-                          "MaxLife":  420,
-                          "DeathAge":  32,
-                          "PerceptionRadius":  25.6,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  8,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  69.700000000000045
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.cb7.bf0.ddd.7d7.273.60a.635",
-                          "X":  61.14185587377937,
-                          "Y":  51.217199774906931,
-                          "Energy":  -0.29999999999999472,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  31,
-                          "MaxLife":  424,
-                          "DeathAge":  31,
-                          "PerceptionRadius":  25.6,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  9,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  67.850000000000023
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.cb7.bf0.ddd.7d7.273.60a.635.a3f",
-                          "X":  100.36186101458668,
-                          "Y":  33.844527526598966,
-                          "Energy":  -0.49999999999988809,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  110,
-                          "MaxLife":  411,
-                          "DeathAge":  110,
-                          "PerceptionRadius":  24.200000000000003,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  10,
-                          "EnergyGained":  45,
-                          "EnergyExpended":  175.50000000000028
-                      },
-                      {
-                          "Id":  "Alpha-1.a9c",
-                          "X":  24.102670993788497,
-                          "Y":  19.744096942254661,
-                          "Energy":  214.7999999999995,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  438,
-                          "MaxLife":  438,
-                          "DeathAge":  438,
-                          "PerceptionRadius":  23.5,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  2,
-                          "EnergyGained":  750,
-                          "EnergyExpended":  531.35000000000014
-                      },
-                      {
-                          "Id":  "Alpha-1.a9c.6a1",
-                          "X":  40.159043063046141,
-                          "Y":  56.553826055574525,
-                          "Energy":  -0.30000000000000648,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  32,
-                          "MaxLife":  421,
-                          "DeathAge":  32,
-                          "PerceptionRadius":  24.7,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  3,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  67.600000000000023
-                      },
-                      {
-                          "Id":  "Alpha-1.a9c.6a1.f19",
-                          "X":  73.889916729631949,
-                          "Y":  72.642755772040516,
-                          "Energy":  -0.19999999999992113,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  107,
-                          "MaxLife":  410,
-                          "DeathAge":  107,
-                          "PerceptionRadius":  23.4,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  4,
-                          "EnergyGained":  45,
-                          "EnergyExpended":  175.20000000000027
-                      },
-                      {
-                          "Id":  "Alpha-1.a9c.a3b",
-                          "X":  29.969719056428119,
-                          "Y":  75.72426344174211,
-                          "Energy":  247.59999999999997,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  458,
-                          "MaxLife":  458,
-                          "DeathAge":  458,
-                          "PerceptionRadius":  21.7,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  3,
-                          "EnergyGained":  1085,
-                          "EnergyExpended":  436.40000000000441
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.054.375",
-                          "X":  65.350340239461147,
-                          "Y":  55.201098444590691,
-                          "Energy":  -1.4654943925052066E-14,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  35,
-                          "MaxLife":  452,
-                          "DeathAge":  35,
-                          "PerceptionRadius":  23,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  4,
-                          "EnergyGained":  0,
-                          "EnergyExpended":  69.65
-                      },
-                      {
-                          "Id":  "Beta-2.bbd.054.375.b3f",
-                          "X":  67.464361657805128,
-                          "Y":  68.377118721899592,
-                          "Energy":  242.7999999999999,
-                          "State":  "Dead",
-                          "Symbol":  "?",
-                          "Age":  474,
-                          "MaxLife":  474,
-                          "DeathAge":  474,
-                          "PerceptionRadius":  24.4,
-                          "MetabolicRate":  0.8,
-                          "BaseReproductionThreshold":  120,
-                          "Generation":  5,
-                          "EnergyGained":  1090,
-                          "EnergyExpended":  521.65000000000134
-                      },
-                      {
-                          "Id":  "Alpha-1.30d",
-                          "X":  9.3619805938748755,
-                          "Y":  54.714159853226761,
-                          "Energy":  242.7999999999999,
-                          "State":  "Dead",
-                          "Symbol":  "?",
                           "Age":  450,
                           "MaxLife":  450,
                           "DeathAge":  450,
-                          "PerceptionRadius":  25.1,
-                          "MetabolicRate":  0.8,
+                          "PerceptionRadius":  24,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  1,
+                          "EnergyGained":  1255,
+                          "EnergyExpended":  484.40000000000038
+                      },
+                      {
+                          "Id":  "Alpha-1.839",
+                          "X":  18.256055446505027,
+                          "Y":  16.297483002174324,
+                          "Energy":  -0.49999999999999289,
+                          "State":  "Dead",
+                          "Symbol":  "?",
+                          "Age":  6,
+                          "MaxLife":  434,
+                          "DeathAge":  6,
+                          "PerceptionRadius":  22.6,
+                          "MetabolicRate":  0.2,
                           "BaseReproductionThreshold":  120,
                           "Generation":  2,
-                          "EnergyGained":  1500,
-                          "EnergyExpended":  360.00000000000296
+                          "EnergyGained":  0,
+                          "EnergyExpended":  42
+                      },
+                      {
+                          "Id":  "Beta-2.13a",
+                          "X":  72.282465333031482,
+                          "Y":  40.849413416842445,
+                          "Energy":  -5.3349999999999937,
+                          "State":  "Dead",
+                          "Symbol":  "?",
+                          "Age":  9,
+                          "MaxLife":  469,
+                          "DeathAge":  9,
+                          "PerceptionRadius":  24.9,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  2,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  73.4
+                      },
+                      {
+                          "Id":  "AlphxAlph.041",
+                          "X":  14.395953203129084,
+                          "Y":  16.414444226090918,
+                          "Energy":  -4.6299999999999706,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  8,
+                          "MaxLife":  450,
+                          "DeathAge":  8,
+                          "PerceptionRadius":  23.8,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  3,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  64.4
+                      },
+                      {
+                          "Id":  "BetaxBeta.79c",
+                          "X":  72.548084079554414,
+                          "Y":  40.825814504548433,
+                          "Energy":  -7.9549999999999841,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  9,
+                          "MaxLife":  480,
+                          "DeathAge":  9,
+                          "PerceptionRadius":  22.45,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  3,
+                          "EnergyGained":  45,
+                          "EnergyExpended":  70.2
+                      },
+                      {
+                          "Id":  "AlphxAlph.8cc",
+                          "X":  19.498058502399811,
+                          "Y":  18.352292146439694,
+                          "Energy":  -4.8299999999999805,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  6,
+                          "MaxLife":  453,
+                          "DeathAge":  6,
+                          "PerceptionRadius":  25.6,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  3,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  54.8
+                      },
+                      {
+                          "Id":  "BetaxBeta.a72",
+                          "X":  73.1084946056904,
+                          "Y":  38.457047519350581,
+                          "Energy":  -4.20000000000001,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  11,
+                          "MaxLife":  488,
+                          "DeathAge":  11,
+                          "PerceptionRadius":  26.25,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  3,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  89.800000000000011
+                      },
+                      {
+                          "Id":  "AlphxAlph.57e",
+                          "X":  20.837348874129887,
+                          "Y":  40.763130311117166,
+                          "Energy":  248.6,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  468,
+                          "MaxLife":  468,
+                          "DeathAge":  468,
+                          "PerceptionRadius":  24.7,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  4,
+                          "EnergyGained":  1025,
+                          "EnergyExpended":  629.59999999999832
+                      },
+                      {
+                          "Id":  "BetaxBeta.e17",
+                          "X":  73.533484443227934,
+                          "Y":  32.547574621496778,
+                          "Energy":  -6.6199999999999939,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  14,
+                          "MaxLife":  444,
+                          "DeathAge":  14,
+                          "PerceptionRadius":  23.025,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  4,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  112.8
+                      },
+                      {
+                          "Id":  "AlphxAlph.bb2",
+                          "X":  18.922565620461352,
+                          "Y":  19.086581410886115,
+                          "Energy":  -3.0499999999999794,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  7,
+                          "MaxLife":  464,
+                          "DeathAge":  7,
+                          "PerceptionRadius":  22.3,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  4,
+                          "EnergyGained":  45,
+                          "EnergyExpended":  60.2
+                      },
+                      {
+                          "Id":  "BetaxBeta.453",
+                          "X":  74.266134628402767,
+                          "Y":  34.987285650703186,
+                          "Energy":  -6.09499999999999,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  12,
+                          "MaxLife":  497,
+                          "DeathAge":  12,
+                          "PerceptionRadius":  23.725,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  4,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  101.6
+                      },
+                      {
+                          "Id":  "AlphxAlph.d26",
+                          "X":  20.20927905530667,
+                          "Y":  24.911338002561891,
+                          "Energy":  -1.1099999999999977,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  11,
+                          "MaxLife":  483,
+                          "DeathAge":  11,
+                          "PerceptionRadius":  22.950000000000003,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  94.2
+                      },
+                      {
+                          "Id":  "BetaxBeta.472",
+                          "X":  74.282436221890848,
+                          "Y":  35.018057665895235,
+                          "Energy":  -4.6950000000000269,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  12,
+                          "MaxLife":  453,
+                          "DeathAge":  12,
+                          "PerceptionRadius":  24.0625,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  101.6
+                      },
+                      {
+                          "Id":  "AlphxAlph.db6",
+                          "X":  20.002506838622153,
+                          "Y":  22.385400676827885,
+                          "Energy":  -3.1149999999999789,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  9,
+                          "MaxLife":  433,
+                          "DeathAge":  9,
+                          "PerceptionRadius":  22.9,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  4,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  81.4
+                      },
+                      {
+                          "Id":  "BetaxBeta.440",
+                          "X":  73.573459922747972,
+                          "Y":  36.462819121789423,
+                          "Energy":  -7.4949999999999743,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  10,
+                          "MaxLife":  472,
+                          "DeathAge":  10,
+                          "PerceptionRadius":  25.574999999999996,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  4,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  90.4
+                      },
+                      {
+                          "Id":  "AlphxAlph.523",
+                          "X":  20.202726034432668,
+                          "Y":  23.933350256255572,
+                          "Energy":  -5.1499999999999879,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  10,
+                          "MaxLife":  472,
+                          "DeathAge":  10,
+                          "PerceptionRadius":  23.35,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  90.4
+                      },
+                      {
+                          "Id":  "BetaxBeta.1e9",
+                          "X":  73.770183874700862,
+                          "Y":  35.224020192623676,
+                          "Energy":  -7.295,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  11,
+                          "MaxLife":  496,
+                          "DeathAge":  11,
+                          "PerceptionRadius":  26.0125,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  98.600000000000023
+                      },
+                      {
+                          "Id":  "AlphxAlph.a35",
+                          "X":  20.20386427196442,
+                          "Y":  23.543633504154773,
+                          "Energy":  -2.3349999999999742,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  9,
+                          "MaxLife":  459,
+                          "DeathAge":  9,
+                          "PerceptionRadius":  24.775,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  83.000000000000014
+                      },
+                      {
+                          "Id":  "BetaxBeta.eaa",
+                          "X":  70.38239032426695,
+                          "Y":  28.525214002447484,
+                          "Energy":  -4.2300000000000031,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  17,
+                          "MaxLife":  495,
+                          "DeathAge":  17,
+                          "PerceptionRadius":  25.05625,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  129.79999999999998
+                      },
+                      {
+                          "Id":  "AlphxAlph.601",
+                          "X":  20.193714285995604,
+                          "Y":  23.51042631533176,
+                          "Energy":  -8.465,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  9,
+                          "MaxLife":  474,
+                          "DeathAge":  9,
+                          "PerceptionRadius":  24.1,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  4,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  85.000000000000014
+                      },
+                      {
+                          "Id":  "BetaxBeta.a0b",
+                          "X":  72.78164005530931,
+                          "Y":  31.661009993354391,
+                          "Energy":  -4.35000000000001,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  14,
+                          "MaxLife":  507,
+                          "DeathAge":  14,
+                          "PerceptionRadius":  26.450000000000003,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  4,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  120.4
+                      },
+                      {
+                          "Id":  "AlphxAlph.d43",
+                          "X":  25.153039181492726,
+                          "Y":  26.899826351019033,
+                          "Energy":  -0.83499999999997154,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  14,
+                          "MaxLife":  439,
+                          "DeathAge":  14,
+                          "PerceptionRadius":  21.35,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  117.20000000000002
+                      },
+                      {
+                          "Id":  "BetaxBeta.d0c",
+                          "X":  72.718619888276166,
+                          "Y":  31.332898926108378,
+                          "Energy":  -3.5999999999999819,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  13,
+                          "MaxLife":  482,
+                          "DeathAge":  13,
+                          "PerceptionRadius":  20.6375,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  110.2
+                      },
+                      {
+                          "Id":  "AlphxAlph.63e",
+                          "X":  26.167802329660219,
+                          "Y":  27.45811906509801,
+                          "Energy":  -0.69999999999997753,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  15,
+                          "MaxLife":  430,
+                          "DeathAge":  15,
+                          "PerceptionRadius":  21.35,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  120.60000000000002
+                      },
+                      {
+                          "Id":  "BetaxBeta.d8f",
+                          "X":  72.689887088666055,
+                          "Y":  31.3057189299277,
+                          "Energy":  -4.4399999999999995,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  13,
+                          "MaxLife":  471,
+                          "DeathAge":  13,
+                          "PerceptionRadius":  23.512499999999996,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  110.2
+                      },
+                      {
+                          "Id":  "AlphxAlph.87d",
+                          "X":  23.942091759884274,
+                          "Y":  30.28066349025158,
+                          "Energy":  198.99999999999977,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  484,
+                          "MaxLife":  484,
+                          "DeathAge":  484,
+                          "PerceptionRadius":  23.275,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  690,
+                          "EnergyExpended":  639.99999999999807
+                      },
+                      {
+                          "Id":  "BetaxBeta.2a2",
+                          "X":  71.90750280644113,
+                          "Y":  30.357741664459923,
+                          "Energy":  -1.0749999999999762,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  14,
+                          "MaxLife":  509,
+                          "DeathAge":  14,
+                          "PerceptionRadius":  25.83125,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  115.2
+                      },
+                      {
+                          "Id":  "AlphxAlph.b76",
+                          "X":  9.4693346874411031,
+                          "Y":  36.053917844482861,
+                          "Energy":  -0.26000000000001933,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  37,
+                          "MaxLife":  467,
+                          "DeathAge":  37,
+                          "PerceptionRadius":  24.5875,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  182.59999999999985
+                      },
+                      {
+                          "Id":  "BetaxBeta.a5b",
+                          "X":  68.62742742528971,
+                          "Y":  25.035168831817991,
+                          "Energy":  -3.9649999999999919,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  19,
+                          "MaxLife":  478,
+                          "DeathAge":  19,
+                          "PerceptionRadius":  23.353125,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  90,
+                          "EnergyExpended":  136.99999999999997
+                      },
+                      {
+                          "Id":  "AlphxAlph.88e",
+                          "X":  32.933839917180229,
+                          "Y":  43.623685258129015,
+                          "Energy":  -1.7999999999993352,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  455,
+                          "MaxLife":  476,
+                          "DeathAge":  455,
+                          "PerceptionRadius":  24.050000000000004,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  680,
+                          "EnergyExpended":  642.2000000000013
+                      },
+                      {
+                          "Id":  "BetaxBeta.365",
+                          "X":  73.369586380629215,
+                          "Y":  32.248367308531925,
+                          "Energy":  -6.2700000000000138,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  12,
+                          "MaxLife":  494,
+                          "DeathAge":  12,
+                          "PerceptionRadius":  23.775,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  107.2
+                      },
+                      {
+                          "Id":  "AlphxAlph.1bc",
+                          "X":  23.862197743083541,
+                          "Y":  32.565236177053386,
+                          "Energy":  178.39999999999975,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  484,
+                          "MaxLife":  484,
+                          "DeathAge":  484,
+                          "PerceptionRadius":  22.425000000000004,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  1085,
+                          "EnergyExpended":  491.99999999999869
+                      },
+                      {
+                          "Id":  "BetaxBeta.d23",
+                          "X":  69.773421692486423,
+                          "Y":  21.456062437344517,
+                          "Energy":  -1.7950000000000186,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  23,
+                          "MaxLife":  457,
+                          "DeathAge":  23,
+                          "PerceptionRadius":  22.19375,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  155.4
+                      },
+                      {
+                          "Id":  "AlphxAlph.2bb",
+                          "X":  27.975980374383365,
+                          "Y":  5.7124372782143347,
+                          "Energy":  -2.0999999999999615,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  124,
+                          "MaxLife":  498,
+                          "DeathAge":  124,
+                          "PerceptionRadius":  25.799999999999997,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  5,
+                          "EnergyGained":  205,
+                          "EnergyExpended":  378.7999999999999
+                      },
+                      {
+                          "Id":  "BetaxBeta.1b9",
+                          "X":  67.315797134588379,
+                          "Y":  20.624369407485855,
+                          "Energy":  -2.4699999999999775,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  25,
+                          "MaxLife":  467,
+                          "DeathAge":  25,
+                          "PerceptionRadius":  24.95625,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  162.20000000000002
+                      },
+                      {
+                          "Id":  "AlphxAlph.bd0",
+                          "X":  28.292629835618577,
+                          "Y":  39.618574795586319,
+                          "Energy":  -1.0550000000000246,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  34,
+                          "MaxLife":  473,
+                          "DeathAge":  34,
+                          "PerceptionRadius":  22.525,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  168.79999999999995
+                      },
+                      {
+                          "Id":  "BetaxBeta.ad9",
+                          "X":  66.077402141248385,
+                          "Y":  20.163354433791667,
+                          "Energy":  -2.3049999999999917,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  26,
+                          "MaxLife":  472,
+                          "DeathAge":  26,
+                          "PerceptionRadius":  25.206249999999997,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  164.8
+                      },
+                      {
+                          "Id":  "AlphxAlph.191",
+                          "X":  23.673517331356187,
+                          "Y":  42.005811261918055,
+                          "Energy":  -1.2200000000000235,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  30,
+                          "MaxLife":  467,
+                          "DeathAge":  30,
+                          "PerceptionRadius":  19.325000000000003,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  161.99999999999994
+                      },
+                      {
+                          "Id":  "BetaxBeta.0ed",
+                          "X":  67.308520591555933,
+                          "Y":  20.563169580038934,
+                          "Energy":  -1.9100000000000037,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  25,
+                          "MaxLife":  446,
+                          "DeathAge":  25,
+                          "PerceptionRadius":  25.143749999999997,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  162.20000000000002
+                      },
+                      {
+                          "Id":  "AlphxAlph.0a4",
+                          "X":  24.82883208962603,
+                          "Y":  41.411511835572163,
+                          "Energy":  -1.6700000000000248,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  31,
+                          "MaxLife":  462,
+                          "DeathAge":  31,
+                          "PerceptionRadius":  20.5875,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  164.19999999999993
+                      },
+                      {
+                          "Id":  "BetaxBeta.52b",
+                          "X":  66.077563431258127,
+                          "Y":  20.17128021773344,
+                          "Energy":  -2.3399999999999883,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  26,
+                          "MaxLife":  475,
+                          "DeathAge":  26,
+                          "PerceptionRadius":  26.621875,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  164.8
+                      },
+                      {
+                          "Id":  "AlphxAlph.e4b",
+                          "X":  27.137752058930182,
+                          "Y":  40.204457017259891,
+                          "Energy":  -0.23000000000003465,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  33,
+                          "MaxLife":  446,
+                          "DeathAge":  33,
+                          "PerceptionRadius":  24.99375,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  8,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  167.79999999999995
+                      },
+                      {
+                          "Id":  "BetaxBeta.e49",
+                          "X":  34.382858636689114,
+                          "Y":  38.807078345508721,
+                          "Energy":  248.60000000000008,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  499,
+                          "MaxLife":  499,
+                          "DeathAge":  499,
+                          "PerceptionRadius":  23.5828125,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  8,
+                          "EnergyGained":  1205,
+                          "EnergyExpended":  481.79999999999865
+                      },
+                      {
+                          "Id":  "AlphxAlph.b46",
+                          "X":  34.783530318039531,
+                          "Y":  27.566050303573689,
+                          "Energy":  -1.9999999999999611,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  58,
+                          "MaxLife":  464,
+                          "DeathAge":  58,
+                          "PerceptionRadius":  23.725000000000005,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  221.99999999999972
+                      },
+                      {
+                          "Id":  "AlphxAlph.00e",
+                          "X":  23.895844567731594,
+                          "Y":  21.399427132527229,
+                          "Energy":  -0.399999999999931,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  94,
+                          "MaxLife":  455,
+                          "DeathAge":  94,
+                          "PerceptionRadius":  22.3625,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  40,
+                          "EnergyExpended":  260.39999999999981
+                      },
+                      {
+                          "Id":  "BetaxBeta.8be",
+                          "X":  68.144488953029736,
+                          "Y":  37.84053484350013,
+                          "Energy":  -0.40000000000000929,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  173,
+                          "MaxLife":  514,
+                          "DeathAge":  173,
+                          "PerceptionRadius":  25.653125000000003,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  125,
+                          "EnergyExpended":  345.40000000000026
+                      },
+                      {
+                          "Id":  "AlphxAlph.ee9",
+                          "X":  28.163191154480451,
+                          "Y":  21.355962152711783,
+                          "Energy":  -0.99999999999986533,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  136,
+                          "MaxLife":  446,
+                          "DeathAge":  136,
+                          "PerceptionRadius":  21.275,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  135,
+                          "EnergyExpended":  355.99999999999937
+                      },
+                      {
+                          "Id":  "BetaxBeta.b89",
+                          "X":  28.989320058997308,
+                          "Y":  5.8541851676974286,
+                          "Energy":  249.20000000000005,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  507,
+                          "MaxLife":  507,
+                          "DeathAge":  507,
+                          "PerceptionRadius":  22.80625,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  1725,
+                          "EnergyExpended":  503.7999999999987
+                      },
+                      {
+                          "Id":  "AlphxAlph.fe8",
+                          "X":  34.767976339022859,
+                          "Y":  27.586933581892279,
+                          "Energy":  -1.1999999999999595,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  58,
+                          "MaxLife":  489,
+                          "DeathAge":  58,
+                          "PerceptionRadius":  25,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  221.19999999999973
+                      },
+                      {
+                          "Id":  "BetaxBeta.452",
+                          "X":  24.656666960287,
+                          "Y":  34.30629256894715,
+                          "Energy":  121.59999999999974,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  485,
+                          "MaxLife":  485,
+                          "DeathAge":  485,
+                          "PerceptionRadius":  20.653125,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  860,
+                          "EnergyExpended":  540.99999999999955
+                      },
+                      {
+                          "Id":  "AlphxAlph.516",
+                          "X":  34.766342432729651,
+                          "Y":  27.590790877540289,
+                          "Energy":  -1.1999999999999595,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  58,
+                          "MaxLife":  480,
+                          "DeathAge":  58,
+                          "PerceptionRadius":  25.775,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  6,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  221.19999999999973
+                      },
+                      {
+                          "Id":  "BetaxBeta.984",
+                          "X":  18.570586085080372,
+                          "Y":  43.760863092622074,
+                          "Energy":  102.80000000000068,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  468,
+                          "MaxLife":  468,
+                          "DeathAge":  468,
+                          "PerceptionRadius":  23.79375,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  1030,
+                          "EnergyExpended":  638.39999999999725
+                      },
+                      {
+                          "Id":  "AlphxAlph.f34",
+                          "X":  34.769033037948404,
+                          "Y":  27.585083623405421,
+                          "Energy":  -1.1999999999999595,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  58,
+                          "MaxLife":  454,
+                          "DeathAge":  58,
+                          "PerceptionRadius":  21.6125,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  221.19999999999973
+                      },
+                      {
+                          "Id":  "BetaxBeta.630",
+                          "X":  33.331448814645171,
+                          "Y":  8.6143378529536925,
+                          "Energy":  -3.7999999999998479,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  126,
+                          "MaxLife":  485,
+                          "DeathAge":  126,
+                          "PerceptionRadius":  22.9796875,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  8,
+                          "EnergyGained":  135,
+                          "EnergyExpended":  358.79999999999967
+                      },
+                      {
+                          "Id":  "AlphxAlph.364",
+                          "X":  34.767538053300385,
+                          "Y":  27.588319219006923,
+                          "Energy":  -1.1999999999999595,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  58,
+                          "MaxLife":  472,
+                          "DeathAge":  58,
+                          "PerceptionRadius":  22.8375,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  7,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  221.19999999999973
+                      },
+                      {
+                          "Id":  "BetaxBeta.9c0",
+                          "X":  61.798147878303475,
+                          "Y":  43.99441615965889,
+                          "Energy":  -0.799999999999816,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  165,
+                          "MaxLife":  458,
+                          "DeathAge":  165,
+                          "PerceptionRadius":  22.4484375,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  8,
+                          "EnergyGained":  125,
+                          "EnergyExpended":  345.80000000000013
+                      },
+                      {
+                          "Id":  "AlphxAlph.64d",
+                          "X":  34.765756371448738,
+                          "Y":  27.591454968815192,
+                          "Energy":  -1.1999999999999595,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  58,
+                          "MaxLife":  444,
+                          "DeathAge":  58,
+                          "PerceptionRadius":  19.96875,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  8,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  221.19999999999973
+                      },
+                      {
+                          "Id":  "BetaxBeta.23a",
+                          "X":  55.1397617280325,
+                          "Y":  19.937841736864073,
+                          "Energy":  -1.5999999999999277,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  66,
+                          "MaxLife":  472,
+                          "DeathAge":  66,
+                          "PerceptionRadius":  24.4984375,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  8,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  221.60000000000008
+                      },
+                      {
+                          "Id":  "AlphxAlph.1e2",
+                          "X":  34.77143758610088,
+                          "Y":  27.579807343398159,
+                          "Energy":  -1.1999999999999595,
+                          "State":  "Dead",
+                          "Symbol":  "??",
+                          "Age":  58,
+                          "MaxLife":  444,
+                          "DeathAge":  58,
+                          "PerceptionRadius":  26.846875,
+                          "MetabolicRate":  0.2,
+                          "BaseReproductionThreshold":  120,
+                          "Generation":  9,
+                          "EnergyGained":  0,
+                          "EnergyExpended":  221.19999999999973
                       }
                   ],
     "FoodPool":  [
                      {
-                         "X":  108,
-                         "Y":  4,
+                         "X":  65.2414096292301,
+                         "Y":  5,
                          "Value":  40
                      },
                      {
-                         "X":  133,
+                         "X":  60.505843706664557,
+                         "Y":  19,
+                         "Value":  40
+                     },
+                     {
+                         "X":  43.796081162894183,
+                         "Y":  7,
+                         "Value":  40
+                     },
+                     {
+                         "X":  70.151609746809868,
+                         "Y":  8,
+                         "Value":  40
+                     },
+                     {
+                         "X":  59.924081969970878,
+                         "Y":  22,
+                         "Value":  40
+                     },
+                     {
+                         "X":  62.648467465605805,
                          "Y":  10,
                          "Value":  40
                      },
                      {
-                         "X":  121,
-                         "Y":  83,
+                         "X":  69.02817175026432,
+                         "Y":  40,
                          "Value":  40
                      },
                      {
-                         "X":  116,
-                         "Y":  6,
+                         "X":  74.91555415602194,
+                         "Y":  8,
                          "Value":  40
                      },
                      {
-                         "X":  135,
-                         "Y":  39,
+                         "X":  77.345126717977749,
+                         "Y":  27,
                          "Value":  40
                      },
                      {
-                         "X":  97,
-                         "Y":  82,
+                         "X":  58.551633424382487,
+                         "Y":  12,
                          "Value":  40
                      },
                      {
-                         "X":  118,
+                         "X":  70.987230709282329,
+                         "Y":  24,
+                         "Value":  40
+                     },
+                     {
+                         "X":  65.8269363519861,
                          "Y":  25,
                          "Value":  40
                      },
                      {
-                         "X":  107,
-                         "Y":  70,
-                         "Value":  40
-                     },
-                     {
-                         "X":  101,
-                         "Y":  82,
-                         "Value":  40
-                     },
-                     {
-                         "X":  131,
-                         "Y":  75,
-                         "Value":  40
-                     },
-                     {
-                         "X":  131,
-                         "Y":  77,
-                         "Value":  40
-                     },
-                     {
-                         "X":  93,
-                         "Y":  14,
-                         "Value":  40
-                     },
-                     {
-                         "X":  71,
-                         "Y":  12,
-                         "Value":  40
-                     },
-                     {
-                         "X":  120,
-                         "Y":  83,
-                         "Value":  40
-                     },
-                     {
-                         "X":  92,
-                         "Y":  29,
-                         "Value":  40
-                     },
-                     {
-                         "X":  10,
-                         "Y":  65,
-                         "Value":  40
-                     },
-                     {
-                         "X":  102,
-                         "Y":  24,
-                         "Value":  40
-                     },
-                     {
-                         "X":  67,
-                         "Y":  80,
-                         "Value":  40
-                     },
-                     {
-                         "X":  20,
-                         "Y":  83,
-                         "Value":  40
-                     },
-                     {
-                         "X":  66,
+                         "X":  32.12014904251329,
                          "Y":  6,
                          "Value":  40
                      },
                      {
-                         "X":  74,
-                         "Y":  12,
-                         "Value":  40
-                     },
-                     {
-                         "X":  118,
-                         "Y":  28,
-                         "Value":  40
-                     },
-                     {
-                         "X":  62,
-                         "Y":  72,
-                         "Value":  40
-                     },
-                     {
-                         "X":  13,
-                         "Y":  5,
-                         "Value":  40
-                     },
-                     {
-                         "X":  35,
-                         "Y":  42,
-                         "Value":  40
-                     },
-                     {
-                         "X":  113,
+                         "X":  80.653977656110172,
                          "Y":  32,
                          "Value":  40
                      },
                      {
-                         "X":  35,
+                         "X":  37.672521348890157,
                          "Y":  12,
                          "Value":  40
                      },
                      {
-                         "X":  15,
+                         "X":  77.896809391629333,
+                         "Y":  25,
+                         "Value":  40
+                     },
+                     {
+                         "X":  46.727157517674918,
+                         "Y":  17,
+                         "Value":  40
+                     },
+                     {
+                         "X":  72.325323289411756,
+                         "Y":  34,
+                         "Value":  40
+                     },
+                     {
+                         "X":  53.322017514762479,
+                         "Y":  39,
+                         "Value":  40
+                     },
+                     {
+                         "X":  46.589191011427523,
+                         "Y":  25,
+                         "Value":  40
+                     },
+                     {
+                         "X":  57.208258960027379,
+                         "Y":  17,
+                         "Value":  40
+                     },
+                     {
+                         "X":  12.404210481980916,
+                         "Y":  12,
+                         "Value":  40
+                     },
+                     {
+                         "X":  31.545336168978988,
+                         "Y":  16,
+                         "Value":  40
+                     },
+                     {
+                         "X":  80.254906277290971,
+                         "Y":  46,
+                         "Value":  40
+                     },
+                     {
+                         "X":  40.675926900783523,
+                         "Y":  5,
+                         "Value":  40
+                     },
+                     {
+                         "X":  39.413923999953049,
                          "Y":  38,
                          "Value":  40
                      },
                      {
-                         "X":  94,
-                         "Y":  31,
+                         "X":  40.330895532076667,
+                         "Y":  18,
                          "Value":  40
                      },
                      {
-                         "X":  123,
-                         "Y":  48,
+                         "X":  43.273104342293514,
+                         "Y":  41,
                          "Value":  40
                      },
                      {
-                         "X":  98,
-                         "Y":  63,
-                         "Value":  40
-                     },
-                     {
-                         "X":  134,
-                         "Y":  24,
-                         "Value":  40
-                     },
-                     {
-                         "X":  34,
-                         "Y":  46,
-                         "Value":  40
-                     },
-                     {
-                         "X":  130,
-                         "Y":  63,
-                         "Value":  40
-                     },
-                     {
-                         "X":  53,
-                         "Y":  56,
-                         "Value":  40
-                     },
-                     {
-                         "X":  41,
-                         "Y":  57,
-                         "Value":  40
-                     },
-                     {
-                         "X":  92,
-                         "Y":  37,
-                         "Value":  40
-                     },
-                     {
-                         "X":  94,
-                         "Y":  62,
-                         "Value":  40
-                     },
-                     {
-                         "X":  70,
-                         "Y":  5,
-                         "Value":  40
-                     },
-                     {
-                         "X":  64,
+                         "X":  53.13966051635316,
                          "Y":  12,
                          "Value":  40
                      },
                      {
-                         "X":  118,
-                         "Y":  32,
-                         "Value":  45
+                         "X":  61.761866295599312,
+                         "Y":  19,
+                         "Value":  40
                      },
                      {
-                         "X":  17,
+                         "X":  38.417115127862019,
                          "Y":  23,
-                         "Value":  45
-                     },
-                     {
-                         "X":  133,
-                         "Y":  66,
-                         "Value":  45
-                     },
-                     {
-                         "X":  73,
-                         "Y":  24,
-                         "Value":  45
-                     },
-                     {
-                         "X":  135,
-                         "Y":  79,
-                         "Value":  45
-                     },
-                     {
-                         "X":  57,
-                         "Y":  81,
-                         "Value":  45
-                     },
-                     {
-                         "X":  54,
-                         "Y":  14,
-                         "Value":  45
-                     },
-                     {
-                         "X":  103,
-                         "Y":  68,
-                         "Value":  45
-                     },
-                     {
-                         "X":  37,
-                         "Y":  66,
-                         "Value":  45
-                     },
-                     {
-                         "X":  82,
-                         "Y":  63,
-                         "Value":  45
-                     },
-                     {
-                         "X":  9,
-                         "Y":  72,
-                         "Value":  45
-                     },
-                     {
-                         "X":  23,
-                         "Y":  69,
-                         "Value":  45
-                     },
-                     {
-                         "X":  123,
-                         "Y":  61,
-                         "Value":  45
-                     },
-                     {
-                         "X":  55,
-                         "Y":  45,
-                         "Value":  45
-                     },
-                     {
-                         "X":  49,
-                         "Y":  24,
-                         "Value":  45
-                     },
-                     {
-                         "X":  21,
-                         "Y":  46,
-                         "Value":  45
-                     },
-                     {
-                         "X":  104,
-                         "Y":  20,
-                         "Value":  45
-                     },
-                     {
-                         "X":  95,
-                         "Y":  70,
-                         "Value":  45
-                     },
-                     {
-                         "X":  101,
-                         "Y":  7,
-                         "Value":  45
-                     },
-                     {
-                         "X":  66,
-                         "Y":  26,
-                         "Value":  45
-                     },
-                     {
-                         "X":  71,
-                         "Y":  15,
-                         "Value":  45
-                     },
-                     {
-                         "X":  80,
-                         "Y":  54,
-                         "Value":  45
-                     },
-                     {
-                         "X":  6,
-                         "Y":  17,
-                         "Value":  45
-                     },
-                     {
-                         "X":  7,
-                         "Y":  24,
-                         "Value":  45
-                     },
-                     {
-                         "X":  39,
-                         "Y":  16,
-                         "Value":  45
-                     },
-                     {
-                         "X":  93,
-                         "Y":  39,
-                         "Value":  45
-                     },
-                     {
-                         "X":  115,
-                         "Y":  64,
-                         "Value":  45
-                     },
-                     {
-                         "X":  123,
-                         "Y":  74,
-                         "Value":  45
-                     },
-                     {
-                         "X":  36,
-                         "Y":  27,
-                         "Value":  45
-                     },
-                     {
-                         "X":  60,
-                         "Y":  64,
-                         "Value":  45
-                     },
-                     {
-                         "X":  105,
-                         "Y":  66,
                          "Value":  40
                      },
                      {
-                         "X":  104,
-                         "Y":  20,
+                         "X":  71.721198791508186,
+                         "Y":  19,
                          "Value":  40
                      },
                      {
-                         "X":  66,
-                         "Y":  68,
+                         "X":  54.486001218895424,
+                         "Y":  18,
                          "Value":  40
                      },
                      {
-                         "X":  126,
-                         "Y":  48,
+                         "X":  50.163070097641587,
+                         "Y":  12,
                          "Value":  40
                      },
                      {
-                         "X":  82,
-                         "Y":  65,
+                         "X":  71.4481103762277,
+                         "Y":  31,
                          "Value":  40
                      },
                      {
-                         "X":  80,
-                         "Y":  71,
+                         "X":  52.616223573971638,
+                         "Y":  23,
                          "Value":  40
                      },
                      {
-                         "X":  109,
+                         "X":  81.868708710125063,
                          "Y":  47,
                          "Value":  40
                      },
                      {
-                         "X":  8,
-                         "Y":  57,
+                         "X":  20.824781511363007,
+                         "Y":  40,
                          "Value":  40
                      },
                      {
-                         "X":  30,
-                         "Y":  51,
+                         "X":  22.361723411996721,
+                         "Y":  46,
                          "Value":  40
                      },
                      {
-                         "X":  96,
+                         "X":  6.3593938566555241,
+                         "Y":  41,
+                         "Value":  40
+                     },
+                     {
+                         "X":  5.5399257911089457,
+                         "Y":  42,
+                         "Value":  40
+                     },
+                     {
+                         "X":  9.32973311344615,
+                         "Y":  32,
+                         "Value":  40
+                     },
+                     {
+                         "X":  49.516634808628183,
+                         "Y":  45,
+                         "Value":  40
+                     },
+                     {
+                         "X":  30.708088544527111,
+                         "Y":  40,
+                         "Value":  40
+                     },
+                     {
+                         "X":  78.280519357081744,
+                         "Y":  31,
+                         "Value":  40
+                     },
+                     {
+                         "X":  72.73028018080177,
+                         "Y":  24,
+                         "Value":  40
+                     },
+                     {
+                         "X":  6.032463747091807,
+                         "Y":  5,
+                         "Value":  40
+                     },
+                     {
+                         "X":  49.846018477271322,
+                         "Y":  6,
+                         "Value":  40
+                     },
+                     {
+                         "X":  22.144521087475365,
+                         "Y":  31,
+                         "Value":  40
+                     },
+                     {
+                         "X":  46.036363844776695,
+                         "Y":  21,
+                         "Value":  40
+                     },
+                     {
+                         "X":  31.599930845946041,
+                         "Y":  6,
+                         "Value":  40
+                     },
+                     {
+                         "X":  4.1313504577294689,
+                         "Y":  29,
+                         "Value":  40
+                     },
+                     {
+                         "X":  70.807129934805971,
+                         "Y":  5,
+                         "Value":  40
+                     },
+                     {
+                         "X":  23.458933450029665,
                          "Y":  43,
+                         "Value":  40
+                     },
+                     {
+                         "X":  11.372321464760381,
+                         "Y":  43,
+                         "Value":  40
+                     },
+                     {
+                         "X":  10.280431557577304,
+                         "Y":  36,
+                         "Value":  40
+                     },
+                     {
+                         "X":  50.323064480127329,
+                         "Y":  17,
+                         "Value":  40
+                     },
+                     {
+                         "X":  75.5212467291957,
+                         "Y":  29,
+                         "Value":  40
+                     },
+                     {
+                         "X":  5.0999559858348018,
+                         "Y":  24,
+                         "Value":  40
+                     },
+                     {
+                         "X":  6.9838126744068285,
+                         "Y":  31,
+                         "Value":  40
+                     },
+                     {
+                         "X":  43.95237299611437,
+                         "Y":  11,
+                         "Value":  40
+                     },
+                     {
+                         "X":  22.516293602304671,
+                         "Y":  28,
+                         "Value":  40
+                     },
+                     {
+                         "X":  27.252011821256957,
+                         "Y":  35,
+                         "Value":  40
+                     },
+                     {
+                         "X":  51.54587152858538,
+                         "Y":  42,
+                         "Value":  40
+                     },
+                     {
+                         "X":  4.8279762504752615,
+                         "Y":  41,
+                         "Value":  40
+                     },
+                     {
+                         "X":  42.806004677343189,
+                         "Y":  8,
+                         "Value":  40
+                     },
+                     {
+                         "X":  69.851987617952744,
+                         "Y":  33,
+                         "Value":  40
+                     },
+                     {
+                         "X":  48.541838594033315,
+                         "Y":  28,
+                         "Value":  40
+                     },
+                     {
+                         "X":  54.691895654747213,
+                         "Y":  42,
+                         "Value":  40
+                     },
+                     {
+                         "X":  13.264253639273464,
+                         "Y":  21,
+                         "Value":  40
+                     },
+                     {
+                         "X":  10.169187964018988,
+                         "Y":  16,
+                         "Value":  40
+                     },
+                     {
+                         "X":  27.844847971501224,
+                         "Y":  23,
+                         "Value":  40
+                     },
+                     {
+                         "X":  75.801814520639283,
+                         "Y":  17,
+                         "Value":  40
+                     },
+                     {
+                         "X":  48.14998267877381,
+                         "Y":  17,
+                         "Value":  40
+                     },
+                     {
+                         "X":  18.457137643572473,
+                         "Y":  36,
+                         "Value":  40
+                     },
+                     {
+                         "X":  65.099361267452764,
+                         "Y":  5,
+                         "Value":  40
+                     },
+                     {
+                         "X":  45.033661215116112,
+                         "Y":  37,
+                         "Value":  40
+                     },
+                     {
+                         "X":  39.547164523763193,
+                         "Y":  36,
+                         "Value":  40
+                     },
+                     {
+                         "X":  18.59679150516018,
+                         "Y":  33,
+                         "Value":  40
+                     },
+                     {
+                         "X":  48.518605822007459,
+                         "Y":  35,
                          "Value":  40
                      }
                  ]
