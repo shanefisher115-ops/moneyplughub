@@ -1,10 +1,17 @@
-$Width = 70
-$Height = 22
 $Ticks = 3000
 $DelayMs = 15
 $ESC = [char]27
 $StatePath = "primordia_state_persistent.json"
 $MaxPopulation = 60
+
+# --- DYNAMIC VIEWPORT AUTO-SCALING ---
+$termWidth = $Host.UI.RawUI.WindowSize.Width
+$termHeight = $Host.UI.RawUI.WindowSize.Height
+
+# Reserve lines for header (2) and entity stats footer (~8)
+$availableHeight = [Math]::Max(10, $termHeight - 12)
+$Height = [Math]::Min(22, $availableHeight)
+$Width = [Math]::Min([Math]::Floor($termWidth / 2) - 4, 70)
 
 $SubWidth = $Width * 2
 $SubHeight = $Height * 4
@@ -61,8 +68,8 @@ if ($Creatures.Count -eq 0) {
     Write-CosmicLog "Initializing fresh genesis state..."
     $Creatures.Add([PSCustomObject]@{
         Id = "Alpha-1"
-        X = 40.0
-        Y = 22.0
+        X = $SubWidth / 4
+        Y = $SubHeight / 4
         Energy = 140.0
         State = "Wandering"
         Symbol = "O"
@@ -78,8 +85,8 @@ if ($Creatures.Count -eq 0) {
     })
     $Creatures.Add([PSCustomObject]@{
         Id = "Beta-2"
-        X = 100.0
-        Y = 44.0
+        X = ($SubWidth / 4) * 3
+        Y = ($SubHeight / 4) * 3
         Energy = 140.0
         State = "Wandering"
         Symbol = "O"
@@ -195,7 +202,6 @@ try {
             $jitter = (Get-Random -Minimum -50 -Maximum 51) / 10.0
             $dynamicThreshold = [Math]::Max(85.0, [Math]::Min(200.0, $c.BaseReproductionThreshold + ($nearbyCount * 5.0) - ($localFoodCount * 3.0) + $jitter))
 
-            # --- DUAL-PARENT SEXUAL REPRODUCTION & CROSSOVER ---
             $partner = $null
             if ($c.Energy -ge ($dynamicThreshold * 0.8) -and $Creatures.Count -lt $MaxPopulation) {
                 foreach ($other in $livingList) {
@@ -308,7 +314,7 @@ try {
 
         $buffer = [System.Text.StringBuilder]::new()
         [void]$buffer.Append("$ESC[H")
-        [void]$buffer.AppendLine("=== PRIMORDIOS SCALED ENGINE | Tick: $t | Pop: $($Creatures.Count)/$MaxPopulation | Gen: $maxGeneration ===")
+        [void]$buffer.AppendLine("=== PRIMORDIOS ENGINE | Tick: $t | Pop: $($Creatures.Count)/$MaxPopulation | Gen: $maxGeneration ===")
 
         for ($y = 0; $y -lt $Height; $y++) {
             $lineStr = [System.Text.StringBuilder]::new()
@@ -319,7 +325,6 @@ try {
                 $subY = $y * 4
 
                 $brailleValue = 0
-                $hasFood = $false
                 $hasCreature = $false
                 $isAlpha = $false
                 $isDead = $false
@@ -386,7 +391,7 @@ try {
             [void]$buffer.AppendLine($lineStr.ToString())
         }
 
-        foreach ($c in $Creatures | Select-Object -First 6) {
+        foreach ($c in $Creatures | Select-Object -First 4) {
             $net = $c.EnergyGained - $c.EnergyExpended
             [void]$buffer.AppendLine("[$($c.Id)] Gen:$($c.Generation) Age:$($c.Age)/$($c.MaxLife) NetE:$([int]$net) S:$($c.State)   ")
         }
@@ -410,5 +415,5 @@ finally {
     
     $logPath = "ecosystem_telemetry.json"
     $TelemetryLog | ConvertTo-Json -Depth 4 | Set-Content -Path $logPath -Encoding utf8
-    Write-Host "$ESC[0m`nDaemon halted. Scaled sexual ecosystem crystallized to: $StatePath"
+    Write-Host "$ESC[0m`nDaemon halted. Auto-scaled ecosystem state crystallized to: $StatePath"
 }
