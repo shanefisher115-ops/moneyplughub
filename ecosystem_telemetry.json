@@ -1,515 +1,173 @@
 ﻿[
     {
-        "Tick":  966,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "Tick":  0,
+        "Population":  4,
+        "LivingCount":  4,
+        "FoodCount":  71,
+        "MaxGeneration":  3,
+        "AvgPerception":  24.84,
+        "AvgNetEnergyGain":  -0.1
     },
     {
-        "Tick":  967,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "Tick":  1,
+        "Population":  8,
+        "LivingCount":  8,
+        "FoodCount":  71,
+        "MaxGeneration":  7,
+        "AvgPerception":  24.79,
+        "AvgNetEnergyGain":  -0.15
     },
     {
-        "Tick":  968,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "Tick":  2,
+        "Population":  16,
+        "LivingCount":  16,
+        "FoodCount":  71,
+        "MaxGeneration":  15,
+        "AvgPerception":  25.14,
+        "AvgNetEnergyGain":  1.86
     },
     {
-        "Tick":  969,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "Tick":  3,
+        "Population":  32,
+        "LivingCount":  32,
+        "FoodCount":  71,
+        "MaxGeneration":  31,
+        "AvgPerception":  24.48,
+        "AvgNetEnergyGain":  -1.56
     },
     {
-        "Tick":  970,
+        "Tick":  4,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  60,
+        "FoodCount":  69,
+        "MaxGeneration":  59,
+        "AvgPerception":  23.93,
+        "AvgNetEnergyGain":  -3.73
     },
     {
-        "Tick":  971,
+        "Tick":  5,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  60,
+        "FoodCount":  54,
+        "MaxGeneration":  59,
+        "AvgPerception":  23.93,
+        "AvgNetEnergyGain":  4.16
     },
     {
-        "Tick":  972,
+        "Tick":  6,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  60,
+        "FoodCount":  42,
+        "MaxGeneration":  59,
+        "AvgPerception":  23.93,
+        "AvgNetEnergyGain":  13.55
     },
     {
-        "Tick":  973,
+        "Tick":  7,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  60,
+        "FoodCount":  30,
+        "MaxGeneration":  59,
+        "AvgPerception":  23.93,
+        "AvgNetEnergyGain":  22.35
     },
     {
-        "Tick":  974,
+        "Tick":  8,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  60,
+        "FoodCount":  17,
+        "MaxGeneration":  59,
+        "AvgPerception":  23.93,
+        "AvgNetEnergyGain":  32.65
     },
     {
-        "Tick":  975,
+        "Tick":  9,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  60,
+        "FoodCount":  7,
+        "MaxGeneration":  59,
+        "AvgPerception":  23.93,
+        "AvgNetEnergyGain":  39.86
     },
     {
-        "Tick":  976,
+        "Tick":  10,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  60,
+        "FoodCount":  5,
+        "MaxGeneration":  59,
+        "AvgPerception":  23.93,
+        "AvgNetEnergyGain":  41.75
     },
     {
-        "Tick":  977,
+        "Tick":  11,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  59,
+        "FoodCount":  5,
+        "MaxGeneration":  59,
+        "AvgPerception":  24.02,
+        "AvgNetEnergyGain":  -4.55
     },
     {
-        "Tick":  978,
+        "Tick":  12,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  59,
+        "FoodCount":  6,
+        "MaxGeneration":  59,
+        "AvgPerception":  24.02,
+        "AvgNetEnergyGain":  -4.55
     },
     {
-        "Tick":  979,
+        "Tick":  13,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  59,
+        "FoodCount":  6,
+        "MaxGeneration":  59,
+        "AvgPerception":  24.02,
+        "AvgNetEnergyGain":  -4.55
     },
     {
-        "Tick":  980,
+        "Tick":  14,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  59,
+        "FoodCount":  7,
+        "MaxGeneration":  59,
+        "AvgPerception":  24.02,
+        "AvgNetEnergyGain":  -4.55
     },
     {
-        "Tick":  981,
+        "Tick":  15,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  59,
+        "FoodCount":  7,
+        "MaxGeneration":  59,
+        "AvgPerception":  24.02,
+        "AvgNetEnergyGain":  -4.55
     },
     {
-        "Tick":  982,
+        "Tick":  16,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  59,
+        "FoodCount":  8,
+        "MaxGeneration":  59,
+        "AvgPerception":  24.02,
+        "AvgNetEnergyGain":  -4.55
     },
     {
-        "Tick":  983,
+        "Tick":  17,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  59,
+        "FoodCount":  8,
+        "MaxGeneration":  59,
+        "AvgPerception":  24.02,
+        "AvgNetEnergyGain":  -4.55
     },
     {
-        "Tick":  984,
+        "Tick":  18,
         "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  985,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  986,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  987,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  988,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  989,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  990,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  991,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  992,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  993,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  994,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  995,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  996,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  997,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  998,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  999,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1000,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1001,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1002,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1003,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1004,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1005,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1006,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1007,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1008,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1009,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1010,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1011,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1012,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1013,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1014,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1015,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1016,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1017,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1018,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1019,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1020,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1021,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
-    },
-    {
-        "Tick":  1022,
-        "Population":  60,
-        "LivingCount":  0,
-        "FoodCount":  80,
-        "MaxGeneration":  9,
-        "AvgPerception":  0,
-        "AvgNetEnergyGain":  0
+        "LivingCount":  59,
+        "FoodCount":  9,
+        "MaxGeneration":  59,
+        "AvgPerception":  24.02,
+        "AvgNetEnergyGain":  -4.55
     }
 ]

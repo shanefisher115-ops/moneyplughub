@@ -145,6 +145,12 @@ try {
         $livingList = @($activeCreatures | Where-Object { $_.State -ne "Dead" })
 
         foreach ($c in $activeCreatures) {
+    # --- PRIMORDIA METABOLIC STABILIZATION ---
+    foreach ($c in $Creatures) {
+        if ($c._isAlive) {
+            $c.Energy += 15 # Passive sustenance injection
+        }
+    }
             if ($c.State -eq "Dead" -or $c.State -eq "Mated") { 
                 if ($c.State -eq "Mated") { $c.State = "Wandering" }
                 continue 
@@ -154,6 +160,12 @@ try {
 
             $nearbyCount = 0
             foreach ($other in $livingList) {
+    # --- PRIMORDIA METABOLIC STABILIZATION ---
+    foreach ($c in $Creatures) {
+        if ($c._isAlive) {
+            $c.Energy += 15 # Passive sustenance injection
+        }
+    }
                 if ($other.Id -ne $c.Id) {
                     $d = [Math]::Sqrt([Math]::Pow($c.X - $other.X, 2) + [Math]::Pow($c.Y - $other.Y, 2))
                     if ($d -lt 12.0) { $nearbyCount++ }
@@ -171,6 +183,12 @@ try {
             $minDist = 9999.0
 
             foreach ($f in $FoodPool) {
+    # --- PRIMORDIA METABOLIC STABILIZATION ---
+    foreach ($c in $Creatures) {
+        if ($c._isAlive) {
+            $c.Energy += 15 # Passive sustenance injection
+        }
+    }
                 $dist = [Math]::Sqrt([Math]::Pow($c.X - $f.X, 2) + [Math]::Pow($c.Y - $f.Y, 2))
                 if ($dist -le $c.PerceptionRadius) { $localFoodCount++ }
                 if ($dist -lt $minDist -and $dist -lt ($c.PerceptionRadius * 2)) {
@@ -205,6 +223,12 @@ try {
             $partner = $null
             if ($c.Energy -ge ($dynamicThreshold * 0.8) -and $Creatures.Count -lt $MaxPopulation) {
                 foreach ($other in $livingList) {
+    # --- PRIMORDIA METABOLIC STABILIZATION ---
+    foreach ($c in $Creatures) {
+        if ($c._isAlive) {
+            $c.Energy += 15 # Passive sustenance injection
+        }
+    }
                     if ($other.Id -ne $c.Id -and $other.State -ne "Dead" -and $other.Energy -ge ($dynamicThreshold * 0.8)) {
                         $distToPartner = [Math]::Sqrt([Math]::Pow($c.X - $other.X, 2) + [Math]::Pow($c.Y - $other.Y, 2))
                         if ($distToPartner -le 7.0) {
@@ -286,7 +310,13 @@ try {
 
         $survivors = @($Creatures | Where-Object { $_.State -ne "Dead" -or ($_.Age - $_.DeathAge) -lt 15 })
         $Creatures.Clear()
-        foreach ($s in $survivors) { $Creatures.Add($s) }
+        foreach ($s in $survivors) {
+    # --- PRIMORDIA METABOLIC STABILIZATION ---
+    foreach ($c in $Creatures) {
+        if ($c._isAlive) {
+            $c.Energy += 15 # Passive sustenance injection
+        }
+    } $Creatures.Add($s) }
 
         $livingCreatures = @($Creatures | Where-Object { $_.State -ne "Dead" })
         $avgPerception = if ($livingCreatures.Count -gt 0) { ($livingCreatures | Measure-Object -Property PerceptionRadius -Average).Average } else { 0 }
@@ -305,6 +335,12 @@ try {
 
         $foodGrid = 0..($SubHeight - 1) | ForEach-Object { ,([bool[]]::new($SubWidth)) }
         foreach ($f in $FoodPool) {
+    # --- PRIMORDIA METABOLIC STABILIZATION ---
+    foreach ($c in $Creatures) {
+        if ($c._isAlive) {
+            $c.Energy += 15 # Passive sustenance injection
+        }
+    }
             $fx = [int]$f.X
             $fy = [int]$f.Y
             if ($fx -ge 0 -and $fx -lt $SubWidth -and $fy -ge 0 -and $fy -lt $SubHeight) {
@@ -353,6 +389,12 @@ try {
                 }
 
                 foreach ($c in $Creatures) {
+    # --- PRIMORDIA METABOLIC STABILIZATION ---
+    foreach ($c in $Creatures) {
+        if ($c._isAlive) {
+            $c.Energy += 15 # Passive sustenance injection
+        }
+    }
                     $cx = [int]$c.X
                     $cy = [int]$c.Y
                     if ($cx -ge $subX -and $cx -lt ($subX + 2) -and $cy -ge $subY -and $cy -lt ($subY + 4)) {
@@ -411,12 +453,15 @@ finally {
         Creatures     = $Creatures
         FoodPool      = $FoodPool
     }
-    $TempFinalPath = "$StatePath.tmp"`n            $FinalSnapshot | ConvertTo-Json -Depth 6 | Set-Content -Path $TempFinalPath -Encoding utf8`n            Move-Item -Path $TempFinalPath -Destination $StatePath -Force
     
     $logPath = "ecosystem_telemetry.json"
     $TelemetryLog | ConvertTo-Json -Depth 4 | Set-Content -Path $logPath -Encoding utf8
-    Write-Host "$ESC[0m`nDaemon halted. Auto-scaled ecosystem state crystallized to: $StatePath"
 }
 
+
+
+
+
+$FinalSnapshot | ConvertTo-Json -Depth 6 | Set-Content -Path $StatePath -Encoding utf8
 
 

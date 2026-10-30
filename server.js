@@ -8,18 +8,12 @@ const STATE_FILE = path.join(__dirname, 'primordia_state_persistent.json');
 
 const server = http.createServer((req, res) => {
     let filePath = path.join(__dirname, 'public', req.url === '/' ? 'index.html' : req.url);
-    let extname = path.extname(filePath);
-    let contentType = 'text/html';
-
-    if (extname === '.js') contentType = 'text/javascript';
-    else if (extname === '.css') contentType = 'text/css';
-
     fs.readFile(filePath, (err, content) => {
         if (err) {
             res.writeHead(404);
             res.end('Not Found');
         } else {
-            res.writeHead(200, { 'Content-Type': contentType });
+            res.writeHead(200, { 'Content-Type': 'text/html' });
             res.end(content, 'utf-8');
         }
     });
@@ -27,25 +21,26 @@ const server = http.createServer((req, res) => {
 
 const wss = new WebSocket.Server({ server });
 
-wss.on('connection', (ws) => {
-    console.log('[PRIMORDIA-WS] Client connected.');
-});
-
-// Broadcast state every 100ms with robust read safety
 setInterval(() => {
     if (fs.existsSync(STATE_FILE)) {
-        fs.readFile(STATE_FILE, 'utf8', (err, data) => {
-            if (!err && data && data.trim().startsWith('{') && data.trim().endsWith('}')) {
+        try {
+            // Read file synchronously with retry guard or check integrity
+            const data = fs.readFileSync(STATE_FILE, 'utf8');
+            if (data && data.trim().startsWith('{') && data.trim().endsWith('}')) {
+                // Validate parseability before broadcasting
+                JSON.parse(data);
                 wss.clients.forEach(client => {
                     if (client.readyState === WebSocket.OPEN) {
                         client.send(data);
                     }
                 });
             }
-        });
+        } catch (e) {
+            // Ignore mid-write partial JSON read errors safely
+        }
     }
-}, 100);
+}, 150);
 
 server.listen(PORT, () => {
-    console.log(`[PRIMORDIA-KERNEL] WebGL telemetry server active at http://localhost:${PORT}`);
+    console.log(`[PRIMORDIA] Telemetry relay active on port ${PORT}`);
 });

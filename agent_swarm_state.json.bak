@@ -1,0 +1,117 @@
+﻿{
+    "Timestamp":  "2026-10-28 05:00:10",
+    "Generation":  1,
+    "Population":  10,
+    "Agents":  [
+                   {
+                       "Id":  "Agent-Alpha-1",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  47343,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   },
+                   {
+                       "Id":  "Agent-Alpha-2",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  45743,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   },
+                   {
+                       "Id":  "Agent-Alpha-3",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  46671,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   },
+                   {
+                       "Id":  "Agent-Alpha-4",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  48221,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   },
+                   {
+                       "Id":  "Agent-Alpha-5",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  45194,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   },
+                   {
+                       "Id":  "Agent-Alpha-6",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  47521,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   },
+                   {
+                       "Id":  "Agent-Alpha-7",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  47338,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   },
+                   {
+                       "Id":  "Agent-Alpha-8",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  46611,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   },
+                   {
+                       "Id":  "Agent-Alpha-9",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  46421,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   },
+                   {
+                       "Id":  "Agent-Alpha-10",
+                       "Gen":  1,
+                       "Task":  "Pipeline-Automation",
+                       "Fitness":  47369,
+                       "Status":  "Optimizing",
+                       "Mutations":  {
+                                         "TokenBudget":  1024,
+                                         "Temp":  0.7
+                                     }
+                   }
+               ]
+}

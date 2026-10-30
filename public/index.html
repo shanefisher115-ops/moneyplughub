@@ -2,34 +2,32 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>PrimordiaOS WebGL Telemetry Deck</title>
+    <title>PrimordiaOS - Direct Entity Debug View</title>
     <style>
-        body { margin: 0; background: #020205; overflow: hidden; font-family: monospace; color: #00e5ff; }
-        #info { position: absolute; top: 20px; left: 20px; z-index: 10; pointer-events: none; text-shadow: 0 0 10px rgba(0,229,255,0.5); }
-        #debug { position: absolute; bottom: 20px; right: 20px; z-index: 10; background: rgba(0,0,0,0.8); color: #00ff66; padding: 10px; font-size: 11px; border: 1px solid #00ff66; border-radius: 4px; max-width: 400px; max-height: 200px; overflow-y: auto; }
+        body { margin: 0; background: #000; overflow: hidden; font-family: monospace; color: #00ffcc; }
+        #debug-overlay { position: absolute; top: 10px; left: 10px; z-index: 100; background: rgba(0,0,0,0.85); border: 1px solid #00ffcc; padding: 15px; max-width: 450px; font-size: 12px; pointer-events: none; }
     </style>
 </head>
 <body>
-    <div id="info">
-        <h2>PRIMORDIA-OS // WEBGL KERNEL</h2>
-        <div id="status">Connecting...</div>
-        <div id="stats">Entities: 0 | Food: 0 | Tick: 0</div>
+    <div id="debug-overlay">
+        <h3>[PRIMORDIA-WEBGL-DIAGNOSTIC]</h3>
+        <div id="ws-status">Status: Connecting...</div>
+        <div id="payload-info">Last Payload: None</div>
+        <div id="render-count">Rendered Meshes: 0</div>
     </div>
-    <div id="debug">Telemetry Log Initiated...</div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script>
-        const log = (msg) => {
-            const d = document.getElementById('debug');
-            d.innerHTML = `> ${msg}<br>` + d.innerHTML;
-        };
+        const logStatus = (txt) => document.getElementById('ws-status').innerText = txt;
+        const logPayload = (txt) => document.getElementById('payload-info').innerText = txt;
+        const logCount = (txt) => document.getElementById('render-count').innerText = `Rendered Meshes: ${txt}`;
 
         const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x020205, 0.005);
+        scene.background = new THREE.Color(0x020208);
 
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 2000);
-        camera.position.set(0, 0, 150);
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 5000);
+        camera.position.set(0, -200, 300);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
@@ -38,74 +36,68 @@
         const controls = new THREE.OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
 
-        // Grid centered at origin
-        const gridHelper = new THREE.GridHelper(300, 60, 0x00e5ff, 0x111133);
-        gridHelper.rotation.x = Math.PI / 2;
-        scene.add(gridHelper);
+        // Bright grid & axes helper so scale is undeniable
+        scene.add(new THREE.GridHelper(1000, 50, 0x00ffcc, 0x222244));
+        scene.add(new THREE.AxesHelper(100));
 
-        // Ambient + Point Light
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
-        scene.add(ambientLight);
-        const pointLight = new THREE.PointLight(0x00e5ff, 2, 500);
-        pointLight.position.set(0, 0, 100);
+        scene.add(new THREE.AmbientLight(0xffffff, 1.0));
+        const pointLight = new THREE.PointLight(0x00ffcc, 3, 1000);
+        pointLight.position.set(0, 0, 200);
         scene.add(pointLight);
 
         const entityMeshes = new Map();
-        let initialFramingDone = false;
+        let cameraLocked = false;
 
         const ws = new WebSocket('ws://localhost:3000');
         
-        ws.onopen = () => {
-            document.getElementById('status').innerText = 'Status: ONLINE (Connected)';
-            log('WebSocket Connected to localhost:3000');
-        };
+        ws.onopen = () => logStatus('Status: WS ONLINE (Waiting for ticks...)');
+        ws.onerror = (e) => logStatus('Status: WS ERROR');
+        ws.onclose = () => logStatus('Status: WS CLOSED');
 
         ws.onmessage = (event) => {
             try {
-                const data = JSON.parse(event.data);
+                const raw = event.data;
+                logPayload(`Received ${raw.length} bytes at ${new Date().toLocaleTimeString()}`);
+                
+                const data = JSON.parse(raw);
                 const creatures = data.Creatures || [];
-                const foodPool = data.FoodPool || [];
+                logCount(creatures.length);
 
-                document.getElementById('stats').innerText = `Entities: ${creatures.length} | Food: ${foodPool.length} | Tick: ${data.Tick}`;
-
-                if (creatures.length === 0) return;
-
-                let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
                 const activeIds = new Set();
 
                 creatures.forEach(c => {
                     activeIds.add(c.Id);
-                    minX = Math.min(minX, c.X); maxX = Math.max(maxX, c.X);
-                    minY = Math.min(minY, c.Y); maxY = Math.max(maxY, c.Y);
-
                     let mesh = entityMeshes.get(c.Id);
+                    
                     if (!mesh) {
-                        const geom = new THREE.SphereGeometry(3.0, 16, 16);
-                        const mat = new THREE.MeshPhongMaterial({
-                            color: c.Id.startsWith('Alpha') ? 0x00e5ff : 0xff007f,
-                            emissive: c.Id.startsWith('Alpha') ? 0x005577 : 0x770033,
-                            shininess: 100
+                        // Giant explicit spheres (radius 8) so they are impossible to miss
+                        const geom = new THREE.SphereGeometry(8, 32, 32);
+                        const mat = new THREE.MeshStandardMaterial({
+                            color: c.Id.startsWith('Alpha') ? 0x00ffff : 0xff0055,
+                            emissive: c.Id.startsWith('Alpha') ? 0x004444 : 0x440022,
+                            roughness: 0.2,
+                            metalness: 0.8
                         });
                         mesh = new THREE.Mesh(geom, mat);
                         scene.add(mesh);
                         entityMeshes.set(c.Id, mesh);
-                        log(`Spawned Mesh for: ${c.Id}`);
+                        console.log(`Created mesh for ${c.Id} at X:${c.X}, Y:${c.Y}`);
                     }
 
-                    mesh.position.set(c.X - 50, c.Y - 50, 0); // Center offset
+                    // Direct mapping without coordinate offsets
+                    mesh.position.set(c.X, c.Y, 0);
                 });
 
-                // Auto-frame camera on first payload batch
-                if (!initialFramingDone && creatures.length > 0) {
-                    const centerX = (minX + maxX) / 2 - 50;
-                    const centerY = (minY + maxY) / 2 - 50;
-                    controls.target.set(centerX, centerY, 0);
-                    camera.position.set(centerX, centerY - 80, 120);
+                // Auto-lock camera on first valid entity cluster
+                if (!cameraLocked && creatures.length > 0) {
+                    const first = creatures[0];
+                    controls.target.set(first.X, first.Y, 0);
+                    camera.position.set(first.X, first.Y - 250, 200);
                     controls.update();
-                    initialFramingDone = true;
-                    log(`Camera centered to cluster at (${centerX.toFixed(1)}, ${centerY.toFixed(1)})`);
+                    cameraLocked = true;
                 }
 
+                // Remove dead entities
                 entityMeshes.forEach((mesh, id) => {
                     if (!activeIds.has(id)) {
                         scene.remove(mesh);
@@ -114,7 +106,7 @@
                 });
 
             } catch (err) {
-                log(`Parse Err: ${err.message}`);
+                logPayload(`Parse Error: ${err.message}`);
             }
         };
 
