@@ -1,127 +1,109 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>PrimordiaOS - Direct Entity Debug View</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimordiaOS // Osmium Substrate Monitor</title>
+    <script src="/socket.io/socket.io.js"></script>
     <style>
-        body { margin: 0; background: #000; overflow: hidden; font-family: monospace; color: #00ffcc; }
-        #debug-overlay { position: absolute; top: 10px; left: 10px; z-index: 100; background: rgba(0,0,0,0.85); border: 1px solid #00ffcc; padding: 15px; max-width: 450px; font-size: 12px; pointer-events: none; }
+        body { background: #0b0f19; color: #e2e8f0; font-family: monospace; margin: 0; padding: 20px; }
+        header { border-bottom: 1px solid #1e293b; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        h1 { margin: 0; font-size: 1.5rem; color: #38bdf8; text-shadow: 0 0 10px rgba(56,189,248,0.3); }
+        .status-badge { background: #065f46; color: #34d399; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; }
+        .controls { margin-bottom: 20px; display: flex; gap: 10px; }
+        input { background: #1e293b; border: 1px solid #334155; color: #fff; padding: 8px 12px; border-radius: 4px; font-family: monospace; width: 300px; }
+        button { background: #0284c7; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: monospace; }
+        button:hover { background: #0369a1; }
+        table { width: 100%; border-collapse: collapse; background: #0f172a; border-radius: 6px; overflow: hidden; border: 1px solid #1e293b; }
+        th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid #1e293b; }
+        th { background: #1e293b; color: #38bdf8; }
+        tr:hover { background: #172033; }
+        .timestamp { color: #94a3b8; font-size: 0.85rem; }
+        .live-badge { background: #0284c7; color: #e0f2fe; padding: 2px 6px; border-radius: 3px; font-size: 0.75rem; margin-left: 8px; }
     </style>
 </head>
 <body>
-    <div id="debug-overlay">
-        <h3>[PRIMORDIA-WEBGL-DIAGNOSTIC]</h3>
-        <div id="ws-status">Status: Connecting...</div>
-        <div id="payload-info">Last Payload: None</div>
-        <div id="render-count">Rendered Meshes: 0</div>
+    <header>
+        <h1>PrimordiaOS // Osmium Substrate <span class="live-badge">LIVE WEBSOCKET</span></h1>
+        <div class="status-badge" id="system-status">STREAM ACTIVE</div>
+    </header>
+    <div class="controls">
+        <input type="text" id="search-input" placeholder="Search payloads..." onkeyup="if(event.key==='Enter') loadRecords()">
+        <button onclick="loadRecords()">Filter</button>
+        <button onclick="document.getElementById('search-input').value=''; loadRecords()">Reset</button>
     </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <table>
+        <thead>
+            <tr>
+                <th width="80">ID</th>
+                <th width="200">Timestamp</th>
+                <th>Payload Data</th>
+            </tr>
+        </thead>
+        <tbody id="records-table">
+            <tr><td colspan="3" style="text-align:center;">Connecting to telemetry stream...</td></tr>
+        </tbody>
+    </table>
     <script>
-        const logStatus = (txt) => document.getElementById('ws-status').innerText = txt;
-        const logPayload = (txt) => document.getElementById('payload-info').innerText = txt;
-        const logCount = (txt) => document.getElementById('render-count').innerText = `Rendered Meshes: ${txt}`;
+        const socket = io();
 
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x020208);
-
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 5000);
-        camera.position.set(0, -200, 300);
-
-        const renderer = new THREE.WebGLRenderer({ antialias: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        document.body.appendChild(renderer.domElement);
-
-        const controls = new THREE.OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-
-        // Bright grid & axes helper so scale is undeniable
-        scene.add(new THREE.GridHelper(1000, 50, 0x00ffcc, 0x222244));
-        scene.add(new THREE.AxesHelper(100));
-
-        scene.add(new THREE.AmbientLight(0xffffff, 1.0));
-        const pointLight = new THREE.PointLight(0x00ffcc, 3, 1000);
-        pointLight.position.set(0, 0, 200);
-        scene.add(pointLight);
-
-        const entityMeshes = new Map();
-        let cameraLocked = false;
-
-        const ws = new WebSocket('ws://localhost:3000');
-        
-        ws.onopen = () => logStatus('Status: WS ONLINE (Waiting for ticks...)');
-        ws.onerror = (e) => logStatus('Status: WS ERROR');
-        ws.onclose = () => logStatus('Status: WS CLOSED');
-
-        ws.onmessage = (event) => {
-            try {
-                const raw = event.data;
-                logPayload(`Received ${raw.length} bytes at ${new Date().toLocaleTimeString()}`);
-                
-                const data = JSON.parse(raw);
-                const creatures = data.Creatures || [];
-                logCount(creatures.length);
-
-                const activeIds = new Set();
-
-                creatures.forEach(c => {
-                    activeIds.add(c.Id);
-                    let mesh = entityMeshes.get(c.Id);
-                    
-                    if (!mesh) {
-                        // Giant explicit spheres (radius 8) so they are impossible to miss
-                        const geom = new THREE.SphereGeometry(8, 32, 32);
-                        const mat = new THREE.MeshStandardMaterial({
-                            color: c.Id.startsWith('Alpha') ? 0x00ffff : 0xff0055,
-                            emissive: c.Id.startsWith('Alpha') ? 0x004444 : 0x440022,
-                            roughness: 0.2,
-                            metalness: 0.8
-                        });
-                        mesh = new THREE.Mesh(geom, mat);
-                        scene.add(mesh);
-                        entityMeshes.set(c.Id, mesh);
-                        console.log(`Created mesh for ${c.Id} at X:${c.X}, Y:${c.Y}`);
-                    }
-
-                    // Direct mapping without coordinate offsets
-                    mesh.position.set(c.X, c.Y, 0);
-                });
-
-                // Auto-lock camera on first valid entity cluster
-                if (!cameraLocked && creatures.length > 0) {
-                    const first = creatures[0];
-                    controls.target.set(first.X, first.Y, 0);
-                    camera.position.set(first.X, first.Y - 250, 200);
-                    controls.update();
-                    cameraLocked = true;
-                }
-
-                // Remove dead entities
-                entityMeshes.forEach((mesh, id) => {
-                    if (!activeIds.has(id)) {
-                        scene.remove(mesh);
-                        entityMeshes.delete(id);
-                    }
-                });
-
-            } catch (err) {
-                logPayload(`Parse Error: ${err.message}`);
+        socket.on('new_record', (record) => {
+            const tbody = document.getElementById('records-table');
+            if (tbody.rows.length === 1 && tbody.rows[0].cells.length === 1) {
+                tbody.innerHTML = '';
             }
-        };
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
+            const tr = document.createElement('tr');
+            tr.style.background = '#1e293b';
+            tr.innerHTML = \
+                <td>#\</td>
+                <td class="timestamp">\</td>
+                <td>\<code>\\</code></td>
+            \;
+            tbody.insertBefore(tr, tbody.firstChild);
+            setTimeout(() => { tr.style.background = ''; }, 1500);
         });
 
-        function animate() {
-            requestAnimationFrame(animate);
-            controls.update();
-            renderer.render(scene, camera);
+        async function loadRecords() {
+            const search = document.getElementById('search-input').value;
+            let url = '/records';
+            if (search) url += '?search=' + encodeURIComponent(search);
+            
+            try {
+                const res = await fetch(url);
+                const json = await res.json();
+                const tbody = document.getElementById('records-table');
+                tbody.innerHTML = '';
+                
+                if (json.data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:#94a3b8;">No telemetry records found.</td></tr>';
+                    return;
+                }
+                
+                json.data.forEach(row => {
+                    const tr = document.createElement('tr');
+                    let displayData = row.data;
+                    try {
+                        const parsed = JSON.parse(row.data);
+                        displayData = JSON.stringify(parsed, null, 2);
+                    } catch(e) {}
+
+                    tr.innerHTML = \
+                        <td>#\</td>
+                        <td class="timestamp">\</td>
+                        <td>\<code>\\</code></td>
+                    \;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error('Failed to load telemetry:', err);
+            }
         }
-        animate();
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        loadRecords();
     </script>
 </body>
 </html>
