@@ -1,0 +1,1 @@
+const Database = require('better-sqlite3'); const db = new Database('./database/osmium.sqlite', { readonly: true }); const res = db.pragma('integrity_check'); db.close(); console.log('[DB] Integrity Check Result:', res); if (res[0].integrity_check === 'ok') { console.log('\x1b[32m[+] Database integrity verified: OK (Zero corruption detected).\x1b[0m'); } else { process.exit(1); }
