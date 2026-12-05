@@ -10,6 +10,8 @@ import { db, initDb } from './db';
 import { setupVoiceWebSocket, voiceWsManager } from './voice/ws';
 import { setupSyndicateWebSocket, syndicateWsManager } from './syndicateWs';
 import authRoutes from './routes/auth';
+import mfaRoutes from './routes/mfa';
+import { assertMfaConfig } from './security/mfaStore';
 import referralRoutes from './routes/referrals';
 import adminRoutes from './routes/admin';
 import financeRoutes from './routes/finance';
@@ -80,6 +82,7 @@ initDb();
 initPrimordiaSchema();
 initPrimordiaNuclearSchema();
 AgentSwarmEngine.initSchema();
+assertMfaConfig(); // creates MFA tables; in production, fails fast if MFA_ENCRYPTION_KEY is missing
 
 // Middlewares
 app.use(cors({
@@ -100,6 +103,7 @@ app.use(cookieParser());
 app.use('/go', routingRoutes);
 
 // API Route Mounts
+app.use('/api/auth/mfa', mfaRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/referrals', referralRoutes);
 app.use('/api/admin', adminRoutes);

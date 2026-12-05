@@ -10,8 +10,49 @@ import { User, AuthResponse, ApiResponse } from '../../types';
 import { attributeReferralConversion } from './referrals';
 import { processReferralEvent } from './growth';
 import { generateClientFingerprint, getClientIp } from '../middleware/referralAntiFraud';
+import { getMfaStatus, isMfaEnabled, verifySecondFactor } from '../security/mfaStore';
+import {
+  issueMfaChallengeToken,
+  issueSessionToken,
+  setSessionCookie,
+  verifyMfaChallengeToken,
+} from '../security/session';
+import { rateLimit } from '../security/rateLimit';
 
 const router = Router();
+
+// Brute-force protection (per IP). The second-factor step also has a per-user lockout in the DB.
+const loginLimiter = rateLimit({ name: 'login', windowMs: 15 * 60_000, max: 20 });
+const mfaLoginLimiter = rateLimit({ name: 'login-mfa', windowMs: 15 * 60_000, max: 15 });
+
+const mfaLoginSchema = z.object({
+  mfa_token: z.string().min(10),
+  code: z.string().min(6).max(32),
+});
+
+/**
+ * Finishes sign-in for a verified first factor: if the account has MFA on, return a
+ * short-lived challenge instead of a session; otherwise issue the session.
+ */
+function completeFirstFactor(
+  res: Response,
+  user: { id: string; email: string; role: string },
+  via: 'password' | 'clerk',
+  safeUser: unknown
+) {
+  if (isMfaEnabled(user.id)) {
+    recordAuditLog(user.id, 'USER_LOGIN_MFA_CHALLENGE', 'users', user.id, { via });
+    res.json({
+      success: true,
+      data: { mfa_required: true, mfa_token: issueMfaChallengeToken(user.id, via) },
+    });
+    return;
+  }
+  const token = issueSessionToken(user, { mfa: false, amr: [via === 'clerk' ? 'ext' : 'pwd'], isClerk: via === 'clerk' });
+  setSessionCookie(res, token);
+  recordAuditLog(user.id, 'USER_LOGIN', 'users', user.id, { role: user.role, via, mfa: false });
+  res.json({ success: true, data: { token, user: safeUser } });
+}
 
 // Validation Schemas
 const registerSchema = z.object({
@@ -200,18 +241,8 @@ router.post('/register', (req: Request, res: Response) => {
       }
     }
 
-    const token = jwt.sign(
-      { userId, email: normalizedEmail, role: 'user' },
-      config.jwtSecret,
-      { expiresIn: '7d' }
-    );
-
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: config.isProd,
-      sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    const token = issueSessionToken({ id: userId, email: normalizedEmail, role: 'user' }, { mfa: false, amr: ['pwd'] });
+    setSessionCookie(res, token);
 
     const user: User = {
       id: userId,
@@ -249,7 +280,7 @@ router.post('/register', (req: Request, res: Response) => {
 /**
  * Login existing user
  */
-router.post('/login', (req: Request, res: Response) => {
+router.post('/login', loginLimiter, (req: Request, res: Response) => {
   const parseResult = loginSchema.safeParse(req.body);
   if (!parseResult.success) {
     res.status(400).json({ 
@@ -273,29 +304,51 @@ router.post('/login', (req: Request, res: Response) => {
     return;
   }
 
-  const token = jwt.sign(
-    { userId: user.id, email: user.email, role: user.role },
-    config.jwtSecret,
-    { expiresIn: '7d' }
-  );
-
-  res.cookie('token', token, {
-    httpOnly: true,
-    secure: config.isProd,
-    sameSite: 'lax',
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-  });
-
   const { password_hash, ...safeUser } = user;
+  completeFirstFactor(res, user, 'password', safeUser);
+});
 
-  recordAuditLog(user.id, 'USER_LOGIN', 'users', user.id, { role: user.role });
+/**
+ * Second login step: exchange the 5-minute challenge + authenticator (or recovery) code for a session.
+ */
+router.post('/login/mfa', mfaLoginLimiter, (req: Request, res: Response) => {
+  const parsed = mfaLoginSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ success: false, error: 'Enter the 6-digit code from your authenticator app.' });
+    return;
+  }
+  const challenge = verifyMfaChallengeToken(parsed.data.mfa_token);
+  if (!challenge) {
+    res.status(401).json({ success: false, code: 'mfa_challenge_expired', error: 'Sign-in timed out. Please sign in again.' });
+    return;
+  }
 
+  const user = db.prepare(`
+    SELECT id, email, display_name, role, referral_code, referrer_user_id, referral_count, xp, level, streak_days, tier_title, created_at, updated_at
+    FROM users WHERE id = ?
+  `).get(challenge.userId) as unknown as User | undefined;
+  if (!user) {
+    res.status(401).json({ success: false, error: 'Account not found.' });
+    return;
+  }
+
+  const result = verifySecondFactor(user.id, parsed.data.code);
+  if (!result.ok) {
+    recordAuditLog(user.id, 'USER_LOGIN_MFA_FAILED', 'users', user.id, { locked_until: result.locked_until ?? null });
+    res.status(result.locked_until ? 429 : 401).json({ success: false, error: result.error });
+    return;
+  }
+
+  const amr = [challenge.via === 'clerk' ? 'ext' : 'pwd', result.method === 'totp' ? 'otp' : 'recovery'];
+  const token = issueSessionToken(user, { mfa: true, amr, isClerk: challenge.via === 'clerk' });
+  setSessionCookie(res, token);
+  recordAuditLog(user.id, 'USER_LOGIN', 'users', user.id, { role: user.role, via: challenge.via, mfa: true, method: result.method });
   res.json({
     success: true,
-    data: {
-      token,
-      user: safeUser
-    }
+    data: { token, user },
+    ...(result.method === 'recovery'
+      ? { message: 'Signed in with a recovery code. That code is now used up; consider generating new ones.' }
+      : {}),
   });
 });
 
@@ -320,6 +373,10 @@ router.get('/me', authenticateToken, (req: AuthenticatedRequest, res: Response) 
     success: true,
     data: {
       ...user,
+      mfa: {
+        enabled: getMfaStatus(user.id).enabled,
+        session_verified: !!req.auth?.mfa,
+      },
       stats: {
         referral_count: user.referral_count,
         pending_amount_cents: Number(stats?.pending_amount_cents || 0),
@@ -331,17 +388,77 @@ router.get('/me', authenticateToken, (req: AuthenticatedRequest, res: Response) 
   });
 });
 
+const PLACEHOLDER_CLERK_SECRET = 'sk_test_moneyplughub_clerk_secret_2026';
+
+type ClerkVerification =
+  | { ok: true; clerkUserId: string; email: string; displayName: string | null }
+  | { ok: false; status: number; error: string };
+
+/**
+ * Verifies a Clerk session JWT (RS256, CLERK_JWT_KEY from the Clerk dashboard → API keys → JWT public key),
+ * then reads the user's verified primary email from the Clerk Backend API (CLERK_SECRET_KEY).
+ */
+async function verifyClerkSession(sessionToken: string): Promise<ClerkVerification> {
+  const pem = (config.clerk.jwtKey || '').replace(/\\n/g, '\n').trim();
+  const secret = config.clerk.secretKey;
+  if (!pem || !secret || secret === PLACEHOLDER_CLERK_SECRET || !secret.startsWith('sk_')) {
+    return { ok: false, status: 503, error: 'Clerk sign-in is not configured on this server.' };
+  }
+  let claims: any;
+  try {
+    claims = jwt.verify(sessionToken, pem, { algorithms: ['RS256'], clockTolerance: 5 });
+  } catch {
+    return { ok: false, status: 401, error: 'Invalid or expired Clerk session.' };
+  }
+  if (typeof claims?.sub !== 'string' || !claims.sub) {
+    return { ok: false, status: 401, error: 'Invalid Clerk session.' };
+  }
+  // azp = the origin that requested the token; must be one of ours when present.
+  if (claims.azp && !config.cors.allowedOrigins.includes(claims.azp)) {
+    return { ok: false, status: 401, error: 'Clerk session was issued for a different site.' };
+  }
+
+  try {
+    const r = await fetch(`https://api.clerk.com/v1/users/${encodeURIComponent(claims.sub)}`, {
+      headers: { Authorization: `Bearer ${secret}` },
+    });
+    if (!r.ok) return { ok: false, status: 502, error: 'Could not load Clerk profile.' };
+    const u: any = await r.json();
+    const primary = (u.email_addresses || []).find((e: any) => e.id === u.primary_email_address_id);
+    if (!primary?.email_address || primary.verification?.status !== 'verified') {
+      return { ok: false, status: 403, error: 'Verify your email address with Clerk first.' };
+    }
+    const name = [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || null;
+    return { ok: true, clerkUserId: claims.sub, email: primary.email_address, displayName: name };
+  } catch {
+    return { ok: false, status: 502, error: 'Could not reach Clerk.' };
+  }
+}
+
 /**
  * Clerk Authentication Sync Endpoint
  * Syncs Clerk session data with internal SQLite ACID ledger & deterministic Sigils
  */
-router.post('/clerk-sync', (req: Request, res: Response) => {
+router.post('/clerk-sync', loginLimiter, async (req: Request, res: Response) => {
   try {
-    const { clerkId, email, displayName, referralCode } = req.body;
-    if (!email || typeof email !== 'string') {
-      res.status(400).json({ success: false, error: 'Email is required for Clerk sync' });
+    // Identity comes ONLY from a verified Clerk session token, never from the request body.
+    const authHeader = req.headers['authorization'];
+    const sessionToken = (authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null)
+      || (typeof req.body?.session_token === 'string' ? req.body.session_token : null);
+    if (!sessionToken) {
+      res.status(401).json({ success: false, error: 'Clerk session token required.' });
       return;
     }
+    const verified = await verifyClerkSession(sessionToken);
+    if (!verified.ok) {
+      res.status(verified.status).json({ success: false, error: verified.error });
+      return;
+    }
+
+    const clerkId = verified.clerkUserId;
+    const email = verified.email;
+    const displayName: string | undefined = verified.displayName || undefined;
+    const referralCode: string | undefined = typeof req.body?.referralCode === 'string' ? req.body.referralCode : undefined;
 
     const normalizedEmail = email.trim().toLowerCase();
     const now = new Date().toISOString();
@@ -424,26 +541,8 @@ router.post('/clerk-sync', (req: Request, res: Response) => {
       user = db.prepare('SELECT * FROM users WHERE id = ?').get(effectiveId) as any;
     }
 
-    const token = jwt.sign(
-      { userId: user.id, email: user.email, role: user.role, isClerk: true },
-      config.jwtSecret,
-      { expiresIn: '7d' }
-    );
-
-    res.cookie('token', token, {
-      httpOnly: true,
-      secure: config.isProd,
-      sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
-
-    res.json({
-      success: true,
-      data: {
-        token,
-        user
-      }
-    });
+    const { password_hash: _omit, ...safeUser } = user;
+    completeFirstFactor(res, user, 'clerk', safeUser);
   } catch (err: any) {
     console.error('Clerk sync error:', err);
     res.status(500).json({ success: false, error: 'Failed to sync Clerk profile with database' });

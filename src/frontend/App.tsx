@@ -33,6 +33,7 @@ import { VideoProductionPage } from './pages/VideoProductionPage';
 import { CreatorOSPage } from './pages/CreatorOSPage';
 import { SignalRealmPage } from './pages/SignalRealmPage';
 import { SecurityPolicyPage } from './pages/SecurityPolicyPage';
+import { MfaSettingsPage } from './pages/MfaSettingsPage';
 import { PlugInOSv5DashboardPage } from './pages/PlugInOSv5DashboardPage';
 import { MoneyOSPage } from './pages/MoneyOSPage';
 import { PricingPage } from './pages/PricingPage';
@@ -249,6 +250,8 @@ export const App: React.FC = () => {
       case 'pricing':
       case 'security':
       case 'security-policy':
+      case 'mfa':
+      case 'two-factor':
       case 'admin':
       case 'analytics':
       case 'metrics':
@@ -364,6 +367,8 @@ export const App: React.FC = () => {
           <VideoProductionPage onNavigate={handleNavigate} />
         ) : currentTab === 'security' || currentTab === 'security-policy' ? (
           <SecurityPolicyPage />
+        ) : currentTab === 'mfa' || currentTab === 'two-factor' ? (
+          <MfaSettingsPage onNavigate={handleNavigate} />
         ) : currentTab === 'overview' || currentTab === 'command-center' ? (
           user ? <CommandCenterPage onNavigate={handleNavigate} /> : <LandingPage onNavigate={handleNavigate} />
         ) : currentTab === 'net-worth' ? (

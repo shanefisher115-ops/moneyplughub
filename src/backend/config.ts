@@ -3,6 +3,36 @@ import dotenv from 'dotenv';
 
 dotenv.config({ override: true });
 
+const DEV_JWT_SECRET = 'moneyplughub-cosmic-secure-jwt-2026-secret-key';
+// Values that appear in this repo's example files: never acceptable in production.
+const PUBLISHED_JWT_SECRETS = [
+  DEV_JWT_SECRET,
+  'super-secure-jwt-secret-moneyplughub-change-in-prod',
+  'super-secure-production-moneyplughub-jwt-secret-2026',
+];
+const KNOWN_DEFAULT_ADMIN_PASSWORD = 'AdminSecret2026!';
+
+/** Production must use a real, private signing secret; the dev fallback is public in the repo. */
+function resolveJwtSecret(): string {
+  const secret = process.env.JWT_SECRET || '';
+  if (process.env.NODE_ENV === 'production') {
+    if (!secret || PUBLISHED_JWT_SECRETS.includes(secret) || secret.length < 32) {
+      throw new Error('JWT_SECRET must be set to a random value of at least 32 characters in production.');
+    }
+    return secret;
+  }
+  return secret || DEV_JWT_SECRET;
+}
+
+/** The old default admin password is published in the README, so refuse it in production. */
+function resolveAdminPassword(): string {
+  const pw = process.env.ADMIN_PASSWORD || '';
+  if (process.env.NODE_ENV === 'production' && (!pw || pw === KNOWN_DEFAULT_ADMIN_PASSWORD || pw.length < 14)) {
+    throw new Error('ADMIN_PASSWORD must be set to a private password of at least 14 characters in production.');
+  }
+  return pw || KNOWN_DEFAULT_ADMIN_PASSWORD;
+}
+
 export const config = {
   port: parseInt(process.env.PORT || '3000', 10),
   cors: {
@@ -15,7 +45,7 @@ export const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd: process.env.NODE_ENV === 'production',
   appUrl: process.env.APP_URL || 'http://localhost:3000',
-  jwtSecret: process.env.JWT_SECRET || 'moneyplughub-cosmic-secure-jwt-2026-secret-key',
+  jwtSecret: resolveJwtSecret(),
   jwtExpiresIn: '7d',
   
   // Real money commission configuration: $10.00 = 1000 cents per referral
@@ -32,8 +62,22 @@ export const config = {
   // Initial Admin Seeder
   admin: {
     email: process.env.ADMIN_EMAIL || 'admin@moneyplughub.local',
-    password: process.env.ADMIN_PASSWORD || 'AdminSecret2026!',
+    password: resolveAdminPassword(),
     displayName: process.env.ADMIN_DISPLAY_NAME || 'Primary Auditor',
+  },
+
+  // Two-factor authentication (authenticator app / TOTP)
+  mfa: {
+    get encryptionKey(): string {
+      return process.env.MFA_ENCRYPTION_KEY || '';
+    },
+    issuer: process.env.MFA_ISSUER || 'MoneyPlugHub',
+    // Admins must verify MFA to use admin routes. Default: on in production.
+    requireForAdmins: process.env.MFA_REQUIRE_FOR_ADMINS
+      ? process.env.MFA_REQUIRE_FOR_ADMINS === 'true'
+      : process.env.NODE_ENV === 'production',
+    // How recent the second-factor check must be before bank linking.
+    stepUpMaxAgeSeconds: parseInt(process.env.MFA_STEP_UP_MAX_AGE_SECONDS || '900', 10),
   },
 
   // Clerk Authentication Configuration

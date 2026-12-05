@@ -43,7 +43,7 @@ npm run start
 
 ## 🛡️ Default Auditor (Admin) Credentials
 - **Email**: `admin@moneyplughub.local`
-- **Password**: `AdminSecret2026!`
+- **Password**: whatever you set in `ADMIN_PASSWORD` (required in production; the server won't start without a private one)
 - **Role**: `admin`
 - **Referral Code**: `ADMIN-PLUG`
 
